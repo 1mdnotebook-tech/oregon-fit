@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OREGON 全機種適合検索システム（旧機種・現行機網羅版）</title>
+<style>
+  :root {
+    --oregon-red: #D32F2F;
+    --oregon-dark: #1F2937;
+    --bg-gray: #F3F4F6;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-gray);
+    color: var(--oregon-dark);
+    margin: 0;
+    padding: 12px;
+  }
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  header {
+    background-color: var(--oregon-red);
+    color: #FFFFFF;
+    padding: 16px;
+    text-align: center;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+  header p {
+    margin: 4px 0 0;
+    font-size: 0.78rem;
+    opacity: 0.92;
+  }
+  .tabs {
+    display: flex;
+    background: #E5E7EB;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: transparent;
+    font-weight: bold;
+    font-size: 0.9rem;
+    cursor: pointer;
+    color: #4B5563;
+    border-bottom: 3px solid transparent;
+  }
+  .tab-btn.active {
+    background: #FFFFFF;
+    color: var(--oregon-red);
+    border-bottom: 3px solid var(--oregon-red);
+  }
+  .panel {
+    display: none;
+    padding: 16px;
+  }
+  .panel.active {
+    display: block;
+  }
+  .search-box {
+    background: #F9FAFB;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #E5E7EB;
+    margin-bottom: 16px;
+  }
+  .form-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .form-col {
+    flex: 1;
+    min-width: 140px;
+  }
+  label {
+    display: block;
+    font-weight: bold;
+    font-size: 0.8rem;
+    margin-bottom: 4px;
+    color: #374151;
+  }
+  select, input[type="text"], input[type="number"] {
+    width: 100%;
+    padding: 9px 10px;
+    font-size: 0.95rem;
+    border: 1px solid #D1D5DB;
+    border-radius: 6px;
+    box-sizing: border-box;
+    background: #FFFFFF;
+  }
+  .result-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #4B5563;
+    margin-bottom: 10px;
+  }
+  .card {
+    border: 1px solid #E5E7EB;
+    border-left: 5px solid var(--oregon-red);
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: #FFFFFF;
+  }
+  .card.legacy {
+    border-left-color: #4B5563;
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 0.72rem;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: bold;
+  }
+  .badge-maker { background: #1F2937; color: #FFFFFF; }
+  .badge-era-new { background: #DBEAFE; color: #1E40AF; }
+  .badge-era-old { background: #F3F4F6; color: #374151; border: 1px solid #D1D5DB; }
+  .model-name {
+    font-size: 1.08rem;
+    font-weight: bold;
+    margin: 4px 0 8px;
+  }
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+  }
+  .spec-table th {
+    text-align: left;
+    color: #6B7280;
+    font-weight: normal;
+    width: 34%;
+    padding: 4px 0;
+    border-bottom: 1px dashed #E5E7EB;
+  }
+  .spec-table td {
+    font-weight: bold;
+    padding: 4px 0;
+    border-bottom: 1px dashed #E5E7EB;
+  }
+  .highlight-chain {
+    color: var(--oregon-red);
+    font-size: 1.05rem;
+  }
+  .note {
+    font-size: 0.75rem;
+    color: #92400E;
+    background: #FFFBEB;
+    padding: 5px 8px;
+    border-radius: 4px;
+    margin-top: 8px;
+  }
+  .reverse-result {
+    background: #FEF2F2;
+    border: 2px solid var(--oregon-red);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+  }
+  .reverse-code {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--oregon-red);
+    margin: 8px 0;
+  }
+  .footer-disclaimer {
+    font-size: 0.72rem;
+    color: #6B7280;
+    padding: 12px 16px;
+    background: #F9FAFB;
+    border-top: 1px solid #E5E7EB;
+    line-height: 1.45;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>OREGON 全機種適合検索システム</h1>
+    <p>旧機種・廃番機〜最新バッテリー機・大型プロ機 対応</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('modelTab', this)">① 機種名・型式から検索</button>
+    <button class="tab-btn" onclick="switchTab('reverseTab', this)">② 刻印・コマ数から逆引き（旧機種用）</button>
+  </div>
+
+  <!-- タブ1：機種名検索 -->
+  <div id="modelTab" class="panel active">
+    <div class="search-box">
+      <div class="form-row">
+        <div class="form-col">
+          <label for="makerSelect">メーカー（旧ブランド含む）</label>
+          <select id="makerSelect">
+            <option value="">すべて表示</option>
+            <option value="マキタ">マキタ (Makita)</option>
+            <option value="HiKOKI">HiKOKI (旧日立工機)</option>
+            <option value="スチール">スチール (STIHL)</option>
+            <option value="ハスクバーナ">ハスクバーナ (Husqvarna)</option>
+            <option value="ゼノア">ゼノア (小松ゼノア)</option>
+            <option value="共立">共立 (KIORITZ / ECHO)</option>
+            <option value="新ダイワ">新ダイワ (shindaiwa)</option>
+            <option value="京セラ">京セラ (旧リョービ)</option>
+            <option value="その他">その他 (タナカ・シングウ・丸山等)</option>
+          </select>
+        </div>
+        <div class="form-col">
+          <label for="eraSelect">時期・区分</label>
+          <select id="eraSelect">
+            <option value="">現行・旧機種すべて</option>
+            <option value="現行">現行・近年のモデル</option>
+            <option value="旧機種">旧機種・廃番モデル</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="modelInput">機種名・型式（例：G340、026、242XP、E350、MUC254、ES-3025）</label>
+        <input type="text" id="modelInput" placeholder="型式の一部を入力（ハイフン有無は自動判別）">
+      </div>
+    </div>
+
+    <div class="result-meta">
+      <span id="resultCount">該当件数: 0件</span>
+      <span style="font-size:0.75rem; font-weight:normal;">※最大100件まで表示</span>
+    </div>
+    <div id="resultList"></div>
+  </div>
+
+  <!-- タブ2：刻印逆引き（型式不明の旧機種対応） -->
+  <div id="reverseTab" class="panel">
+    <div class="search-box">
+      <p style="font-size:0.82rem; margin-top:0; color:#374151;">
+        銘板が剥がれて型式が読めない旧機種でも、<strong>現在お使いのチェーン（またはガイドバー根元）の刻印</strong>を選べば適合品番を特定できます。
+      </p>
+      <div class="form-row">
+        <div class="form-col">
+          <label for="revType">1. チェーン種類（ピッチ/ゲージ）</label>
+          <select id="revType">
+            <option value="25AP">25AP (1/4" ・ 1.3mm/.050")</option>
+            <option value="90PX">90PX (3/8"LP ・ 1.1mm/.043")</option>
+            <option value="91VXL">91VXL / 91PX (3/8"LP ・ 1.3mm/.050")</option>
+            <option value="80TXL">80TXL (.325"LP ・ 1.1mm/.043" 薄刃)</option>
+            <option value="95TXL">95TXL / 20BPX (.325" ・ 1.3mm/.050")</option>
+            <option value="21BPX">21BPX (.325" ・ 1.5mm/.058")</option>
+            <option value="22BPX">22BPX (.325" ・ 1.6mm/.063")</option>
+            <option value="72LPX">72LPX / 72DPX (3/8" ・ 1.3mm/.050")</option>
+            <option value="73LPX">73LPX / 73DPX (3/8" ・ 1.5mm/.058")</option>
+            <option value="75LPX">75LPX / 75DPX (3/8" ・ 1.6mm/.063")</option>
+          </select>
+        </div>
+        <div class="form-col">
+          <label for="revLinks">2. ドライブリンク数（コマ数）</label>
+          <input type="number" id="revLinks" value="60" min="20" max="150" placeholder="例: 60">
+        </div>
+      </div>
+    </div>
+
+    <div class="reverse-result" id="reverseOutput"></div>
+  </div>
+
+  <div class="footer-disclaimer">
+    ※旧機種・廃番モデルは、過去のメンテナンス時にガイドバーやスプロケットが別仕様へ交換されているケースが多々あります。必ず現物のドライブリンク（コマ数）とゲージ厚をご確認のうえご注文ください。
+  </div>
+</div>
+
+<script>
+// 【データ領域】社内ExcelマスタからVBAで一括生成した配列をここに貼り付けることで全機種対応可能
+const chainData = [
+  // --- ゼノア（小松ゼノア旧機種〜現行機） ---
+  { maker: "ゼノア", era: "旧機種", model: "G250 / G2500 / G2501 / G2551 (こがる)", barLen: "20 / 25 / 30cm", pitch: "1/4\"", gauge: ".050\" (1.3mm)", links: "52 / 60 / 68コマ", chain: "25AP052E / 25AP060E / 25AP068E", bar: "080 / 100 / 120SDAA041", note: "20cm=52コマ、25cm=60コマ、30cm=68コマ" },
+  { maker: "ゼノア", era: "旧機種", model: "G310AV / G320AV / G330AV / G340AVS", barLen: "35 / 40cm", pitch: "1/4\"", gauge: ".050\" (1.3mm)", links: "76 / 84コマ", chain: "25AP076E / 25AP084E", bar: "140 / 160SDAA041", note: "3/8\"LP仕様バー装着機は91VXL052E(35cm) / 91VXL056E(40cm)" },
+  { maker: "ゼノア", era: "旧機種", model: "G300T / G3100T / G3200EZ / G3300EZ / G3500EZ", barLen: "30 / 35 / 40cm", pitch: "1/4\"", gauge: ".050\" (1.3mm)", links: "68 / 76 / 84コマ", chain: "25AP068E / 076E / 084E", bar: "120 / 140 / 160SDAA041", note: "91VXL仕様は35cm=52コマ、40cm=56コマ" },
+  { maker: "ゼノア", era: "旧機種", model: "G365 / G370 / G3700 / G3701 / G410AVS / G4200 / G4500", barLen: "35 / 40 / 45cm", pitch: ".325\"", gauge: ".050\" (1.3mm)", links: "60 / 66 / 72コマ", chain: "95TXL060E / 066E / 072E (20BPX)", bar: "140 / 160 / 180TXLBK095", note: "25AP仕様(35cm=76コマ/40cm=84コマ)も一部存在" },
+  { maker: "ゼノア", era: "旧機種", model: "G405AVS / G455AVS / G460AVS / G500AVS / G5001P", barLen: "40 / 45 / 50cm", pitch: ".325\"", gauge: ".058\" (1.5mm)", links: "66 / 72 / 78コマ", chain: "21BPX066E / 072E / 078E", bar: "168 / 188 / 208SLGK095", note: "1.3mm仕様バーの場合は20BPX（要ゲージ確認）" },
+  { maker: "ゼノア", era: "旧機種", model: "G561 / G620AVS / G621AVS / GZ7000", barLen: "45 / 50 / 60cm", pitch: "3/8\"", gauge: ".058\" (1.5mm)", links: "68 / 72 / 84コマ", chain: "73LPX068E / 072E / 084E (73DPX)", bar: "188 / 208 / 248RNDD009", note: "大型プロ機（45cm=68コマ、50cm=72コマ）" },
+  { maker: "ゼノア", era: "現行", model: "G2100T / G2200T / GZ2700T / GZ2800T", barLen: "20 / 25 / 30cm", pitch: "1/4\"", gauge: ".050\" (1.3mm)", links: "52 / 60 / 68コマ", chain: "25AP052E / 060E / 068E", bar: "080 / 100 / 120SDAA041", note: "ハイパーこがるシリーズ定番" },
+  { maker: "ゼノア", era: "現行", model: "GZ360EZ / GZ3750EZ / GZ381EZ / GZ3950EZ", barLen: "35 / 40cm", pitch: "3/8\" LP", gauge: ".050\" (1.3mm)", links: "52 / 56コマ", chain: "91VXL052E / 91VXL056E", bar: "140 / 160SDEA041", note: "25AP仕様(76/84コマ)もあり" },
+
+  // --- 共立（KIORITZ 旧機種〜現行機） ---
+  { maker: "共立", era: "旧機種", model: "CS250T / CS251T / CS260T / CSV261", barLen: "20 / 25cm", pitch: "1/4\"", gauge: ".050\" (1.3mm)", links: "52 / 60コマ", chain: "25AP052E / 25AP060E", bar: "080 / 100SDAA041", note: "小型トップハンドル旧モデル" },
+  { maker: "共立", era: "旧機種", model: "CSV320 / CSV340 / CSV350 / CS3400 / CS3500 / CS3611G", barLen: "35 / 40cm", pitch: "1/4\"", gauge: ".050\" (1.3mm)", links: "76 / 84コマ", chain: "25AP076E / 25AP084E", bar: "140 / 160SDAA041", note: "91VXL仕様バー装着機は35cm=52コマ、40cm=57コマ(91VXL057E)" },
+  { maker: "共立", era: "旧機種", model: "CSV395 / CSV400 / CS3900 / CS4200 / CS4400", barLen: "40 / 45cm", pitch: ".325\"", gauge: ".050\" (1.3mm)", links: "68 / 72コマ", chain: "95TXL068E / 072E (20BPX)", bar: "160 / 180TXLBK041", note: "共立40cmは68コマが多い（一部66コマあり）" },
+  { maker: "共立", era: "旧機種", model: "CS451 / CS500 / CS550 / CS601 / CS650 / CS750", barLen: "45 / 50 / 60cm", pitch: "3/8\"", gauge: ".058\" (1.5mm)", links: "68 / 72 / 84コマ", chain: "73LPX068E / 072E / 084E (73DPX)", bar: "188 / 208 / 248RNDD176", note: "旧大型機（1.3mm仕様は72LPX、要ゲージ確認）" },
+  { maker: "共立", era: "現行", model: "CS252T / CS271W / CSE2701T", barLen: "20 / 25 / 30cm", pitch: "1/4\"", gauge: ".050\" (1.3mm)", links: "52 / 60 / 68コマ", chain: "25AP052E / 060E / 068E", bar: "080 / 100 / 120SDAA041", note: "現行トップハンドル・リアハンドル定番" },
+  { maker: "共立", era: "現行", model: "CS357 / CS3411G / CS37RS / CS43RS", barLen: "35 / 40 / 45cm", pitch: "3/8\" LP / .325\"", gauge: ".050\" (1.3mm)", links: "52 / 68 / 72コマ", chain: "91VXL052E / 95TXL068E / 072E", bar: "140SDEA041 / 160TXLBK041", note: "CS37RSは25AP076E/084E仕様もあり" },
+
+  // --- 新ダイワ（shindaiwa 旧機種〜現行機） ---
+  { maker: "新ダイワ", era: "旧機種", model: "E300 / E350AV / E360 / E395 / E405 / E406", barLen: "35 / 40cm", pitch: "1/4\"", gauge: ".050\" (1.3mm)", links: "76 / 84コマ", chain: "25AP076E / 25AP084E", bar: "140 / 160SDAA041", note: "昭和〜平成初期の名機（91VXL仕様は52/57コマ）" },
+  { maker: "新ダイワ", era: "旧機種", model: "E1035S / E1036S / E1038S / E1039S / E1040S", barLen: "35 / 40cm", pitch: "1/4\" / 3/8\"LP", gauge: ".050\" (1.3mm)", links: "76コマ(25AP) / 52コマ(91VXL)", chain: "25AP076E / 91VXL052E", bar: "140SDAA041 / 140SDEA041", note: "仕様により25APと91VXLの2系統あり" },
+  { maker: "新ダイワ", era: "旧機種", model: "E488 / E577 / E757 / E1048S / E1060D", barLen: "45 / 50 / 60cm", pitch: "3/8\"", gauge: ".058\" (1.5mm)", links: "68 / 72 / 84コマ", chain: "73LPX068E / 072E / 084E (73DPX)", bar: "188 / 208 / 248RNDD176", note: "大型プロ機" },
+  { maker: "新ダイワ", era: "現行", model: "E2125TS / E2135S / E3043S", barLen: "25 / 35 / 40cm", pitch: "1/4\" / 3/8\"LP / .325\"", gauge: ".050\" (1.3mm)", links: "60 / 52 / 68コマ", chain: "25AP060E / 91VXL052E / 95TXL068E", bar: "100SDAA041 / 140SDEA041", note: "現行主力ラインナップ" },
+
+  // --- スチール（STIHL 旧機種〜現行機） ---
+  { maker: "スチール", era: "旧機種", model: "009 / 010 / 011 / 017 / 018 / 019T / 020 / 020T / 021 / 023 / 025", barLen: "30 / 35 / 40cm", pitch: "3/8\" LP", gauge: ".050\" (1.3mm)", links: "44 / 50 / 55コマ", chain: "91VXL044E / 050E / 055E (91PX)", bar: "120 / 140 / 160SDEA074", note: "017/018の1.1mmバー仕様は90PX044E/050E" },
+  { maker: "スチール", era: "旧機種", model: "024 / 026 / 028 / 029 / MS200 / MS240 / MS260", barLen: "40 / 45cm", pitch: ".325\"", gauge: ".063\" (1.6mm)", links: "67 / 74コマ", chain: "22BPX067E / 22BPX074E", bar: "163 / 183SLGD025", note: "MS200は3/8\"LP(91VXL050E)。024/026は1.6mmゲージが標準" },
+  { maker: "スチール", era: "旧機種", model: "034 / 036 / 038 / 044 / 046 / 066 / MS360 / MS440 / MS460 / MS660", barLen: "45 / 50 / 60cm", pitch: "3/8\"", gauge: ".063\" (1.6mm)", links: "66 / 72 / 84コマ", chain: "75LPX066E / 072E / 084E (75DPX)", bar: "183 / 203 / 243RNDD025", note: "スチール大型機は1.6mm(.063\")ゲージが基本" },
+  { maker: "スチール", era: "現行", model: "MS170 / MS172 / MS180 / MS182 / MS201C-M / MS211 / MS261", barLen: "35 / 40 / 45cm", pitch: "3/8\"LP / .325\"", gauge: "1.1 / 1.3 / 1.6mm", links: "50 / 55 / 67 / 74コマ", chain: "90PX050E / 91VXL050E / 22BPX067E", bar: "144MLEA074 / 140SDEA074", note: "機種・年式により1.1mm/1.3mm/1.6mmが混在するためバー刻印必須" },
+
+  // --- ハスクバーナ（Husqvarna 旧機種〜現行機） ---
+  { maker: "ハスクバーナ", era: "旧機種", model: "36 / 41 / 136 / 137 / 141 / 142 / 235e / 236e / 240e", barLen: "35 / 40cm", pitch: "3/8\" LP", gauge: ".050\" (1.3mm)", links: "52 / 56コマ", chain: "91PX052E / 056E (91VXL)", bar: "140 / 160SDEA041", note: "136/141の一部は.325\"ピッチ(95TXL064E/072E)仕様あり" },
+  { maker: "ハスクバーナ", era: "旧機種", model: "42 / 44 / 51 / 55 / 242XP / 246 / 254XP / 346XP / 357XP", barLen: "38 / 45cm", pitch: ".325\"", gauge: ".058\" (1.5mm)", links: "64 / 72コマ", chain: "21BPX064E / 21BPX072E", bar: "158 / 188SLGK095", note: "旧ハスクプロ機は1.5mm(.058\")が標準（1.3mmバー交換車は95TXL/20BPX）" },
+  { maker: "ハスクバーナ", era: "旧機種", model: "262XP / 266 / 268 / 272XP / 365 / 372XP / 390XP / 395XP", barLen: "45 / 50 / 60cm", pitch: "3/8\"", gauge: ".058\" (1.5mm)", links: "68 / 72 / 84コマ", chain: "73LPX068E / 072E / 084E (73DPX)", bar: "188 / 208 / 248RNDD009", note: "大型プロ機（ラージマウントD009）" },
+  { maker: "ハスクバーナ", era: "現行", model: "135 Mark II / 120e Mark II / 540i XP / 543XP / 550XP Mark II", barLen: "35 / 38 / 45cm", pitch: "3/8\"LP / .325\"LP / .325\"", gauge: "1.1 / 1.3mm", links: "52 / 59 / 64 / 72コマ", chain: "91PX052E / 80TXL059E / 95TXL072E", bar: "140SDEA041 / 180TXLBK095", note: "現行は薄刃1.3mm(95TXL)や1.1mm(80TXL)が主流" },
+
+  // --- マキタ（Makita 旧機種〜現行機） ---
+  { maker: "マキタ", era: "旧機種", model: "MDE335 / MDE336 / MDE340 / MDE350 / MDE400 / MEA3110TM", barLen: "35 / 40cm", pitch: "3/8\" LP", gauge: ".050\" (1.3mm)", links: "52 / 56コマ", chain: "91PX052E / 056E (91VXL)", bar: "140 / 160SDEA041", note: "旧エンジンモデル（現行MEA3201M等は90PX/1.1mm）" },
+  { maker: "マキタ", era: "旧機種", model: "5012B / 5014B / 5016B / MUC301 / MUC351 / MUC401", barLen: "30 / 35 / 40cm", pitch: "3/8\" LP", gauge: ".050\" (1.3mm)", links: "46 / 52 / 56コマ", chain: "91PX046E / 052E / 056E", bar: "120 / 140 / 160SDEA041", note: "旧100V電動機は1.3mm(91PX)、現行MUC3041等は1.1mm(90PX)" },
+  { maker: "マキタ", era: "現行", model: "MUC204D / MUC254D / MUC002G / MUC008G / MUC009G / MUC353D / MUC355D", barLen: "20 / 25 / 30 / 35cm", pitch: "1/4\" / .325\"LP / 3/8\"LP", gauge: "1.1 / 1.3mm", links: "46 / 51 / 52 / 60コマ", chain: "25AP060E / 80TXL046E / 90PX052E", bar: "100SDAA041 / 104TXLNA041", note: "25AP仕様と80TXL薄刃仕様の混在に注意" },
+
+  // --- HiKOKI（旧日立工機 旧機種〜現行機） ---
+  { maker: "HiKOKI", era: "旧機種", model: "CS28 / CS30 / CS35 / CS35B / CS40Y / CS33ET / CS35ED", barLen: "30 / 35 / 40cm", pitch: "3/8\" LP", gauge: ".050\" (1.3mm)", links: "45 / 52 / 57コマ", chain: "91PX045E / 052E / 057E (91VXL)", bar: "120 / 140 / 160SDEA041", note: "日立時代は40cm=57コマが特徴" },
+  { maker: "HiKOKI", era: "現行", model: "CS3630DB / CS3635DB / CS1825DC / CS33EDP / CS35SB", barLen: "25 / 30 / 35cm", pitch: "3/8\" LP", gauge: "1.1 / 1.3mm", links: "40 / 45 / 52コマ", chain: "90PX040E / 90PX045E / 90PX052E", bar: "104 / 124 / 144MLEA041", note: "現行36V DBシリーズは1.1mm(90PX)" },
+
+  // --- 京セラ（旧リョービ 旧機種〜現行機） ---
+  { maker: "京セラ", era: "旧機種", model: "ES-25A / ES-30A / ES-31 / ES-3025V / ES-3035 / ES-3135", barLen: "25 / 30 / 35cm", pitch: "3/8\" LP", gauge: ".050\" (1.3mm)", links: "40 / 45 / 52コマ", chain: "91PX040E / 045E / 052E (91VXL)", bar: "100 / 120 / 140SDEA041", note: "旧リョービのエンジン機（25AP仕様のカービングバー装着車もあり）" },
+  { maker: "京セラ", era: "旧機種", model: "CS-2501 / CS-3001 / CS-3601 / CS-3610S / CS-402FS", barLen: "25 / 30 / 36 / 40cm", pitch: "3/8\" LP", gauge: ".043\" (1.1mm)", links: "40 / 45 / 52 / 56コマ", chain: "90PX040E / 045E / 052E / 056E", bar: "104 / 124 / 144 / 164MLEA041", note: "ホームセンター向け電動機（1.1mmゲージ）" },
+  { maker: "京セラ", era: "現行", model: "BCS-1800L1 / BCS-1830L5 / CS-3002 / CS-3605 / ESK-3435", barLen: "25 / 30 / 35 / 36cm", pitch: "3/8\" LP", gauge: "1.1 / 1.3mm", links: "40 / 45 / 52コマ", chain: "90PX045E / 90PX052E / 91PX052E", bar: "124 / 144MLEA041", note: "旧リョービ品番と完全互換" },
+
+  // --- その他（タナカ・シングウ・丸山など旧機種含む） ---
+  { maker: "その他", era: "旧機種", model: "タナカ (Tanaka) ECS-320 / ECS-330 / ECS-3359 / TCS33EDP", barLen: "35cm (14インチ)", pitch: "3/8\" LP", gauge: ".050\" (1.3mm)", links: "52コマ", chain: "91VXL052E (91PX052E)", bar: "140SDEA041", note: "25AP仕様(76コマ)のモデルもあり" },
+  { maker: "その他", era: "旧機種", model: "シングウ (SHINGU) SVK3520D / XV250TD / XV3470D / SP351", barLen: "25 / 35 / 40cm", pitch: "1/4\" / 3/8\"LP", gauge: ".050\" (1.3mm)", links: "60コマ(25AP) / 52コマ(91VXL)", chain: "25AP060E / 91VXL052E", bar: "100SDAA041 / 140SDEA041", note: "新宮商行オリジナル機（仕様により25AP/91VXL/95TXLあり）" },
+  { maker: "その他", era: "旧機種", model: "丸山製作所 (BIG-M) CSR310S / CSR350S / MCV3100 / MCV3501", barLen: "35cm (14インチ)", pitch: "3/8\" LP", gauge: ".050\" (1.3mm)", links: "52コマ", chain: "91VXL052E (91PX052E)", bar: "140SDEA041", note: "25AP仕様(76コマ)もあり" }
+];
+
+// タブ切り替え
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+}
+
+// 文字列正規化（全角→半角、ハイフン・空白除去）
+function normalizeStr(str) {
+  return str.toUpperCase()
+    .replace(/[Ａ-Ｚ０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+    .replace(/[\s\-－ー・／/]/g, '');
+}
+
+const makerSelect = document.getElementById('makerSelect');
+const eraSelect = document.getElementById('eraSelect');
+const modelInput = document.getElementById('modelInput');
+const resultList = document.getElementById('resultList');
+const resultCount = document.getElementById('resultCount');
+
+function renderResults() {
+  const selectedMaker = makerSelect.value;
+  const selectedEra = eraSelect.value;
+  const query = normalizeStr(modelInput.value);
+
+  const filtered = chainData.filter(item => {
+    const matchMaker = selectedMaker === "" || item.maker === selectedMaker;
+    const matchEra = selectedEra === "" || item.era === selectedEra;
+    const searchTarget = normalizeStr(item.model + item.chain + item.bar + item.maker + item.note);
+    const matchQuery = query === "" || searchTarget.includes(query);
+    return matchMaker && matchEra && matchQuery;
+  });
+
+  resultCount.textContent = `該当件数: ${filtered.length}件`;
+  resultList.innerHTML = "";
+
+  if (filtered.length === 0) {
+    resultList.innerHTML = `<p style="color:#6B7280; font-size:0.9rem;">該当する機種が見つかりません。上の「② 刻印・コマ数から逆引き」タブをお試しください。</p>`;
+    return;
+  }
+
+  // 数千件データでもブラウザが重くならないよう上位100件を描画
+  filtered.slice(0, 100).forEach(item => {
+    const isOld = item.era === "旧機種";
+    const card = document.createElement('div');
+    card.className = `card ${isOld ? 'legacy' : ''}`;
+    card.innerHTML = `
+      <div class="card-header">
+        <div>
+          <span class="badge badge-maker">${item.maker}</span>
+          <span class="badge ${isOld ? 'badge-era-old' : 'badge-era-new'}">${item.era}</span>
+        </div>
+        <span style="font-size:0.8rem; color:#4B5563; font-weight:bold;">バー長: ${item.barLen}</span>
+      </div>
+      <div class="model-name">${item.model}</div>
+      <table class="spec-table">
+        <tr><th>適合ソーチェーン</th><td class="highlight-chain">${item.chain}</td></tr>
+        <tr><th>適合ガイドバー</th><td>${item.bar}</td></tr>
+        <tr><th>規格（ピッチ/ゲージ/コマ）</th><td>${item.pitch} / ${item.gauge} / ${item.links}</td></tr>
+      </table>
+      ${item.note ? `<div class="note">※ ${item.note}</div>` : ''}
+    `;
+    resultList.appendChild(card);
+  });
+}
+
+// 刻印逆引きロジック
+const revType = document.getElementById('revType');
+const revLinks = document.getElementById('revLinks');
+const reverseOutput = document.getElementById('reverseOutput');
+
+function updateReverse() {
+  const type = revType.value;
+  const links = parseInt(revLinks.value, 10);
+  if (isNaN(links) || links < 10) {
+    reverseOutput.innerHTML = `<p>コマ数を正しく入力してください。</p>`;
+    return;
+  }
+  const padded = String(links).padStart(3, '0');
+  const code = `${type}${padded}E`;
+  let altNote = "";
+  if (type === "91VXL") altNote = `（※ホームセンター向け低振動仕様は <strong>91PX${padded}E</strong>）`;
+  if (type === "95TXL") altNote = `（※従来型マイクロチゼル仕様は <strong>20BPX${padded}E</strong>）`;
+
+  reverseOutput.innerHTML = `
+    <div style="font-size:0.85rem; color:#374151;">ご注文・お取り寄せすべきOREGON品番</div>
+    <div class="reverse-code">${code}</div>
+    <div style="font-size:0.82rem; color:#4B5563;">${altNote}</div>
+    <div style="font-size:0.75rem; color:#6B7280; margin-top:8px;">※末尾の「E」はループ（輪になった箱入り完成品）を表します。</div>
+  `;
+}
+
+makerSelect.addEventListener('change', renderResults);
+eraSelect.addEventListener('change', renderResults);
+modelInput.addEventListener('input', renderResults);
+revType.addEventListener('change', updateReverse);
+revLinks.addEventListener('input', updateReverse);
+
+renderResults();
+updateReverse();
+</script>
+
+</body>
+</html>
