@@ -3,283 +3,378 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>OREGON ソーチェーン / ガイドバー適用表 2025</title>
+<title>OREGON ソーチェーン・ガイドバー適合検索</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@700;800;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --oregon-red: #D32F2F;
-    --oregon-dark: #1F2937;
-    --bg-gray: #F3F4F6;
-    --border-color: #D1D5DB;
+    --oregon-red: #D61F26;
+    --forest-green: #173F2B;
+    --bg-cream: #F7F5F0;
+    --wood-border: #CBB38D;
+    --text-dark: #1A1A1A;
+    --text-muted: #5E5D57;
   }
+  * { box-sizing: border-box; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
-    background-color: var(--bg-gray);
-    color: var(--oregon-dark);
+    font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+    background-color: var(--bg-cream);
+    color: var(--text-dark);
     margin: 0;
-    padding: 10px;
+    padding: 12px;
     -webkit-text-size-adjust: 100%;
     line-height: 1.5;
   }
   .container {
-    max-width: 780px;
+    max-width: 760px;
     margin: 0 auto;
     background: #FFFFFF;
-    border-radius: 12px;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(23, 63, 43, 0.08);
+    border: 1px solid #E5E0D5;
     overflow: hidden;
   }
+
+  /* ヘッダー（公式ロゴを赤背景化） */
   header {
-    background-color: var(--oregon-red);
-    color: #FFFFFF;
-    padding: 14px 16px;
+    background-color: var(--bg-cream);
+    padding: 24px 16px 18px;
     text-align: center;
+    border-bottom: 1px solid #E6E0D4;
   }
-  header h1 { margin: 0; font-size: 1.15rem; letter-spacing: 0.03em; }
-  header p { margin: 3px 0 0; font-size: 0.76rem; opacity: 0.92; }
+  .oregon-logo-wrap {
+    display: inline-block;
+    background-color: var(--oregon-red);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 0 auto 14px;
+    line-height: 0;
+  }
+  .oregon-logo-img {
+    display: block;
+    height: 44px;
+    width: auto;
+    max-width: 220px;
+    object-fit: contain;
+    mix-blend-mode: lighten;
+    transform: scale(1.03);
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--text-dark);
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+  }
+  header h1 .green-accent {
+    display: block;
+    color: var(--forest-green);
+    font-size: 1.5rem;
+    margin-top: 2px;
+  }
+  header p {
+    margin: 8px 0 0;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
 
   /* ナビゲーションタブ */
   .nav-tabs {
     display: flex;
-    background: #1F2937;
+    background: var(--forest-green);
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
   .nav-tab {
     flex: 1;
-    min-width: 85px;
-    padding: 11px 6px;
+    min-width: 82px;
+    padding: 12px 6px;
     border: none;
     background: transparent;
-    color: #D1D5DB;
+    color: #D8E4DD;
     font-size: 0.8rem;
-    font-weight: bold;
+    font-weight: 700;
     cursor: pointer;
-    border-bottom: 3px solid transparent;
+    border-bottom: 4px solid transparent;
     white-space: nowrap;
   }
   .nav-tab.active {
     background: #FFFFFF;
-    color: var(--oregon-red);
+    color: var(--forest-green);
     border-bottom-color: var(--oregon-red);
   }
-  .tab-panel {
-    display: none;
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ウッド調3ステップガイドバー */
+  .wood-guide-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: linear-gradient(180deg, #F3E9D8 0%, #E7D5B8 50%, #EFE2CC 100%);
+    margin: 14px 14px 0;
+    border-radius: 10px;
+    border: 1px solid var(--wood-border);
+    overflow: hidden;
   }
-  .tab-panel.active {
-    display: block;
+  .wood-step {
+    padding: 10px 4px;
+    text-align: center;
+    border-right: 1px solid rgba(180, 152, 110, 0.45);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .wood-step:last-child { border-right: none; }
+  .wood-step svg {
+    height: 25px;
+    width: auto;
+    margin-bottom: 5px;
+    stroke: var(--text-dark);
+    fill: none;
+  }
+  .wood-step-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--text-dark);
+  }
+  .step-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: var(--forest-green);
+    color: #FFFFFF;
+    font-size: 0.68rem;
+    font-weight: 800;
   }
 
-  /* 検索ステップUI */
-  .step-box {
-    padding: 16px;
-    border-bottom: 1px solid #E5E7EB;
-    background: #FAFAFA;
-  }
+  /* 検索操作エリア */
+  .step-box { padding: 16px 14px 18px; background: #FFFFFF; }
   .step-item { margin-bottom: 16px; }
   .step-item:last-child { margin-bottom: 0; }
   .step-label {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-weight: bold;
+    font-weight: 800;
     font-size: 0.92rem;
     margin-bottom: 6px;
-    color: #111827;
+    color: var(--forest-green);
   }
-  .step-num {
-    background: var(--oregon-red);
+  .step-num-pill {
+    background: var(--forest-green);
     color: #FFFFFF;
-    font-size: 0.72rem;
-    padding: 2px 8px;
+    font-size: 0.7rem;
+    padding: 2px 9px;
     border-radius: 999px;
-    font-weight: bold;
+    font-weight: 800;
+    font-family: "Barlow", sans-serif;
+    letter-spacing: 0.05em;
   }
   select {
     width: 100%;
-    padding: 11px 12px;
+    padding: 12px;
     font-size: 16px;
-    border: 2px solid var(--border-color);
-    border-radius: 8px;
-    box-sizing: border-box;
-    background-color: #FFFFFF;
-    color: #111827;
-    font-weight: bold;
+    border: 2px solid #C8C2B6;
+    border-radius: 10px;
+    background-color: #FCFBF9;
+    color: var(--text-dark);
+    font-weight: 700;
+    font-family: inherit;
   }
-  select:disabled {
-    background-color: #E5E7EB;
-    color: #9CA3AF;
-    border-color: #D1D5DB;
-  }
-  .bar-btn-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
+  select:focus { outline: none; border-color: var(--forest-green); background-color: #FFFFFF; }
+  select:disabled { background-color: #EFECE6; color: #9A958C; border-color: #DDD7CC; }
+
+  .bar-btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
   .bar-btn {
     flex: 1 1 calc(33.333% - 8px);
     min-width: 105px;
-    padding: 11px 8px;
+    padding: 12px 8px;
     font-size: 0.9rem;
-    font-weight: bold;
-    border: 2px solid var(--border-color);
-    border-radius: 8px;
-    background: #FFFFFF;
-    color: #374151;
+    font-weight: 800;
+    border: 2px solid var(--wood-border);
+    border-radius: 10px;
+    background: #FAF5EC;
+    color: var(--text-dark);
     cursor: pointer;
     text-align: center;
+    font-family: inherit;
   }
   .bar-btn.active {
-    border-color: var(--oregon-red);
-    background: #FEF2F2;
-    color: var(--oregon-red);
+    border-color: var(--forest-green);
+    background: var(--forest-green);
+    color: #FFFFFF;
   }
   .bar-placeholder {
     font-size: 0.84rem;
-    color: #6B7280;
+    color: var(--text-muted);
     padding: 12px;
-    background: #F3F4F6;
-    border-radius: 8px;
-    border: 1px dashed #D1D5DB;
+    background: var(--bg-cream);
+    border-radius: 10px;
+    border: 1px dashed var(--wood-border);
+    text-align: center;
   }
 
-  /* 検索結果カード */
-  .results { padding: 16px; }
+  /* 検索結果カード（クリーン＆工業系シャープデザイン） */
+  .results {
+    padding: 16px 14px 20px;
+    background: var(--bg-cream);
+    border-top: 1px solid #E5E0D5;
+  }
   .result-header-title {
-    font-size: 0.88rem;
-    font-weight: bold;
-    color: #4B5563;
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--forest-green);
     margin-bottom: 12px;
   }
   .result-card {
-    border: 2px solid var(--oregon-red);
-    border-radius: 10px;
+    border: 1px solid #D8D2C5;
+    border-top: 5px solid var(--oregon-red);
+    border-radius: 12px;
     overflow: hidden;
     margin-bottom: 16px;
     background: #FFFFFF;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
   }
-  .result-card.nano { border-color: #1D4ED8; }
+  .result-card.nano { border-top-color: #1D4ED8; }
   .card-top {
-    background: #FEF2F2;
-    padding: 12px 14px;
-    border-bottom: 1px solid #FECACA;
+    background: #FFFFFF;
+    padding: 16px 14px 14px;
     text-align: center;
+    border-bottom: 1px solid #ECE7DC;
   }
-  .result-card.nano .card-top {
+  .card-top-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--forest-green);
+    background: #EDF3EF;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .result-card.nano .card-top-tag {
+    color: #1E40AF;
     background: #EFF6FF;
-    border-bottom-color: #BFDBFE;
   }
-  .card-top-sub {
-    font-size: 0.76rem;
-    color: #991B1B;
-    font-weight: bold;
-    margin-bottom: 2px;
+  .chain-code-main {
+    font-family: "Barlow", "Noto Sans JP", sans-serif;
+    font-size: 2.1rem;
+    font-weight: 900;
+    color: var(--text-dark);
+    letter-spacing: 0.04em;
+    line-height: 1.1;
   }
-  .result-card.nano .card-top-sub { color: #1E40AF; }
-  .chain-code {
-    font-size: 1.7rem;
-    font-weight: 800;
-    color: var(--oregon-red);
-    letter-spacing: 0.03em;
-  }
-  .result-card.nano .chain-code { color: #1D4ED8; }
+  .result-card.nano .chain-code-main { color: #1E3A8A; }
 
   .spec-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    border-bottom: 1px solid #E5E7EB;
-    background: #FFFFFF;
+    border-bottom: 1px solid #ECE7DC;
+    background: #FAF9F6;
   }
   .spec-cell {
-    padding: 10px 6px;
+    padding: 11px 6px;
     text-align: center;
-    border-right: 1px solid #E5E7EB;
+    border-right: 1px solid #ECE7DC;
   }
   .spec-cell:last-child { border-right: none; }
   .spec-cell-label {
-    font-size: 0.72rem;
-    color: #6B7280;
+    font-size: 0.7rem;
+    color: var(--text-muted);
     margin-bottom: 3px;
-    font-weight: bold;
+    font-weight: 700;
   }
   .spec-cell-val {
-    font-size: 1.05rem;
-    font-weight: bold;
-    color: #111827;
+    font-family: "Barlow", "Noto Sans JP", sans-serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text-dark);
   }
   .spec-cell-sub {
-    font-size: 0.72rem;
-    color: #4B5563;
-    margin-top: 2px;
+    font-family: "Barlow", "Noto Sans JP", sans-serif;
+    font-size: 0.74rem;
+    color: var(--forest-green);
+    font-weight: 700;
+    margin-top: 1px;
   }
-  .card-details {
-    padding: 10px 14px;
-    font-size: 0.86rem;
-  }
+  .card-details { padding: 10px 14px; font-size: 0.86rem; background: #FFFFFF; }
   .detail-row {
     display: flex;
     justify-content: space-between;
-    padding: 5px 0;
-    border-bottom: 1px dashed #E5E7EB;
+    padding: 6px 0;
+    border-bottom: 1px dashed #E4DFD3;
   }
   .detail-row:last-child { border-bottom: none; }
-  .detail-label { color: #6B7280; }
-  .detail-val { font-weight: bold; color: #111827; }
+  .detail-label { color: var(--text-muted); font-weight: 500; }
+  .detail-val {
+    font-family: "Barlow", "Noto Sans JP", sans-serif;
+    font-weight: 800;
+    color: var(--text-dark);
+    font-size: 0.94rem;
+  }
   .note-box {
     margin: 0 14px 14px;
-    padding: 8px 10px;
-    background: #FFFBEB;
-    border: 1px solid #FDE68A;
-    border-radius: 6px;
+    padding: 9px 11px;
+    background: #FAF3E6;
+    border: 1px solid var(--wood-border);
+    border-radius: 8px;
     font-size: 0.8rem;
-    color: #92400E;
+    color: #5C431D;
   }
 
   /* ガイド・用語・FAQ用スタイル */
-  .info-section {
-    padding: 16px;
-  }
+  .info-section { padding: 16px 14px; }
   .sec-title {
-    background: #1F2937;
+    background: var(--forest-green);
     color: #FFFFFF;
-    padding: 8px 12px;
-    border-radius: 6px;
-    font-size: 0.98rem;
-    font-weight: bold;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 0.96rem;
+    font-weight: 800;
     margin: 0 0 12px;
   }
   .sec-sub {
     border-left: 4px solid var(--oregon-red);
     padding-left: 10px;
-    font-size: 0.95rem;
-    font-weight: bold;
+    font-size: 0.92rem;
+    font-weight: 800;
     margin: 18px 0 8px;
-    color: #111827;
+    color: var(--forest-green);
   }
   .info-card {
-    border: 1px solid #E5E7EB;
-    border-radius: 8px;
+    border: 1px solid #E5E0D5;
+    border-radius: 10px;
     padding: 12px;
     margin-bottom: 12px;
-    background: #FAFAFA;
+    background: #FCFBF9;
     font-size: 0.86rem;
   }
-  .info-card h4 {
-    margin: 0 0 6px;
-    color: var(--oregon-red);
-    font-size: 0.92rem;
-  }
+  .info-card h4 { margin: 0 0 6px; color: var(--forest-green); font-size: 0.92rem; }
   .code-example {
     background: #FFFFFF;
-    border: 1px solid #D1D5DB;
-    border-radius: 6px;
+    border: 2px solid var(--wood-border);
+    border-radius: 8px;
     padding: 10px;
     text-align: center;
     margin: 8px 0;
   }
   .code-example strong {
-    font-size: 1.25rem;
+    font-family: "Barlow", sans-serif;
+    font-size: 1.35rem;
     color: var(--oregon-red);
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
   }
   .data-table {
     width: 100%;
@@ -289,40 +384,33 @@
     background: #FFFFFF;
   }
   .data-table th {
-    background: #F3F4F6;
-    border: 1px solid #D1D5DB;
+    background: #EFE9DD;
+    color: var(--forest-green);
+    border: 1px solid #D5CEC0;
     padding: 7px 8px;
     text-align: left;
   }
-  .data-table td {
-    border: 1px solid #D1D5DB;
-    padding: 7px 8px;
-  }
+  .data-table td { border: 1px solid #D5CEC0; padding: 7px 8px; }
   .faq-item {
-    border: 1px solid #E5E7EB;
-    border-radius: 8px;
+    border: 1px solid #DCD6C8;
+    border-radius: 10px;
     margin-bottom: 12px;
     overflow: hidden;
   }
   .faq-q {
-    background: #FEF2F2;
-    color: #991B1B;
-    font-weight: bold;
+    background: #EFE9DD;
+    color: var(--forest-green);
+    font-weight: 800;
     padding: 10px 12px;
-    font-size: 0.9rem;
-    border-bottom: 1px solid #FECACA;
+    font-size: 0.88rem;
+    border-bottom: 1px solid #DCD6C8;
   }
-  .faq-a {
-    padding: 10px 12px;
-    font-size: 0.85rem;
-    background: #FFFFFF;
-  }
+  .faq-a { padding: 10px 12px; font-size: 0.85rem; background: #FFFFFF; }
   .footer-disclaimer {
     font-size: 0.74rem;
-    color: #6B7280;
+    color: #D8E4DD;
     padding: 12px 16px;
-    background: #F9FAFB;
-    border-top: 1px solid #E5E7EB;
+    background: var(--forest-green);
     text-align: center;
   }
 </style>
@@ -331,11 +419,16 @@
 
 <div class="container">
   <header>
-    <h1>OREGON ソーチェーン / ガイドバー適用表 2025</h1>
-    <p>株式会社新宮商行 オレゴンツール事業部</p>
+    <div class="oregon-logo-wrap">
+      <img src="Oregon-Logo-bar-blk.jpg" alt="OREGON" class="oregon-logo-img">
+    </div>
+    <h1>
+      ソーチェーン・ガイドバー
+      <span class="green-accent">適合検索</span>
+    </h1>
+    <p>お使いのチェンソーに合う替刃（ソーチェーン）がすぐ見つかる！</p>
   </header>
 
-  <!-- タブ切り替えバー -->
   <div class="nav-tabs">
     <button class="nav-tab active" onclick="openTab('tabSearch', this)">① 適合検索</button>
     <button class="nav-tab" onclick="openTab('tabGuide', this)">② 選び方</button>
@@ -343,11 +436,50 @@
     <button class="nav-tab" onclick="openTab('tabFaq', this)">④ よくある質問</button>
   </div>
 
-  <!-- ==================== タブ1：適合検索 ==================== -->
+  <!-- タブ1：適合検索 -->
   <div id="tabSearch" class="tab-panel active">
+    <div class="wood-guide-bar">
+      <!-- 1. メーカー（ブランドタグ） -->
+      <div class="wood-step">
+        <svg viewBox="0 0 64 28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 7h22l9 7-9 7H16a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3z"/>
+          <circle cx="21" cy="14" r="2" fill="#1A1A1A" stroke="none"/>
+          <line x1="27" y1="12" x2="36" y2="12" stroke-width="1.8"/>
+          <line x1="27" y1="16" x2="33" y2="16" stroke-width="1.8"/>
+        </svg>
+        <div class="wood-step-label"><span class="step-circle">1</span>メーカー</div>
+      </div>
+
+      <!-- 2. 機種（チェンソー本体） -->
+      <div class="wood-step">
+        <svg viewBox="0 0 64 28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 12a3 3 0 0 1 3-3h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H9a3 3 0 0 1-3-3z"/>
+          <path d="M11 9V5.5a1.5 1.5 0 0 1 1.5-1.5h7A1.5 1.5 0 0 1 21 5.5V9"/>
+          <path d="M27 13h27a3.5 3.5 0 0 1 0 7H27"/>
+          <line x1="33" y1="16.5" x2="49" y2="16.5" stroke-width="1.5"/>
+          <line x1="21" y1="9" x2="23" y2="5" stroke-width="2"/>
+        </svg>
+        <div class="wood-step-label"><span class="step-circle">2</span>機種</div>
+      </div>
+
+      <!-- 3. バー長を選択（ガイドバー＋寸法） -->
+      <div class="wood-step">
+        <svg viewBox="0 0 64 28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="4" x2="12" y2="11"/>
+          <line x1="52" y1="4" x2="52" y2="11"/>
+          <line x1="14" y1="7.5" x2="50" y2="7.5" stroke-width="1.6"/>
+          <polyline points="17,5 13,7.5 17,10" stroke-width="1.6"/>
+          <polyline points="47,5 51,7.5 47,10" stroke-width="1.6"/>
+          <path d="M12 14h34a5 5 0 0 1 0 10H12z"/>
+          <circle cx="46" cy="19" r="1.5" fill="#1A1A1A"/>
+        </svg>
+        <div class="wood-step-label"><span class="step-circle">3</span>バー長を選択</div>
+      </div>
+    </div>
+
     <div class="step-box">
       <div class="step-item">
-        <div class="step-label"><span class="step-num">STEP 1</span> メーカーを選ぶ</div>
+        <div class="step-label"><span class="step-num-pill">STEP 1</span> メーカーを選ぶ</div>
         <select id="makerSelect">
           <option value="">▼ メーカーを選択してください</option>
           <option value="共立">共立</option>
@@ -367,14 +499,14 @@
       </div>
 
       <div class="step-item">
-        <div class="step-label"><span class="step-num">STEP 2</span> 機種を選ぶ</div>
+        <div class="step-label"><span class="step-num-pill">STEP 2</span> 機種を選ぶ</div>
         <select id="modelSelect" disabled>
           <option value="">▲ 先にSTEP 1でメーカーを選んでください</option>
         </select>
       </div>
 
       <div class="step-item">
-        <div class="step-label"><span class="step-num">STEP 3</span> ガイドバーの長さを選ぶ</div>
+        <div class="step-label"><span class="step-num-pill">STEP 3</span> ガイドバーの長さを選ぶ</div>
         <div id="barSelectArea">
           <div class="bar-placeholder">STEP 2で機種を選ぶと、バーの長さが表示されます</div>
         </div>
@@ -387,11 +519,10 @@
     </div>
   </div>
 
-  <!-- ==================== タブ2：ソーチェーンの選び方 (P.2-3) ==================== -->
+  <!-- タブ2：選び方 -->
   <div id="tabGuide" class="tab-panel">
     <div class="info-section">
       <h2 class="sec-title">ソーチェーンの選び方</h2>
-
       <div class="sec-sub">A. お手持ちのチェンソーのメーカー・型式がわかる場合</div>
       <div class="info-card">
         <p style="margin:0;">
@@ -400,11 +531,10 @@
           <strong>Step 3：</strong>「① 適合検索」タブからソーチェーンおよびガイドバーの品番を確認します。
         </p>
       </div>
-
       <div class="sec-sub">B. お手持ちのチェンソーのメーカー・型式がわからない場合</div>
       <div class="info-card">
         <h4>Step 1：ドライブリンクの刻印を確認する〈チェーンタイプ〉</h4>
-        <p style="margin:0;">チェンソー本体からガイドバーとソーチェーンを外し、ガイドバーの溝にはまるパーツ（ドライブリンク）の側面に刻印されている数字・記号（例：<code>25</code>、<code>91</code>、<code>21</code> 等）を確認します。</p>
+        <p style="margin:0;">ガイドバーの溝にはまるパーツ（ドライブリンク）の側面に刻印されている数字・記号（例：<code>25</code>、<code>91</code>、<code>21</code> 等）を確認します。</p>
       </div>
       <div class="info-card">
         <h4>Step 2：ドライブリンクの数をかぞえる〈チェーンのコマ数〉</h4>
@@ -416,174 +546,77 @@
           <div><strong>25AP</strong> ＋ <strong>068</strong> ＋ <strong>EC</strong></div>
           <div style="font-size:0.78rem; color:#4B5563; margin-top:4px;">[チェーンタイプ] ＋ [コマ数(3桁)] ＋ [パッケージ記号]</div>
         </div>
-        <p style="margin:4px 0 0; font-size:0.8rem;">
-          例）<code>25AP068EC</code>（ブリスターパック入り）／ <code>25AP068EJ</code>（紙箱入り）<br>
-          ※パッケージが異なるだけで中身のチェーンは同じです。
-        </p>
-      </div>
-
-      <div class="info-card" style="background:#FFFBEB; border-color:#FDE68A;">
-        <h4 style="color:#92400E;">注意事項</h4>
-        <ul style="margin:0; padding-left:18px; color:#78350F; font-size:0.8rem;">
-          <li>チェンソーによっては複数のソーチェーンとガイドバーが該当するものがあります。</li>
-          <li>掲載内容は代表的なものを優先しており、すべてを網羅したものではありません。必ず取扱説明書および現在使用しているソーチェーンのタイプ、コマ数を確認してください。</li>
-          <li>OREGONガイドバーのソーチェーンコマ数はガイドバー自体の設計に基づいた数であり、チェンソーによっては記載と合わない場合があります。</li>
-        </ul>
+        <p style="margin:4px 0 0; font-size:0.8rem;">例）<code>25AP068EC</code>（ブリスターパック入り）／ <code>25AP068EJ</code>（紙箱入り）※中身は同じチェーンです。</p>
       </div>
     </div>
   </div>
 
-  <!-- ==================== タブ3：製品の特長・用語 (P.24-25) ==================== -->
+  <!-- タブ3：製品の特長・用語 -->
   <div id="tabFeatures" class="tab-panel">
     <div class="info-section">
       <h2 class="sec-title">OREGON製品の特長</h2>
-
-      <div class="info-card">
-        <h4>LubriTec™（ルブリテック）オイリングシステム</h4>
-        <p style="margin:0;">チェーンオイルによる最適な潤滑のために設計された次世代給油システムです。ドライブリンクやタイストラップの溝・突起にオイルが溜まって全体に行き渡り、始動直後や高速回転時の摩擦を軽減します。またガイドバーのダム構造と傾斜オイル穴（従来比40%小径化）によりオイル流入速度を高め、ゴミ詰まりを防止します。</p>
-      </div>
-      <div class="info-card">
-        <h4>低振動ヒール</h4>
-        <p style="margin:0;">チェーンとバーにわずかな隙間ができる構造により、作業者へ伝わる振動を25%以上減衰させます。</p>
-      </div>
-      <div class="info-card">
-        <h4>ブルーコンポーネント（青色加工）</h4>
-        <p style="margin:0;">ブルーカッター仕様のチェーンには錆の発生を抑止する効果があります。</p>
-      </div>
-      <div class="info-card">
-        <h4>クロムメッキカッター ＆ 硬質リベット</h4>
-        <p style="margin:0;">すべてのOREGON製ソーチェーンはカッターにクロムメッキ処理を施し耐久性と切れ味を向上。さらに高硬度リベットにより摩耗とチェーンの伸びを抑制し、張り調整の手間を削減します。</p>
-      </div>
-      <div class="info-card">
-        <h4>目立てインジケーター</h4>
-        <p style="margin:0;">カッター上部に刻まれたラインが、正しい目立て角度・長さ・使用限度の目印になります。</p>
-      </div>
-
+      <div class="info-card"><h4>LubriTec™（ルブリテック）オイリングシステム</h4><p style="margin:0;">ドライブリンクやタイストラップの溝・突起にオイルが溜まり全体に行き渡る次世代給油システム。ガイドバーのダム構造と傾斜オイル穴（従来比40%小径化）によりオイル流入速度を高めゴミ詰まりを防止します。</p></div>
+      <div class="info-card"><h4>低振動ヒール</h4><p style="margin:0;">チェーンとバーにわずかな隙間ができる構造により、作業者へ伝わる振動を25%以上減衰させます。</p></div>
+      <div class="info-card"><h4>ブルーコンポーネント・クロムメッキカッター・硬質リベット</h4><p style="margin:0;">青色加工による防錆効果、全製品クロムメッキカッターによる耐久性向上、高硬度リベットによるチェーン伸び抑制を実現しています。</p></div>
       <h2 class="sec-title" style="margin-top:20px;">ソーチェーン用語の解説</h2>
-
-      <div class="info-card">
-        <h4>ピッチ（チェーンのサイズを決める単位）</h4>
-        <p style="margin:0;">チェーンのリベット3つの間の長さの1/2で表されます（例：<code>1/4"</code>、<code>.325"</code>、<code>3/8"</code>、<code>.404"</code>）。スプロケット・ガイドバー先端と一致している必要があります。</p>
-      </div>
+      <div class="info-card"><h4>ピッチ</h4><p style="margin:0;">リベット3つの間の長さの1/2（例：<code>1/4"</code>、<code>.325"</code>、<code>3/8"</code>、<code>.404"</code>）。スプロケット・バー先端と一致している必要があります。</p></div>
       <div class="info-card">
         <h4>ゲージ（ドライブリンクの厚さ＝バーの溝幅）</h4>
         <table class="data-table">
-          <tr><th>インチ表記</th><th>ミリ表記</th><th>主な該当シリーズ例</th></tr>
+          <tr><th>インチ</th><th>ミリ</th><th>主な該当シリーズ</th></tr>
           <tr><td><strong>.043"</strong></td><td><strong>1.1mm</strong></td><td>90PX、80TXL</td></tr>
           <tr><td><strong>.050"</strong></td><td><strong>1.3mm</strong></td><td>25AP、91PX、91VXL、95TXL、20BPX</td></tr>
           <tr><td><strong>.058"</strong></td><td><strong>1.5mm</strong></td><td>21BPX、73LPX、73DPX、73EXL</td></tr>
           <tr><td><strong>.063"</strong></td><td><strong>1.6mm</strong></td><td>22BPX、75DPX、59ACL</td></tr>
         </table>
       </div>
-      <div class="info-card">
-        <h4>デプスゲージ ＆ キックバック対策</h4>
-        <p style="margin:0;">
-          <strong>デプスゲージ：</strong>カッターが木に食い込む深さを調整する突起です。高さはカッタータイプごとに決まっています。<br>
-          <strong>キックバック対策：</strong>バンパードライブリンクや山型タイストラップにより、バー先端が木に当たった際の跳ね返り（キックバック）を抑制します。
-        </p>
-      </div>
     </div>
   </div>
 
-  <!-- ==================== タブ4：よくあるお問い合わせ (P.26-27) ==================== -->
+  <!-- タブ4：よくあるお問い合わせ -->
   <div id="tabFaq" class="tab-panel">
     <div class="info-section">
       <h2 class="sec-title">よくあるお問い合わせ（Q&amp;A）</h2>
-
+      <div class="faq-item"><div class="faq-q">Q1. 品番末尾のアルファベット表記（E / EJ / EC）の違い</div><div class="faq-a">パッケージの違いのみで中身は同じです。<strong>E</strong>：ループチェーン、<strong>EJ</strong>：小箱入り、<strong>EC</strong>：ブリスターパック入り。</div></div>
+      <div class="faq-item"><div class="faq-q">Q2. 91PX と 91VXL の違い</div><div class="faq-a">相互に互換性があります。<strong>91PX</strong>はスタンダード（キックバック抑制重視）、<strong>91VXL</strong>は切削効率重視です。</div></div>
+      <div class="faq-item"><div class="faq-q">Q3. フルカッターチェーン（25F / 91F）</div><div class="faq-a">通常（25AP / 91PX・VXL）よりカッター数が2倍。固く繊維の多い樹木やカービング作業に適しています。</div></div>
+      <div class="faq-item"><div class="faq-q">Q4. ガイドバーの長さ</div><div class="faq-a">本体から外側に出ている「有効切断長」を表します。</div></div>
       <div class="faq-item">
-        <div class="faq-q">Q1. 品番末尾のアルファベット表記の違いについて</div>
+        <div class="faq-q">Q5. 旧品番からの互換性</div>
         <div class="faq-a">
-          パッケージの違いを表すもので、ソーチェーン自体には関わりのない部分です。<br>
-          ・<strong>E</strong>：ループチェーンであることを示します<br>
-          ・<strong>EJ</strong>：小箱入りであることを示します<br>
-          ・<strong>EC</strong>：ブリスターパック入りであることを示します<br>
-          <span style="color:#6B7280; font-size:0.8rem;">例：25AP060E、25AP060EJ、25AP060EC はすべて中身は同じ25APの60コマです。</span>
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-q">Q2. 91PX と 91VXL の違いについて</div>
-        <div class="faq-a">
-          <strong>91PX</strong> がスタンダードなモデルで、相互に互換性があります。<br>
-          <strong>91VXL</strong> は切削効率を重視したチェーンです。キックバック抑制機能は <strong>91PX</strong> の方が優れています。
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-q">Q3. フルカッターチェーン（25F / 91F）について</div>
-        <div class="faq-a">
-          <code>25F</code>（通常：25AP）と <code>91F</code>（通常：91PX/91VXL）は通常よりもカッターの数が2倍になっています。固く繊維の多い樹木やカービング作業に適しています。
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-q">Q4. ガイドバーの長さについて</div>
-        <div class="faq-a">
-          「有効切断長」を表します。チェンソーへ取り付けた際に本体から外側へ出ている部分の長さがそれにあたります。
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-q">Q5. ソーチェーン旧品番からの互換性</div>
-        <div class="faq-a">
-          製品の改良に伴い品番が変遷していますが、以下の通り互換性があります（91シリーズはすべて互換性あり）。
           <table class="data-table">
-            <tr><th>現行品番</th><th>旧品番</th><th>互換性</th></tr>
-            <tr><td><strong>91PX</strong></td><td>91VG, 91SG</td><td>あり</td></tr>
-            <tr><td><strong>91VXL</strong></td><td>91VX, 91VS, 91S</td><td>あり</td></tr>
-            <tr><td><strong>20-21-22BPX</strong></td><td>20-21-22BP</td><td>あり</td></tr>
-            <tr><td><strong>95TXL</strong></td><td>95VPX, 95VP</td><td>あり</td></tr>
-            <tr><td><strong>90PX</strong></td><td>90SG</td><td>あり</td></tr>
+            <tr><th>現行品番</th><th>旧品番</th></tr>
+            <tr><td><strong>91PX</strong></td><td>91VG, 91SG</td></tr>
+            <tr><td><strong>91VXL</strong></td><td>91VX, 91VS, 91S</td></tr>
+            <tr><td><strong>20-21-22BPX</strong></td><td>20-21-22BP</td></tr>
+            <tr><td><strong>95TXL</strong></td><td>95VPX, 95VP</td></tr>
+            <tr><td><strong>90PX</strong></td><td>90SG</td></tr>
           </table>
         </div>
       </div>
-
+      <div class="faq-item"><div class="faq-q">Q6. 80TXL "スピードカットナノ" への換装</div><div class="faq-a"><strong>スプロケット・ガイドバー・ソーチェーンの3点交換</strong>が必要です。チェーン単体では使用できません。</div></div>
       <div class="faq-item">
-        <div class="faq-q">Q6. 80TXL "スピードカットナノ" への換装について</div>
+        <div class="faq-q">Q7. 推奨丸ヤスリサイズ</div>
         <div class="faq-a">
-          現在 80TXL を使用していないチェンソーへ使用するためには、<strong>スプロケット・ガイドバー・ソーチェーンの3点を交換</strong>する必要があります。ソーチェーンだけを交換しても使用できません。
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-q">Q7. ヤスリの選び方（推奨丸ヤスリサイズ）</div>
-        <div class="faq-a">
-          切れ味の低下を感じたら適合サイズの丸ヤスリで目立てを行ってください。
           <table class="data-table">
-            <tr><th>推奨ヤスリサイズ</th><th>対象ソーチェーン品番</th></tr>
-            <tr><td><strong>4.0mm</strong></td><td>25AP / F, 91PX / VXL / F, 80TXL</td></tr>
+            <tr><th>サイズ</th><th>対象ソーチェーン</th></tr>
+            <tr><td><strong>4.0mm</strong></td><td>25AP/F, 91PX/VXL/F, 80TXL</td></tr>
             <tr><td><strong>4.5mm</strong></td><td>90PX</td></tr>
-            <tr><td><strong>4.8mm</strong></td><td>20BPX / LPX, 21BPX / LPX, 22BPX / LPX, 95TXL</td></tr>
-            <tr><td><strong>5.5mm</strong></td><td>72-73-75DX / DPX / LGX / LPX / EXL</td></tr>
+            <tr><td><strong>4.8mm</strong></td><td>20-21-22BPX/LPX, 95TXL</td></tr>
+            <tr><td><strong>5.5mm</strong></td><td>72-73-75DX/DPX/LGX/LPX/EXL</td></tr>
           </table>
         </div>
       </div>
-
-      <div class="faq-item">
-        <div class="faq-q">Q8. カッター形状の種類について</div>
-        <div class="faq-a">
-          ・<strong>チゼルカッター（角刃）：</strong>最も切削速度に優れますが、正確な目立てが必要で汚れた木材には不向き（熟練者向け）。<br>
-          ・<strong>セミチゼルカッター（丸刃）：</strong>マイクロチゼル等を含む。切れ味の持続性に優れ、多少の目立てのずれでも性能が落ちにくいためライトユーザーにも推奨。<br>
-          ・<strong>ロープロファイルカッター：</strong>よりキックバックを抑制するカッター。ライトユーザーに特に推奨。
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-q">Q9. インテンズバー仕様のガイドバーについて</div>
-        <div class="faq-a">
-          インテンズバー仕様（ガイドバー本体に張り調整機構があるタイプ）のチェンソーにパワーシャープを装着する場合には、チェーン張り調節ピンをチェンソー本体に取り付ける必要があります。
-        </div>
-      </div>
+      <div class="faq-item"><div class="faq-q">Q8. インテンズバー仕様へのパワーシャープ装着</div><div class="faq-a">インテンズバー仕様機へパワーシャープを装着する場合、チェーン張り調節ピンを本体側に取り付ける必要があります。</div></div>
     </div>
   </div>
 
   <div class="footer-disclaimer">
-    株式会社新宮商行 オレゴンツール事業部 ｜ OREGON ソーチェーン / ガイドバー適用表 2025
+    株式会社新宮商行 オレゴンツール事業部
   </div>
 </div>
 
 <script>
-// タブ切り替え制御
 function openTab(tabId, btn) {
   var panels = document.querySelectorAll('.tab-panel');
   var tabs = document.querySelectorAll('.nav-tab');
@@ -593,535 +626,355 @@ function openTab(tabId, btn) {
   btn.classList.add('active');
 }
 
-// PDF原文データ（省略なし・型式個別展開・誤表記修正済み）
-var rawChainData = [
-  // ==================== 共立 (P.4-5, P.23) ====================
-  { maker: "共立", models: ["CS250T", "CS251T"], barLen: "20cm (8インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "25AP052E", bar: "-", note: "" },
-  { maker: "共立", models: ["CS250T", "CS251T"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "25AP060E", bar: "-", note: "" },
-
-  { maker: "共立", models: ["CS252T"], barLen: "20cm (8インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "25AP052E", bar: "-", note: "" },
-  { maker: "共立", models: ["CS252T"], barLen: "20cm (8インチ)", pitch: "1/4\"", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "52コマ", chain: "純正1.1mm仕様 (52E)", bar: "-", note: "1.1mm(.043\")仕様" },
-  { maker: "共立", models: ["CS252T"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "25AP060E", bar: "-", note: "" },
-  { maker: "共立", models: ["CS252T"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "60コマ", chain: "純正1.1mm仕様 (60E)", bar: "-", note: "1.1mm(.043\")仕様" },
-  { maker: "共立", models: ["CS252T"], barLen: "20cm (8インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "38コマ", chain: "80TXL038E", bar: "084TXLNA041", note: "スピードカットナノ適用（スプロケット: 629318）" },
-  { maker: "共立", models: ["CS252T"], barLen: "25cm (10インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "46コマ", chain: "80TXL046E", bar: "104TXLNA041", note: "スピードカットナノ適用（コンバージョンキット: 637235 / スプロケット: 629318）" },
-  { maker: "共立", models: ["CS252T"], barLen: "30cm (12インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "51コマ", chain: "80TXL051E", bar: "124TXLNA041", note: "スピードカットナノ適用（コンバージョンキット: 637236 / スプロケット: 629318）" },
-  { maker: "共立", models: ["CS252T"], barLen: "35cm (14インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "59コマ", chain: "80TXL059E", bar: "144TXLNA041", note: "スピードカットナノ適用（コンバージョンキット: 637237 / スプロケット: 629318）" },
-
-  { maker: "共立", models: ["CS252W"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "25AP060E", bar: "-", note: "" },
-  { maker: "共立", models: ["CS252W"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "25AP068E", bar: "-", note: "" },
-
-  { maker: "共立", models: ["CS260T", "CS270T"], barLen: "20cm (8インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "25AP052E", bar: "-", note: "" },
-  { maker: "共立", models: ["CS260T", "CS270T"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "25AP060E", bar: "-", note: "" },
-  { maker: "共立", models: ["CS260T", "CS270T"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "25AP068E", bar: "-", note: "" },
-
-  { maker: "共立", models: ["CS271W"], barLen: "20cm (8インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "25AP052E", bar: "-", note: "" },
-  { maker: "共立", models: ["CS271W"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "25AP060E", bar: "-", note: "" },
-  { maker: "共立", models: ["CS271W"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "25AP068E", bar: "-", note: "" },
-
-  { maker: "共立", models: ["CSE2701T", "CSE2701W"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "25AP060E", bar: "-", note: "" },
-  { maker: "共立", models: ["CSE2701T", "CSE2701W"], barLen: "25cm (10インチ)", pitch: "3/8\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "40コマ", chain: "90PX040E", bar: "-", note: "" },
-  { maker: "共立", models: ["CSE2701T", "CSE2701W"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "25AP068E", bar: "-", note: "" },
-
-  { maker: "共立", models: ["CSE3201", "CSVE3203G"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "25AP068E", bar: "-", note: "" },
-  { maker: "共立", models: ["CSE3201", "CSVE3203G"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "25AP076E", bar: "140SDAA041", note: "" },
-  { maker: "共立", models: ["CSE3201", "CSVE3203G"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "53コマ", chain: "91PX/VXL053E", bar: "140SDAA041", note: "パワーシャープ 52E用（キット: 541652 / 替刃: PS52）" },
-
-  { maker: "共立", models: ["CSE3501", "CSVE3501G", "CSVE3502G"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "25AP076E", bar: "140SDAA041", note: "" },
-  { maker: "共立", models: ["CSE3501", "CSVE3501G", "CSVE3502G"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "53コマ", chain: "91PX/VXL053E", bar: "-", note: "" },
-  { maker: "共立", models: ["CSE3501", "CSVE3501G", "CSVE3502G"], barLen: "35cm (14インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "95TXL060E", bar: "-", note: "" },
-  { maker: "共立", models: ["CSE3501", "CSVE3501G", "CSVE3502G"], barLen: "40cm (16インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "84コマ", chain: "25AP084E", bar: "-", note: "" },
-  { maker: "共立", models: ["CSE3501", "CSVE3501G", "CSVE3502G"], barLen: "40cm (16インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "58コマ", chain: "91PX/VXL058E", bar: "-", note: "" },
-  { maker: "共立", models: ["CSE3501", "CSVE3501G", "CSVE3502G"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "95TXL068E", bar: "-", note: "" },
-  { maker: "共立", models: ["CSE3501", "CSVE3501G", "CSVE3502G"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "68コマ", chain: "21BPX068E", bar: "-", note: "" },
-
-  // CS3411G（PDF P.4原文通り修正：12" 25AP068E / 14" 25AP076E / 14" PS52）
-  { maker: "共立", models: ["CS3411G"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "25AP068E", bar: "-", note: "" },
-  { maker: "共立", models: ["CS3411G"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "25AP076E", bar: "140SDAA041", note: "" },
-  { maker: "共立", models: ["CS3411G"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "PS52", bar: "140SDEA041", note: "パワーシャープ（スターターキット: 541652 / 替刃: PS52 / 52E用）" },
-
-  { maker: "共立", models: ["CS3611G", "CSVE366"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "25AP076E", bar: "140SDAA041", note: "" },
-  { maker: "共立", models: ["CS3611G", "CSVE366"], barLen: "35cm (14インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "95TXL060E", bar: "-", note: "" },
-  { maker: "共立", models: ["CS3611G", "CSVE366"], barLen: "40cm (16インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "84コマ", chain: "25AP084E", bar: "-", note: "" },
-  { maker: "共立", models: ["CS3611G", "CSVE366"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "66コマ", chain: "95TXL066E", bar: "160TXLBK041", note: "" },
-  { maker: "共立", models: ["CS3611G", "CSVE366"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "95TXL068E", bar: "-", note: "" },
-  { maker: "共立", models: ["CS3611G", "CSVE366"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "68コマ", chain: "21BPX068E", bar: "-", note: "" },
-
-  { maker: "共立", models: ["CS3620G", "CSVE397", "CSVE397H"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "95TXL068E", bar: "-", note: "" },
-  { maker: "共立", models: ["CS3620G", "CSVE397", "CSVE397H"], barLen: "40cm (16インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "84コマ", chain: "25AP084E", bar: "-", note: "" },
-  { maker: "共立", models: ["CS3620G", "CSVE397", "CSVE397H"], barLen: "40cm (16インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "58コマ", chain: "91PX/VXL058E", bar: "160SDEA041", note: "パワーシャープ 56E用（キット: 541656 / 替刃: PS56）" },
-
-  { maker: "共立", models: ["CSA340", "CSA341"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "25AP068E", bar: "-", note: "" },
-  { maker: "共立", models: ["CSA340", "CSA341"], barLen: "30cm (12インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "47コマ", chain: "91F047E", bar: "-", note: "フルカッター仕様" },
-  { maker: "共立", models: ["CSA340", "CSA341"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "25AP076E", bar: "140SDAA041", note: "" },
-  { maker: "共立", models: ["CSA340", "CSA341"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "53コマ", chain: "91PX/VXL053E", bar: "140SDEA041", note: "パワーシャープ 52E用（キット: 541652 / 替刃: PS52）" },
-
-  { maker: "共立", models: ["CS350", "CS356", "CS357"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "25AP068E", bar: "-", note: "" },
-  { maker: "共立", models: ["CS350", "CS356", "CS357"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "25AP076E", bar: "140SDAA041", note: "" },
-  { maker: "共立", models: ["CS350", "CS356", "CS357"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "53コマ", chain: "91PX/VXL053E", bar: "140SDEA041", note: "パワーシャープ 52E用（キット: 541652 / 替刃: PS52）" },
-
-  { maker: "共立", models: ["CS37RS"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "25AP076E", bar: "140SDAA041", note: "" },
-  { maker: "共立", models: ["CS37RS"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "53コマ", chain: "91PX/VXL053E", bar: "140SDEA041", note: "パワーシャープ 52E用（キット: 541652 / 替刃: PS52）" },
-  { maker: "共立", models: ["CS37RS"], barLen: "35cm (14インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "95TXL060E", bar: "-", note: "" },
-  { maker: "共立", models: ["CS37RS"], barLen: "40cm (16インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "84コマ", chain: "25AP084E", bar: "-", note: "" },
-  { maker: "共立", models: ["CS37RS"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "66コマ", chain: "95TXL066E", bar: "160TXLBK041", note: "" },
-  { maker: "共立", models: ["CS37RS"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "95TXL068E", bar: "-", note: "" },
-  { maker: "共立", models: ["CS37RS"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "68コマ", chain: "21BPX068E", bar: "-", note: "" },
-
-  { maker: "共立", models: ["CS42RS", "CS42RSH", "CS43RS", "CS43RSH"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "95TXL068E", bar: "-", note: "" },
-  { maker: "共立", models: ["CS42RS", "CS42RSH", "CS43RS", "CS43RSH"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "68コマ", chain: "21BPX068E", bar: "-", note: "" },
-  { maker: "共立", models: ["CS42RS", "CS42RSH", "CS43RS", "CS43RSH"], barLen: "45cm (18インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "72コマ", chain: "95TXL072E", bar: "180MLBK041", note: "" },
-  { maker: "共立", models: ["CS42RS", "CS42RSH", "CS43RS", "CS43RSH"], barLen: "45cm (18インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "72コマ", chain: "21BPX072E", bar: "188VXLGK041", note: "" },
-
-  { maker: "共立", models: ["CS450", "CSVE4501", "CSVE4502", "CSVE4503"], barLen: "45cm (18インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "72コマ", chain: "95TXL072E", bar: "180MLBK041", note: "" },
-  { maker: "共立", models: ["CS450", "CSVE4501", "CSVE4502", "CSVE4503"], barLen: "45cm (18インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "72コマ", chain: "21BPX072E", bar: "188VXLGK041", note: "" },
-
-  { maker: "共立", models: ["CS480", "CSV5001", "CSV5001H", "CS500", "CS500H", "CS500DE", "CS500DEH"], barLen: "45cm (18インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "72コマ", chain: "21BPX072E", bar: "188VXLGK041", note: "" },
-  { maker: "共立", models: ["CS480", "CSV5001", "CSV5001H", "CS500", "CS500H", "CS500DE", "CS500DEH"], barLen: "50cm (20インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "80コマ", chain: "21BPX080E", bar: "-", note: "" },
-
-  { maker: "共立", models: ["CSV6000", "CS610"], barLen: "50cm (20インチ)", pitch: "3/8\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "72コマ", chain: "73DPX072E", bar: "-", note: "" },
-  { maker: "共立", models: ["CSV672", "CS73RS", "CS73RSH", "CS7330P", "CS7330PH"], barLen: "60cm (24インチ)", pitch: "3/8\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "84コマ", chain: "73DPX084E", bar: "-", note: "" },
-
-  // ==================== 新ダイワ (P.6-7, P.23) ====================
-  { maker: "新ダイワ", models: ["E2025TS"], barLen: "20cm (8インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "25AP052E", bar: "-", note: "" },
-  { maker: "新ダイワ", models: ["E2025TS"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "25AP060E", bar: "-", note: "" },
-  { maker: "新ダイワ", models: ["E2025TS"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "25AP068E", bar: "-", note: "" },
-
-  { maker: "新ダイワ", models: ["E2125TS", "E2125S"], barLen: "20cm (8インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "25AP052E", bar: "-", note: "" },
-  { maker: "新ダイワ", models: ["E2125TS", "E2125S"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "25AP060E", bar: "-", note: "" },
-  { maker: "新ダイワ", models: ["E2125TS", "E2125S"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "25AP068E", bar: "-", note: "" },
-  { maker: "新ダイワ", models: ["E2125TS"], barLen: "20cm (8インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "38コマ", chain: "80TXL038E", bar: "084TXLNA041", note: "スピードカットナノ適用（スプロケット: 629318）" },
-  { maker: "新ダイワ", models: ["E2125TS"], barLen: "25cm (10インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "46コマ", chain: "80TXL046E", bar: "104TXLNA041", note: "スピードカットナノ適用（キット: 637235 / スプロケット: 629318）" },
-  { maker: "新ダイワ", models: ["E2125TS"], barLen: "30cm (12インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "51コマ", chain: "80TXL051E", bar: "124TXLNA041", note: "スピードカットナノ適用（キット: 637236 / スプロケット: 629318）" },
-  { maker: "新ダイワ", models: ["E2125TS"], barLen: "35cm (14インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "59コマ", chain: "80TXL059E", bar: "144TXLNA041", note: "スピードカットナノ適用（キット: 637237 / スプロケット: 629318）" },
-
-  { maker: "新ダイワ", models: ["E1126T", "E1126S", "E1327TS"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "25AP060E", bar: "-", note: "" },
-  { maker: "新ダイワ", models: ["E1126T", "E1126S", "E1327TS"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "25AP068E", bar: "-", note: "" },
-  { maker: "新ダイワ", models: ["E1327S", "E1427S"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "25AP060E", bar: "-", note: "" },
-  { maker: "新ダイワ", models: ["E1327S", "E1427S"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "25AP068E", bar: "-", note: "" },
-
-  { maker: "新ダイワ", models: ["E3034S-AC"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "25AP068E", bar: "-", note: "" },
-  { maker: "新ダイワ", models: ["E3034S-AC"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "25AP076E", bar: "140SDAA041", note: "" },
-  { maker: "新ダイワ", models: ["E3034S-AC"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "53コマ", chain: "91PX/VXL053E", bar: "140SDEA041", note: "パワーシャープ 52E用（キット: 541652 / 替刃: PS52）" },
-
-  { maker: "新ダイワ", models: ["E2034S-AC", "EA2030S", "EA2031S"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "25AP068E", bar: "-", note: "" },
-  { maker: "新ダイワ", models: ["E2034S-AC", "EA2030S", "EA2031S"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "25AP076E", bar: "140SDAA041", note: "" },
-  { maker: "新ダイワ", models: ["E2034S-AC", "EA2030S", "EA2031S"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "53コマ", chain: "91PX/VXL053E", bar: "140SDEA041", note: "パワーシャープ 52E用（キット: 541652 / 替刃: PS52）" },
-
-  { maker: "新ダイワ", models: ["E2035S", "E2135S"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "25AP076E", bar: "140SDAA041", note: "" },
-  { maker: "新ダイワ", models: ["E2035S", "E2135S"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "53コマ", chain: "91PX/VXL053E", bar: "140SDEA041", note: "パワーシャープ 52E用（キット: 541652 / 替刃: PS52）" },
-
-  { maker: "新ダイワ", models: ["E2235S"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "25AP076E", bar: "140SDAA041", note: "" },
-  { maker: "新ダイワ", models: ["E2235S"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "91PX/VXL052E", bar: "140SDEA041", note: "パワーシャープ 52E用（キット: 541652 / 替刃: PS52）" },
-  { maker: "新ダイワ", models: ["E2235S"], barLen: "40cm (16インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "84コマ", chain: "25AP084E", bar: "-", note: "" },
-  { maker: "新ダイワ", models: ["E2235S-S"], barLen: "40cm (16インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "58コマ", chain: "91PX/VXL058E", bar: "160SDEA041", note: "パワーシャープ 56E用（キット: 541656 / 替刃: PS56）" },
-
-  { maker: "新ダイワ", models: ["E350AV"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "25AP076E", bar: "140SDAA041", note: "" },
-  { maker: "新ダイワ", models: ["E350AV"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "53コマ", chain: "91PX/VXL053E", bar: "140SDEA041", note: "パワーシャープ 52E用" },
-  { maker: "新ダイワ", models: ["E350AV"], barLen: "40cm (16インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "86コマ", chain: "25AP086E", bar: "-", note: "" },
-
-  { maker: "新ダイワ", models: ["E1038S", "E1038GS", "E2038S", "E2038GS", "E1039S", "E1039GS", "EA2037S"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "25AP076E", bar: "140SDAA041", note: "" },
-  { maker: "新ダイワ", models: ["E1038S", "E1038GS", "E2038S", "E2038GS", "E1039S", "E1039GS", "EA2037S"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "53コマ", chain: "91PX/VXL053E", bar: "140SDEA041", note: "パワーシャープ 52E用" },
-  { maker: "新ダイワ", models: ["E1038S", "E1038GS", "E2038S", "E2038GS", "E1039S", "E1039GS", "EA2037S"], barLen: "35cm (14インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "95TXL060E", bar: "-", note: "" },
-  { maker: "新ダイワ", models: ["E1038S", "E1038GS", "E2038S", "E2038GS", "E1039S", "E1039GS", "EA2037S"], barLen: "40cm (16インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "84コマ", chain: "25AP084E", bar: "-", note: "" },
-  { maker: "新ダイワ", models: ["E1038S", "E1038GS", "E2038S", "E2038GS", "E1039S", "E1039GS", "EA2037S"], barLen: "40cm (16インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "58コマ", chain: "91PX/VXL058E", bar: "160SDEA041", note: "パワーシャープ 56E用" },
-  { maker: "新ダイワ", models: ["E1038S", "E1038GS", "E2038S", "E2038GS", "E1039S", "E1039GS", "EA2037S"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "66コマ", chain: "95TXL066E", bar: "160TXLBK041", note: "" },
-  { maker: "新ダイワ", models: ["E1038S", "E1038GS", "E2038S", "E2038GS", "E1039S", "E1039GS", "EA2037S"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "95TXL068E", bar: "-", note: "" },
-
-  { maker: "新ダイワ", models: ["E2038SR", "E2038GSR"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "25AP076E", bar: "140SDAA041", note: "" },
-  { maker: "新ダイワ", models: ["E2038SR", "E2038GSR"], barLen: "35cm (14インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "95TXL060E", bar: "-", note: "" },
-  { maker: "新ダイワ", models: ["E2038SR", "E2038GSR"], barLen: "40cm (16インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "84コマ", chain: "25AP084E", bar: "-", note: "" },
-  { maker: "新ダイワ", models: ["E2038SR", "E2038GSR"], barLen: "40cm (16インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "58コマ", chain: "91PX/VXL058E", bar: "160SDEA041", note: "パワーシャープ 56E用" },
-  { maker: "新ダイワ", models: ["E2038SR", "E2038GSR"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "95TXL068E", bar: "-", note: "" },
-
-  { maker: "新ダイワ", models: ["SSE3000S", "SSE3001S"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "53コマ", chain: "91PX/VXL053E", bar: "140SDET041", note: "パワーシャープ 52E用" },
-  { maker: "新ダイワ", models: ["SSE3400S"], barLen: "40cm (16インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "58コマ", chain: "91PX/VXL058E", bar: "160SDET041", note: "パワーシャープ 56E用" },
-
-  { maker: "新ダイワ", models: ["E3041-EC", "E1040D", "E1042", "E1042GS"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "95TXL068E", bar: "-", note: "" },
-  { maker: "新ダイワ", models: ["E3041-EC", "E1040D", "E1042", "E1042GS"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "68コマ", chain: "21BPX068E", bar: "-", note: "" },
-  { maker: "新ダイワ", models: ["E3041-EC", "E1040D", "E1042", "E1042GS"], barLen: "45cm (18インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "72コマ", chain: "21BPX072E", bar: "188VXLGK041", note: "" },
-
-  { maker: "新ダイワ", models: ["E3043SP", "E3043GSP", "E3045S"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "95TXL068E", bar: "-", note: "" },
-  { maker: "新ダイワ", models: ["E3043SP", "E3043GSP", "E3045S"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "68コマ", chain: "21BPX068E", bar: "-", note: "" },
-  { maker: "新ダイワ", models: ["E3043SP", "E3043GSP", "E3045S"], barLen: "45cm (18インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "72コマ", chain: "95TXL072E", bar: "180MLBK041", note: "" },
-  { maker: "新ダイワ", models: ["E3043SP", "E3043GSP", "E3045S"], barLen: "45cm (18インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "72コマ", chain: "21BPX072E", bar: "188VXLGK041", note: "" },
-
-  { maker: "新ダイワ", models: ["E1048S", "E1048GS", "E2048S", "E2050D", "E2050GD", "E2050DS", "E2050GDS", "E1145S", "E1145GS", "E1145SP", "E1145GSP"], barLen: "45cm (18インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "72コマ", chain: "21BPX072E", bar: "188VXLGK041", note: "" },
-  { maker: "新ダイワ", models: ["E1048S", "E1048GS", "E2048S", "E2050D", "E2050GD", "E2050DS", "E2050GDS", "E1145S", "E1145GS", "E1145SP", "E1145GSP"], barLen: "48cm (19インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "76コマ", chain: "21BPX076E", bar: "-", note: "" },
-  { maker: "新ダイワ", models: ["E1048S", "E1048GS", "E2048S", "E2050D", "E2050GD", "E2050DS", "E2050GDS", "E1145S", "E1145GS", "E1145SP", "E1145GSP"], barLen: "50cm (20インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "80コマ", chain: "21BPX080E", bar: "-", note: "" },
-
-  { maker: "新ダイワ", models: ["E1060D"], barLen: "50cm (20インチ)", pitch: "3/8\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "72コマ", chain: "73DPX072E", bar: "-", note: "" },
-  { maker: "新ダイワ", models: ["E3073DP", "E3073GDP", "E757E"], barLen: "60cm (24インチ)", pitch: "3/8\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "84コマ", chain: "73DPX084E", bar: "-", note: "" },
-
-  // ==================== ECHO (P.8, P.19) ====================
-  { maker: "ECHO", models: ["ECS2735TN", "ECS2735WN"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "91PX/VXL052E", bar: "140SDET041", note: "インテンズバー仕様（パワーシャープ: PS52）" },
-  { maker: "ECHO", models: ["ECS300T", "ECS300T/S", "ECS300TPS", "ECS300W", "ECS300T/N"], barLen: "25cm (10インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "40コマ", chain: "91PX040EC", bar: "100SDEA041", note: "" },
-  { maker: "ECHO", models: ["ECS300T", "ECS300T/S", "ECS300TPS", "ECS300W", "ECS300T/N"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "25AP060E", bar: "-", note: "" },
-  { maker: "ECHO", models: ["ECS300T", "ECS300T/S", "ECS300TPS", "ECS300W", "ECS300T/N"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "91PX052EC", bar: "140SDET041", note: "インテンズバー仕様（パワーシャープ: PS52）" },
-  { maker: "ECHO", models: ["ECS300T", "ECS300T/S", "ECS300TPS", "ECS300W", "ECS300T/N"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "PS52", bar: "140SDET041", note: "パワーシャープ専用仕様（インテンズバー）" },
-
-  { maker: "ECHO", models: ["ECS352A", "GC301", "GC302", "GC302PS", "GC305", "GC306", "GC306PS", "GC330T", "GC331T", "GC35A", "GC351", "GC35AL", "GC351L", "GC351J"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "91PX052EC / PS52", bar: "140SDET041", note: "インテンズバー仕様（PSモデルはパワーシャープPS52）" },
-  { maker: "ECHO", models: ["GC370", "GC371"], barLen: "40cm (16インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "57コマ", chain: "91PX057EC", bar: "160SDET041", note: "インテンズバー仕様（パワーシャープ: PS56）" },
-
-  { maker: "ECHO", models: ["GC420", "GC421"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "25AP076EC", bar: "140SDAA041", note: "" },
-  { maker: "ECHO", models: ["GC420", "GC421"], barLen: "40cm (16インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "58コマ", chain: "91PX058EC", bar: "-", note: "パワーシャープ: PS56" },
-  { maker: "ECHO", models: ["GC420", "GC421"], barLen: "45cm (18インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "72コマ", chain: "21BPX072EC", bar: "188VXLGK041", note: "" },
-
-  { maker: "ECHO", models: ["CS7330P", "CS7330PH"], barLen: "60cm (24インチ)", pitch: "3/8\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "84コマ", chain: "73DPX084E", bar: "-", note: "" },
-  { maker: "ECHO", models: ["BCS310", "BCS310T"], barLen: "30cm (12インチ)", pitch: "3/8\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "45コマ", chain: "90PX045E", bar: "120SDEA041", note: "電動チェンソー" },
-  { maker: "ECHO", models: ["BCS510T"], barLen: "20cm (8インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "25AP052E", bar: "-", note: "電動チェンソー" },
-  { maker: "ECHO", models: ["BCS510T"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "25AP060E", bar: "-", note: "電動チェンソー" },
-  { maker: "ECHO", models: ["BC510W"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "25AP068E", bar: "-", note: "電動チェンソー" },
-  { maker: "ECHO", models: ["BC530"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "25AP076E", bar: "140SDAA041", note: "電動チェンソー" },
-
-  // ==================== シングウ (P.8-9, P.23) ====================
-  { maker: "シングウ", models: ["XV250TD"], barLen: "20cm (8インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "25AP052E", bar: "-", note: "" },
-  { maker: "シングウ", models: ["XV250TD"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "25AP060E", bar: "-", note: "" },
-  { maker: "シングウ", models: ["XV250TD"], barLen: "20cm (8インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "38コマ", chain: "80TXL038E", bar: "084TXLNA041", note: "スピードカットナノ適用（スプロケット: 629318）" },
-  { maker: "シングウ", models: ["XV250TD"], barLen: "25cm (10インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "46コマ", chain: "80TXL046E", bar: "104TXLNA041", note: "スピードカットナノ適用（キット: 637235 / スプロケット: 629318）" },
-  { maker: "シングウ", models: ["XV250TD"], barLen: "30cm (12インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "51コマ", chain: "80TXL051E", bar: "124TXLNA041", note: "スピードカットナノ適用（キット: 637236 / スプロケット: 629318）" },
-  { maker: "シングウ", models: ["XV250TD"], barLen: "35cm (14インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "59コマ", chain: "80TXL059E", bar: "144TXLNA041", note: "スピードカットナノ適用（キット: 637237 / スプロケット: 629318）" },
-
-  { maker: "シングウ", models: ["SP271T", "SP272T", "SP273T", "SP274T", "SPE275T", "SPE275TD"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "25AP060E", bar: "-", note: "" },
-  { maker: "シングウ", models: ["SP271", "SP272", "SP273", "SPE275", "XV276", "XV250D"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "25AP068E", bar: "-", note: "" },
-  { maker: "シングウ", models: ["SP331", "SP332", "SPK323"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "25AP076E", bar: "140SDAA041", note: "" },
-
-  { maker: "シングウ", models: ["XV380D"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "25AP076E", bar: "140SDAA041", note: "" },
-  { maker: "シングウ", models: ["XV380D"], barLen: "35cm (14インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "95TXL060E", bar: "-", note: "" },
-  { maker: "シングウ", models: ["XV380D"], barLen: "40cm (16インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "84コマ", chain: "25AP084E", bar: "-", note: "" },
-  { maker: "シングウ", models: ["XV380D"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "66コマ", chain: "95TXL066E", bar: "160TXLBK041", note: "" },
-
-  { maker: "シングウ", models: ["SV3510", "SV3510D", "SVK3520D", "SV36", "SV3810", "SV3810D"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "25AP076E", bar: "140SDAA041", note: "" },
-  { maker: "シングウ", models: ["SV3510", "SV3510D", "SVK3520D", "SV36", "SV3810", "SV3810D"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "53コマ", chain: "91PX/VXL053E", bar: "140SDEA041", note: "パワーシャープ 52E用" },
-  { maker: "シングウ", models: ["SV3510", "SV3510D", "SVK3520D", "SV36", "SV3810", "SV3810D"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "PS52", bar: "140SDEA041", note: "パワーシャープ専用仕様" },
-  { maker: "シングウ", models: ["SV3510", "SV3510D", "SVK3520D", "SV36", "SV3810", "SV3810D"], barLen: "40cm (16インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "84コマ", chain: "25AP084E", bar: "-", note: "" },
-  { maker: "シングウ", models: ["SV3510", "SV3510D", "SVK3520D", "SV36", "SV3810", "SV3810D"], barLen: "40cm (16インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "58コマ", chain: "91PX/VXL058E", bar: "160SDEA041", note: "パワーシャープ 56E用" },
-  { maker: "シングウ", models: ["SV3510", "SV3510D", "SVK3520D", "SV36", "SV3810", "SV3810D"], barLen: "40cm (16インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "56コマ", chain: "PS56", bar: "160SDEA041", note: "パワーシャープ専用仕様" },
-
-  { maker: "シングウ", models: ["SVK3920D", "SV39"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "25AP076E", bar: "140SDAA041", note: "" },
-  { maker: "シングウ", models: ["SVK3920D", "SV39"], barLen: "35cm (14インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "95TXL060E", bar: "-", note: "" },
-  { maker: "シングウ", models: ["SVK3920D", "SV39"], barLen: "40cm (16インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "84コマ", chain: "25AP084E", bar: "-", note: "" },
-  { maker: "シングウ", models: ["SVK3920D", "SV39"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "66コマ", chain: "95TXL066E", bar: "160TXLBK041", note: "" },
-
-  { maker: "シングウ", models: ["XV420D", "XV420DH", "XV430D", "SV4010D", "SV4010DH", "SVK4020D", "SVK4020H", "SVK4030D", "SVK4030H", "SV4310D", "SVK4320D"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "95TXL068E", bar: "-", note: "" },
-  { maker: "シングウ", models: ["XV420D", "XV420DH", "XV430D", "SV4010D", "SV4010DH", "SVK4020D", "SVK4020H", "SVK4030D", "SVK4030H", "SV4310D", "SVK4320D"], barLen: "45cm (18インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "72コマ", chain: "95TXL072E", bar: "180MLBK041", note: "" },
-
-  { maker: "シングウ", models: ["SVK340D", "SVK345D", "SVK346D", "XV3470"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "25AP076E", bar: "140SDAA041", note: "" },
-  { maker: "シングウ", models: ["efco137", "Oleo-mac 936", "Oleo-mac 937", "GS37", "GS371"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "91PX/VXL052E", bar: "140SDEA041", note: "パワーシャープ 52E用" },
-  { maker: "シングウ", models: ["efco137PS"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "PS52", bar: "140SDEA041", note: "パワーシャープ専用仕様" },
-  { maker: "シングウ", models: ["efco137PS"], barLen: "40cm (16インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "56コマ", chain: "PS56", bar: "160SDEA041", note: "パワーシャープ専用仕様" },
-  { maker: "シングウ", models: ["efco141SP", "Oleo-mac 940C", "Oleo-mac 941CX", "GS41", "GS411"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "66コマ", chain: "95TXL066E", bar: "160TXLBK041", note: "" },
-  { maker: "シングウ", models: ["GS45", "GS451"], barLen: "45cm (18インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "72コマ", chain: "95TXL072E", bar: "180MLBK041", note: "" },
-
-  // ==================== ゼノア (P.10-11, P.23) ====================
-  { maker: "ゼノア", models: ["G2000T", "G2050T"], barLen: "20cm (8インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "25AP052E", bar: "-", note: "" },
-  { maker: "ゼノア", models: ["G2000T", "G2050T"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "25AP060E", bar: "-", note: "" },
-  { maker: "ゼノア", models: ["G2100T", "G2200T"], barLen: "20cm (8インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "25AP052E", bar: "-", note: "" },
-  { maker: "ゼノア", models: ["G2100T", "G2200T"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "25AP060E", bar: "-", note: "" },
-  { maker: "ゼノア", models: ["G2100T", "G2200T"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "25AP068E", bar: "-", note: "" },
-  { maker: "ゼノア", models: ["G2501T", "G2551T", "G2501TEZ-F", "G2551TEZ-F"], barLen: "20cm (8インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "25AP052E", bar: "-", note: "" },
-  { maker: "ゼノア", models: ["G2501T", "G2551T", "G2501TEZ-F", "G2551TEZ-F"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "25AP060E", bar: "-", note: "" },
-  { maker: "ゼノア", models: ["G2501T", "G2551T", "G2501TEZ-F", "G2551TEZ-F"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "25AP068E", bar: "-", note: "" },
-
-  { maker: "ゼノア", models: ["GZ2700T", "GZ2800T"], barLen: "20cm (8インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "25AP052E", bar: "-", note: "" },
-  { maker: "ゼノア", models: ["GZ2700T", "GZ2800T"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "25AP060E", bar: "-", note: "" },
-  { maker: "ゼノア", models: ["GZ2700T", "GZ2800T"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "25AP068E", bar: "-", note: "" },
-  { maker: "ゼノア", models: ["GZ2700T", "GZ2800T"], barLen: "20cm (8インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "38コマ", chain: "80TXL038E", bar: "084TXLNA041", note: "スピードカットナノ適用（スプロケット: 627943）" },
-  { maker: "ゼノア", models: ["GZ2700T", "GZ2800T"], barLen: "25cm (10インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "46コマ", chain: "80TXL046E", bar: "104TXLNA041", note: "スピードカットナノ適用（スプロケット: 627943）" },
-  { maker: "ゼノア", models: ["GZ2700T", "GZ2800T"], barLen: "30cm (12インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "51コマ", chain: "80TXL051E", bar: "124TXLNA041", note: "スピードカットナノ適用（スプロケット: 627943）" },
-  { maker: "ゼノア", models: ["GZ2700T", "GZ2800T"], barLen: "35cm (14インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "59コマ", chain: "80TXL059E", bar: "144TXLNA041", note: "スピードカットナノ適用（スプロケット: 627943）" },
-
-  { maker: "ゼノア", models: ["G3401EZ"], barLen: "30cm (12インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "45コマ", chain: "91PX/VXL045E", bar: "120SDEA041", note: "" },
-  { maker: "ゼノア", models: ["G3401EZ"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "25AP076E", bar: "140SDAA041", note: "" },
-  { maker: "ゼノア", models: ["G3401EZ"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "91PX/VXL052E", bar: "140SDEA041", note: "" },
-
-  { maker: "ゼノア", models: ["GZ330EZ", "GZ3500T-EZ"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "25AP068E", bar: "-", note: "" },
-  { maker: "ゼノア", models: ["GZ330EZ", "GZ3500T-EZ"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "25AP076E", bar: "140SDAA041", note: "" },
-  { maker: "ゼノア", models: ["GZ330EZ", "GZ3500T-EZ"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "91PX/VXL052E", bar: "140SDEA041", note: "" },
-  { maker: "ゼノア", models: ["GZ330EZ", "GZ3500T-EZ"], barLen: "40cm (16インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "84コマ", chain: "25AP084E", bar: "-", note: "" },
-
-  { maker: "ゼノア", models: ["G3650EZ", "GZ360", "GZ360EZ", "GZ3700EZ", "GZ3800EZ", "GZ3850EZ", "GZ381EZ"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "25AP076E", bar: "140SDAA041", note: "" },
-  { maker: "ゼノア", models: ["G3650EZ", "GZ360", "GZ360EZ", "GZ3700EZ", "GZ3800EZ", "GZ3850EZ", "GZ381EZ"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "91PX/VXL052E", bar: "140SDEA041", note: "" },
-  { maker: "ゼノア", models: ["G3650EZ", "GZ360", "GZ360EZ", "GZ3700EZ", "GZ3800EZ", "GZ3850EZ", "GZ381EZ"], barLen: "40cm (16インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "84コマ", chain: "25AP084E", bar: "-", note: "" },
-  { maker: "ゼノア", models: ["G3650EZ", "GZ360", "GZ360EZ", "GZ3700EZ", "GZ3800EZ", "GZ3850EZ", "GZ381EZ"], barLen: "40cm (16インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "58コマ", chain: "91PX/VXL058E", bar: "160SDEA041", note: "" },
-
-  { maker: "ゼノア", models: ["GZ3750", "GZ3900EZ", "GZ3900H-EZ", "GZ3950EZ", "GZ3950H-EZ"], barLen: "33cm (13インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "56コマ", chain: "95TXL056E", bar: "-", note: "" },
-  { maker: "ゼノア", models: ["GZ3750", "GZ3900EZ", "GZ3900H-EZ", "GZ3950EZ", "GZ3950H-EZ"], barLen: "35cm (14インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "95TXL060E", bar: "-", note: "" },
-  { maker: "ゼノア", models: ["GZ3750", "GZ3900EZ", "GZ3900H-EZ", "GZ3950EZ", "GZ3950H-EZ"], barLen: "35cm (14インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "60コマ", chain: "21BPX060E", bar: "-", note: "" },
-  { maker: "ゼノア", models: ["GZ3750", "GZ3900EZ", "GZ3900H-EZ", "GZ3950EZ", "GZ3950H-EZ"], barLen: "38cm (15インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "64コマ", chain: "95TXL064E", bar: "-", note: "" },
-  { maker: "ゼノア", models: ["GZ3750", "GZ3900EZ", "GZ3900H-EZ", "GZ3950EZ", "GZ3950H-EZ"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "66コマ", chain: "95TXL066E", bar: "160TXLBK041", note: "" },
-  { maker: "ゼノア", models: ["GZ3750", "GZ3900EZ", "GZ3900H-EZ", "GZ3950EZ", "GZ3950H-EZ"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "66コマ", chain: "21BPX066E", bar: "168VXLGK041", note: "" },
-  { maker: "ゼノア", models: ["GZ3750", "GZ3900EZ", "GZ3900H-EZ", "GZ3950EZ", "GZ3950H-EZ"], barLen: "43cm (17インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "68コマ", chain: "21BPX068E", bar: "-", note: "" },
-  { maker: "ゼノア", models: ["GZ3750", "GZ3900EZ", "GZ3900H-EZ", "GZ3950EZ", "GZ3950H-EZ"], barLen: "45cm (18インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "72コマ", chain: "95TXL072E", bar: "180MLBK041", note: "" },
-  { maker: "ゼノア", models: ["GZ3750", "GZ3900EZ", "GZ3900H-EZ", "GZ3950EZ", "GZ3950H-EZ"], barLen: "45cm (18インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "72コマ", chain: "21BPX072E", bar: "188VXLGK041", note: "" },
-
-  { maker: "ゼノア", models: ["GZ4300EZ", "GZ4300H-EZ", "GZ4350EZ", "G4350H-EZ"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "66コマ", chain: "95TXL066E", bar: "160TXLBK095", note: "" },
-  { maker: "ゼノア", models: ["GZ4300EZ", "GZ4300H-EZ", "GZ4350EZ", "G4350H-EZ"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "66コマ", chain: "21BPX066E", bar: "168VXLGK095", note: "" },
-  { maker: "ゼノア", models: ["GZ4300EZ", "GZ4300H-EZ", "GZ4350EZ", "G4350H-EZ"], barLen: "45cm (18インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "72コマ", chain: "95TXL072E", bar: "180TXLBK095", note: "" },
-  { maker: "ゼノア", models: ["GZ4300EZ", "GZ4300H-EZ", "GZ4350EZ", "G4350H-EZ"], barLen: "45cm (18インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "72コマ", chain: "21BPX072E", bar: "188VXLGK095", note: "" },
-
-  { maker: "ゼノア", models: ["G4501P", "G4501HP", "G5001P", "G5001HP", "G5201P", "G5201HP"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "66コマ", chain: "21BPX066E", bar: "168VXLGK095", note: "" },
-  { maker: "ゼノア", models: ["G4501P", "G4501HP", "G5001P", "G5001HP", "G5201P", "G5201HP"], barLen: "45cm (18インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "72コマ", chain: "21BPX072E", bar: "188VXLGK095", note: "" },
-  { maker: "ゼノア", models: ["G4501P", "G4501HP", "G5001P", "G5001HP", "G5201P", "G5201HP"], barLen: "50cm (20インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "80コマ", chain: "21BPX080E", bar: "-", note: "" },
-
-  // ==================== ハスクバーナ (P.12-13, P.19, P.23) ====================
-  { maker: "ハスクバーナ", models: ["T425", "T525"], barLen: "20cm (8インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "25AP052E", bar: "-", note: "" },
-  { maker: "ハスクバーナ", models: ["T425", "T525"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "25AP060E", bar: "-", note: "" },
-  { maker: "ハスクバーナ", models: ["T425", "T525"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "25AP068E", bar: "-", note: "" },
-  { maker: "ハスクバーナ", models: ["T525"], barLen: "25cm (10インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "46コマ", chain: "80TXL046E", bar: "104TXLNA095", note: "スピードカットナノ適用（キット: 637264 / スプロケット: 627943）" },
-  { maker: "ハスクバーナ", models: ["T525"], barLen: "30cm (12インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "51コマ", chain: "80TXL051E", bar: "124TXLNA095", note: "スピードカットナノ適用（キット: 637265 / スプロケット: 627943）" },
-  { maker: "ハスクバーナ", models: ["T525"], barLen: "35cm (14インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "59コマ", chain: "80TXL059E", bar: "144TXLNA095", note: "スピードカットナノ適用（キット: 637266 / スプロケット: 627943）" },
-
-  { maker: "ハスクバーナ", models: ["540", "T540 XP", "T540 XP II"], barLen: "25cm (10インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "46コマ", chain: "80TXL046E", bar: "104TXLNA095", note: "スピードカットナノ適用（キット: 614387 / スプロケット: 610728N）" },
-  { maker: "ハスクバーナ", models: ["540", "T540 XP", "T540 XP II"], barLen: "30cm (12インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "51コマ", chain: "80TXL051E", bar: "124TXLNA095", note: "スピードカットナノ適用（キット: 614390 / スプロケット: 610728N）" },
-  { maker: "ハスクバーナ", models: ["540", "T540 XP", "T540 XP II"], barLen: "35cm (14インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "59コマ", chain: "80TXL059E", bar: "144TXLNA095", note: "スピードカットナノ適用（キット: 614393 / スプロケット: 610728N）" },
-  { maker: "ハスクバーナ", models: ["540", "T540 XP", "T540 XP II"], barLen: "40cm (16インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "64コマ", chain: "80TXL064E", bar: "164TXLNA095", note: "スピードカットナノ適用（キット: 614397 / スプロケット: 610728N）" },
-
-  { maker: "ハスクバーナ", models: ["120e Mark II", "135 Mark II", "135e", "236e"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "91PX/VXL052E", bar: "140SDEA041", note: "" },
-  { maker: "ハスクバーナ", models: ["120e Mark II", "135 Mark II", "135e", "236e"], barLen: "40cm (16インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "56コマ", chain: "91PX/VXL056E", bar: "160SDEA041", note: "" },
-
-  { maker: "ハスクバーナ", models: ["439", "T435"], barLen: "30cm (12インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "45コマ", chain: "91PX/VXL045E", bar: "120SDEA095", note: "" },
-  { maker: "ハスクバーナ", models: ["439", "T435"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "91PX/VXL052E", bar: "140SDEA095", note: "" },
-  { maker: "ハスクバーナ", models: ["T435"], barLen: "25cm (10インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "46コマ", chain: "80TXL046E", bar: "104TXLNA095", note: "スピードカットナノ適用（キット: 614388 / スプロケット: 610729N）" },
-  { maker: "ハスクバーナ", models: ["T435"], barLen: "30cm (12インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "51コマ", chain: "80TXL051E", bar: "124TXLNA095", note: "スピードカットナノ適用（キット: 614391 / スプロケット: 610729N）" },
-  { maker: "ハスクバーナ", models: ["T435"], barLen: "35cm (14インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "59コマ", chain: "80TXL059E", bar: "144TXLNA095", note: "スピードカットナノ適用（キット: 614395 / スプロケット: 610729N）" },
-  { maker: "ハスクバーナ", models: ["T435"], barLen: "40cm (16インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "64コマ", chain: "80TXL064E", bar: "164TXLNA095", note: "スピードカットナノ適用（キット: 614398 / スプロケット: 610729N）" },
-
-  { maker: "ハスクバーナ", models: ["T540XP Mark III", "540XP Mark III"], barLen: "30cm (12インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "51コマ", chain: "80TXL051E", bar: "124TXLNA095", note: "" },
-  { maker: "ハスクバーナ", models: ["T540XP Mark III", "540XP Mark III"], barLen: "35cm (14インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "59コマ", chain: "80TXL059E", bar: "144TXLNA095", note: "" },
-  { maker: "ハスクバーナ", models: ["T540XP Mark III", "540XP Mark III"], barLen: "40cm (16インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "64コマ", chain: "80TXL064E", bar: "164TXLNA095", note: "" },
-
-  { maker: "ハスクバーナ", models: ["440e", "440e II", "445e", "445e II"], barLen: "38cm (15インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "64コマ", chain: "95TXL064E", bar: "150TXLBK095", note: "" },
-  { maker: "ハスクバーナ", models: ["440e", "440e II", "445e", "445e II"], barLen: "38cm (15インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "64コマ", chain: "21BPX064E", bar: "158VXLGK095", note: "" },
-  { maker: "ハスクバーナ", models: ["440e", "440e II", "445e", "445e II"], barLen: "45cm (18インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "72コマ", chain: "95TXL072E", bar: "180TXLBK095", note: "" },
-  { maker: "ハスクバーナ", models: ["440e", "440e II", "445e", "445e II"], barLen: "45cm (18インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "72コマ", chain: "21BPX072E", bar: "188VXLGK095", note: "" },
-  { maker: "ハスクバーナ", models: ["445e", "445e II"], barLen: "50cm (20インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "80コマ", chain: "95TXL080E", bar: "200TXLBK095", note: "" },
-  { maker: "ハスクバーナ", models: ["445e", "445e II"], barLen: "50cm (20インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "80コマ", chain: "21BPX080E", bar: "208VXLGK095", note: "" },
-
-  { maker: "ハスクバーナ", models: ["346XP", "346XPG", "346XP New edition", "346XPG New edition", "353", "543XP", "543XPG", "545", "545 Mark II", "550XP", "550XPG", "550XP Mark II", "550XPG Mark II", "555", "560XP", "560XPG"], barLen: "38cm (15インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "64コマ", chain: "95TXL064E", bar: "150TXLBK095", note: "" },
-  { maker: "ハスクバーナ", models: ["346XP", "346XPG", "346XP New edition", "346XPG New edition", "353", "543XP", "543XPG", "545", "545 Mark II", "550XP", "550XPG", "550XP Mark II", "550XPG Mark II", "555", "560XP", "560XPG"], barLen: "38cm (15インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "64コマ", chain: "21BPX064E", bar: "158VXLGK095", note: "" },
-  { maker: "ハスクバーナ", models: ["346XP", "346XPG", "346XP New edition", "346XPG New edition", "353", "543XP", "543XPG", "545", "545 Mark II", "550XP", "550XPG", "550XP Mark II", "550XPG Mark II", "555", "560XP", "560XPG"], barLen: "45cm (18インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "72コマ", chain: "95TXL072E", bar: "180TXLBK095", note: "" },
-  { maker: "ハスクバーナ", models: ["346XP", "346XPG", "346XP New edition", "346XPG New edition", "353", "543XP", "543XPG", "545", "545 Mark II", "550XP", "550XPG", "550XP Mark II", "550XPG Mark II", "555", "560XP", "560XPG"], barLen: "45cm (18インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "72コマ", chain: "21BPX072E", bar: "188VXLGK095", note: "" },
-  { maker: "ハスクバーナ", models: ["346XP New edition", "346XPG New edition", "550XP Mark II", "550XPG Mark II"], barLen: "48〜49cm (19インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "95TXL076E", bar: "-", note: "" },
-  { maker: "ハスクバーナ", models: ["346XP New edition", "346XPG New edition", "550XP Mark II", "550XPG Mark II"], barLen: "48〜49cm (19インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "76コマ", chain: "21BPX076E", bar: "-", note: "" },
-  { maker: "ハスクバーナ", models: ["346XP", "346XPG", "550XP", "550XP Mark II", "560XP", "560XPG"], barLen: "50cm (20インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "80コマ", chain: "95TXL080E", bar: "200TXLBK095", note: "" },
-  { maker: "ハスクバーナ", models: ["346XP", "346XPG", "550XP", "550XP Mark II", "560XP", "560XPG"], barLen: "50cm (20インチ)", pitch: ".325\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "80コマ", chain: "21BPX080E", bar: "208VXLGK095", note: "" },
-
-  { maker: "ハスクバーナ", models: ["365 Special", "562XP", "562XPG", "565", "572XP", "572XPG", "576XP", "576XPG"], barLen: "46cm (18インチ)", pitch: "3/8\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "68コマ", chain: "73LPX068E", bar: "188VXLHD009", note: "" },
-  { maker: "ハスクバーナ", models: ["365 Special", "562XP", "562XPG", "565", "572XP", "572XPG", "576XP", "576XPG"], barLen: "50cm (20インチ)", pitch: "3/8\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "72コマ", chain: "73LPX072E / 73EXL072E", bar: "208RNDD009", note: "" },
-  { maker: "ハスクバーナ", models: ["390XP", "395XPG", "592XP", "592XPG"], barLen: "50cm (20インチ)", pitch: "3/8\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "72コマ", chain: "73EXL072E", bar: "208RNDD009", note: "" },
-  { maker: "ハスクバーナ", models: ["390XP", "395XPG", "592XP", "592XPG"], barLen: "60cm (24インチ)", pitch: "3/8\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "82 / 84コマ", chain: "73LPX082E / 73EXL084E", bar: "248RNDD009", note: "機種により82Eまたは84E" },
-  { maker: "ハスクバーナ", models: ["390XP", "395XPG", "592XP", "592XPG"], barLen: "70cm (28インチ)", pitch: "3/8\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "92コマ", chain: "73LPX092E / 73EXL092E", bar: "288RNDD009", note: "" },
-  { maker: "ハスクバーナ", models: ["395XPG"], barLen: "85cm (34インチ)", pitch: ".404\"", gaugeMm: "1.6mm", gaugeInch: ".063\"", links: "102コマ", chain: "59ACL102E", bar: "-", note: "" },
-  { maker: "ハスクバーナ", models: ["3120XP"], barLen: "90cm (36インチ)", pitch: "3/8\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "115コマ", chain: "73EXL115E", bar: "368RNDD009", note: "" },
-  { maker: "ハスクバーナ", models: ["3120XP"], barLen: "100cm (40インチ)", pitch: ".404\"", gaugeMm: "1.6mm", gaugeInch: ".063\"", links: "116コマ", chain: "59ACL116E", bar: "-", note: "" },
-  { maker: "ハスクバーナ", models: ["3120XP"], barLen: "150cm (60インチ)", pitch: ".404\"", gaugeMm: "1.6mm", gaugeInch: ".063\"", links: "168コマ", chain: "59ACL168E", bar: "-", note: "" },
-
-  { maker: "ハスクバーナ", models: ["120i", "136Li"], barLen: "30cm (12インチ)", pitch: "3/8\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "45コマ", chain: "90PX045E", bar: "-", note: "電動チェンソー" },
-  { maker: "ハスクバーナ", models: ["T535i XP"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "60コマ", chain: "純正1.1mm仕様 (60E)", bar: "-", note: "1/4\" .043\" 純正規格（ナノ適用可）" },
-  { maker: "ハスクバーナ", models: ["535i XP", "T535i XP", "536Li XP", "T536Li XP", "540i XP", "540i XPG", "T540i XP", "T540i XPG"], barLen: "25cm (10インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "46コマ", chain: "80TXL046E", bar: "104TXLNA095", note: "スピードカットナノ適用（キット: 614389 / スプロケット: 610730N）" },
-  { maker: "ハスクバーナ", models: ["535i XP", "T535i XP", "536Li XP", "T536Li XP", "540i XP", "540i XPG", "T540i XP", "T540i XPG"], barLen: "30cm (12インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "51コマ", chain: "80TXL051E", bar: "124TXLNA095", note: "電動チェンソー（SP21G相当 / キット: 614392）" },
-  { maker: "ハスクバーナ", models: ["535i XP", "T535i XP", "536Li XP", "T536Li XP", "540i XP", "540i XPG", "T540i XP", "T540i XPG"], barLen: "35cm (14インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "59コマ", chain: "80TXL059E", bar: "144TXLNA095", note: "電動チェンソー（SP21G相当 / キット: 614396）" },
-  { maker: "ハスクバーナ", models: ["535i XP", "T535i XP", "536Li XP", "T536Li XP", "540i XP", "540i XPG", "T540i XP", "T540i XPG"], barLen: "40cm (16インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "64コマ", chain: "80TXL064E", bar: "164TXLNA095", note: "電動チェンソー（SP21G相当 / キット: 614399）" },
-
-  // ==================== スチール (P.14-15, P.21, P.22) ====================
-  { maker: "スチール", models: ["MS 150 C-E", "MS 151 C-E", "MS 150 TC-E", "MS 151 TC-E"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "56コマ", chain: "純正1.1mm仕様 (56E)", bar: "-", note: "1/4\" .043\" 純正規格（ナノ適用可）" },
-  { maker: "スチール", models: ["MS 150 C-E", "MS 151 C-E", "MS 150 TC-E", "MS 151 TC-E"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "64コマ", chain: "純正1.1mm仕様 (64E)", bar: "-", note: "1/4\" .043\" 純正規格（ナノ適用可）" },
-  { maker: "スチール", models: ["MS 150", "MS 150T", "MS 151", "MS 151T", "MS 150 C-E", "MS 151 C-E", "MS 150 TC-E", "MS 151 TC-E"], barLen: "25cm (10インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "46コマ", chain: "80TXL046E", bar: "104TXLNA074", note: "スピードカットナノ適用（キット: 635137 / スプロケット: 610727N）" },
-  { maker: "スチール", models: ["MS 150", "MS 150T", "MS 151", "MS 151T", "MS 150 C-E", "MS 151 C-E", "MS 150 TC-E", "MS 151 TC-E"], barLen: "30cm (12インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "51コマ", chain: "80TXL051E", bar: "124TXLNA074", note: "スピードカットナノ適用（キット: 614383 / スプロケット: 610727N）" },
-  { maker: "スチール", models: ["MS 150", "MS 150T", "MS 151", "MS 151T", "MS 150 C-E", "MS 151 C-E", "MS 150 TC-E", "MS 151 TC-E"], barLen: "35cm (14インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "59コマ", chain: "80TXL059E", bar: "144TXLNA074", note: "スピードカットナノ適用（キット: 614382 / スプロケット: 610727N）" },
-
-  { maker: "スチール", models: ["MS 162", "MS 162 C-BE", "MS 172", "MS 172 C-BE", "MS 182", "MS 182 C-BE", "MS 212", "MS 212 C-BE"], barLen: "30cm (12インチ)", pitch: "3/8\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "44コマ", chain: "90PX044E", bar: "-", note: "" },
-  { maker: "スチール", models: ["MS 162", "MS 162 C-BE", "MS 172", "MS 172 C-BE", "MS 182", "MS 182 C-BE", "MS 212", "MS 212 C-BE"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "50コマ", chain: "90PX050E", bar: "-", note: "" },
-  { maker: "スチール", models: ["MS 162", "MS 162 C-BE", "MS 172", "MS 172 C-BE", "MS 182", "MS 182 C-BE", "MS 212", "MS 212 C-BE"], barLen: "40cm (16インチ)", pitch: "3/8\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "55コマ", chain: "90PX055E", bar: "-", note: "" },
-  { maker: "スチール", models: ["MS 182", "MS 182 C-BE", "MS 212", "MS 212 C-BE"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "50コマ", chain: "91PX/VXL050E", bar: "-", note: "" },
-  { maker: "スチール", models: ["MS 182", "MS 182 C-BE", "MS 212", "MS 212 C-BE"], barLen: "40cm (16インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "55コマ", chain: "91PX/VXL055E", bar: "-", note: "" },
-  { maker: "スチール", models: ["MS 212", "MS 212 C-BE"], barLen: "45cm (18インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "61コマ", chain: "91PX/VXL061E", bar: "-", note: "" },
-
-  { maker: "スチール", models: ["MS 170", "MS 170 C-E", "MS 180", "MS 180 C-BE", "MS 181 C-BE"], barLen: "30cm (12インチ)", pitch: "3/8\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "44コマ", chain: "90PX044E", bar: "124MLEA074", note: "" },
-  { maker: "スチール", models: ["MS 170", "MS 170 C-E", "MS 180", "MS 180 C-BE", "MS 181 C-BE"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "50コマ", chain: "90PX050E", bar: "144MLEA074", note: "" },
-  { maker: "スチール", models: ["MS 170", "MS 170 C-E", "MS 180", "MS 180 C-BE", "MS 181 C-BE"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "50コマ", chain: "91PX/VXL050E", bar: "140SDEA074", note: "1.3mmバー装着車" },
-  { maker: "スチール", models: ["MS 170", "MS 170 C-E", "MS 180", "MS 180 C-BE", "MS 181 C-BE"], barLen: "40cm (16インチ)", pitch: "3/8\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "55コマ", chain: "90PX055E", bar: "-", note: "" },
-  { maker: "スチール", models: ["MS 170", "MS 170 C-E", "MS 180", "MS 180 C-BE", "MS 181 C-BE"], barLen: "40cm (16インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "55コマ", chain: "91PX/VXL055E", bar: "160SDEA074", note: "" },
-  { maker: "スチール", models: ["MS 170", "MS 171", "MS 180", "MS 181"], barLen: "30cm (12インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "51コマ", chain: "80TXL051E", bar: "124TXLNA074", note: "スピードカットナノ適用（キット: 637259 / スプロケット: 610726N）" },
-  { maker: "スチール", models: ["MS 170", "MS 171", "MS 180", "MS 181"], barLen: "35cm (14インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "59コマ", chain: "80TXL059E", bar: "144TXLNA074", note: "スピードカットナノ適用（キット: 614384 / スプロケット: 610726N）" },
-  { maker: "スチール", models: ["MS 170", "MS 171", "MS 180", "MS 181"], barLen: "40cm (16インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "64コマ", chain: "80TXL064E", bar: "164TXLNA074", note: "スピードカットナノ適用（キット: 614385 / スプロケット: 610726N）" },
-
-  { maker: "スチール", models: ["MS 192 C", "MS 192 T", "MS 194 C-E", "MS 194 TC-E"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "56コマ", chain: "25AP056E", bar: "-", note: "" },
-  { maker: "スチール", models: ["MS 192 C", "MS 192 T", "MS 194 C-E", "MS 194 TC-E"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "64コマ", chain: "25AP064E", bar: "-", note: "" },
-  { maker: "スチール", models: ["MS 192 C", "MS 192 T", "MS 194 C-E", "MS 194 TC-E"], barLen: "30cm (12インチ)", pitch: "3/8\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "44コマ", chain: "90PX044E", bar: "124MLEA074", note: "" },
-  { maker: "スチール", models: ["MS 192 C", "MS 192 T", "MS 194 C-E", "MS 194 TC-E"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "50コマ", chain: "90PX050E", bar: "144MLEA074", note: "" },
-
-  { maker: "スチール", models: ["MS 200", "MS 200T", "MS 201 C-M", "MS 201 EM", "MS 201 TC-M"], barLen: "30cm (12インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "44コマ", chain: "91PX/VXL044E", bar: "120SDEA074", note: "" },
-  { maker: "スチール", models: ["MS 200", "MS 200T", "MS 201 C-M", "MS 201 EM", "MS 201 TC-M"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "50コマ", chain: "91PX/VXL050E", bar: "140SDEA074", note: "" },
-  { maker: "スチール", models: ["MS 200", "MS 200T", "MS 201 C-M", "MS 201 EM", "MS 201 TC-M"], barLen: "40cm (16インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "55コマ", chain: "91PX/VXL055E", bar: "160SDEA074", note: "" },
-
-  { maker: "スチール", models: ["MS 192", "MS 192 T", "MS 193", "MS 193 T", "MS 194", "MS 194 T", "MS 200", "MS 200T", "MS 201", "MS 201 T"], barLen: "25cm (10インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "46コマ", chain: "80TXL046E", bar: "104TXLNA074", note: "スピードカットナノ適用（キット: 614379 / スプロケット: 610725N）" },
-  { maker: "スチール", models: ["MS 192", "MS 192 T", "MS 193", "MS 193 T", "MS 194", "MS 194 T", "MS 200", "MS 200T", "MS 201", "MS 201 T"], barLen: "30cm (12インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "51コマ", chain: "80TXL051E", bar: "124TXLNA074", note: "スピードカットナノ適用（キット: 614380 / スプロケット: 610725N）" },
-  { maker: "スチール", models: ["MS 192", "MS 192 T", "MS 193", "MS 193 T", "MS 194", "MS 194 T", "MS 200", "MS 200T", "MS 201", "MS 201 T"], barLen: "35cm (14インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "59コマ", chain: "80TXL059E", bar: "144TXLNA074", note: "スピードカットナノ適用（キット: 614377 / スプロケット: 610725N）" },
-  { maker: "スチール", models: ["MS 192", "MS 192 T", "MS 193", "MS 193 T", "MS 194", "MS 194 T", "MS 200", "MS 200T", "MS 201", "MS 201 T"], barLen: "40cm (16インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "64コマ", chain: "80TXL064E", bar: "164TXLNA074", note: "スピードカットナノ適用（キット: 614381 / スプロケット: 610725N）" },
-
-  { maker: "スチール", models: ["MS 210", "MS 211 C", "MS 211 C-BE", "MS 230", "MS 230 C-BE", "MS 231 C-BE", "MS 241 C-M", "MS 241 C-MVW", "MS 250", "MS 250 C", "MS 250 C-BE", "MS 251 C-BE"], barLen: "30cm (12インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "44コマ", chain: "91PX/VXL044E", bar: "120SDEA074", note: "" },
-  { maker: "スチール", models: ["MS 210", "MS 211 C", "MS 211 C-BE", "MS 230", "MS 230 C-BE", "MS 231 C-BE", "MS 241 C-M", "MS 241 C-MVW", "MS 250", "MS 250 C", "MS 250 C-BE", "MS 251 C-BE"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "50コマ", chain: "91PX/VXL050E", bar: "140SDEA074", note: "" },
-  { maker: "スチール", models: ["MS 210", "MS 211 C", "MS 211 C-BE", "MS 230", "MS 230 C-BE", "MS 231 C-BE", "MS 241 C-M", "MS 241 C-MVW", "MS 250", "MS 250 C", "MS 250 C-BE", "MS 251 C-BE"], barLen: "40cm (16インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "55コマ", chain: "91PX/VXL055E", bar: "160SDEA074", note: "" },
-  { maker: "スチール", models: ["MS 250", "MS 250 C", "MS 250 C-BE"], barLen: "45cm (18インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "61〜62コマ", chain: "91PX/VXL062E", bar: "-", note: "" },
-
-  { maker: "スチール", models: ["MS 240", "MS 260", "MS 260 C", "MS 261", "MS 261-VW", "MS 261 C-M", "MS 261 C-MVW", "MS 271 C-BE", "MS 280 C"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.6mm", gaugeInch: ".063\"", links: "67コマ", chain: "22BPX067E", bar: "163VXLGD025", note: "" },
-  { maker: "スチール", models: ["MS 240", "MS 260", "MS 260 C", "MS 261", "MS 261-VW", "MS 261 C-M", "MS 261 C-MVW", "MS 271 C-BE", "MS 280 C"], barLen: "45cm (18インチ)", pitch: ".325\"", gaugeMm: "1.6mm", gaugeInch: ".063\"", links: "74コマ", chain: "22BPX074E", bar: "183VXLGD025", note: "" },
-  { maker: "スチール", models: ["MS 261 C-M", "MS 261 C-MVW", "MS 280 C"], barLen: "50cm (20インチ)", pitch: ".325\"", gaugeMm: "1.6mm", gaugeInch: ".063\"", links: "81コマ", chain: "22BPX081E", bar: "203VXLGD025", note: "" },
-
-  { maker: "スチール", models: ["MS 290", "MS 291 C-BE", "MS 361", "MS 361 C", "MS 361 VW", "MS 362 C-M", "MS 362 W", "MS 390", "MS 440", "MS 440-VW", "MS 441", "MS 441-VW", "MS 460", "MS 460-VW", "MS 462 C-M", "MS 462 C-MVW", "MS 500i", "MS 500i W"], barLen: "40cm (16インチ)", pitch: "3/8\"", gaugeMm: "1.6mm", gaugeInch: ".063\"", links: "60コマ", chain: "75DPX060E", bar: "163VXLHD025", note: "" },
-  { maker: "スチール", models: ["MS 290", "MS 291 C-BE", "MS 361", "MS 361 C", "MS 361 VW", "MS 362 C-M", "MS 362 W", "MS 390", "MS 440", "MS 440-VW", "MS 441", "MS 441-VW", "MS 460", "MS 460-VW", "MS 462 C-M", "MS 462 C-MVW", "MS 500i", "MS 500i W"], barLen: "45cm (18インチ)", pitch: "3/8\"", gaugeMm: "1.6mm", gaugeInch: ".063\"", links: "66コマ", chain: "75DPX066E", bar: "183VXLHD025", note: "" },
-  { maker: "スチール", models: ["MS 290", "MS 291 C-BE", "MS 361", "MS 361 C", "MS 361 VW", "MS 362 C-M", "MS 362 W", "MS 390", "MS 440", "MS 440-VW", "MS 441", "MS 441-VW", "MS 460", "MS 460-VW", "MS 462 C-M", "MS 462 C-MVW", "MS 500i", "MS 500i W"], barLen: "50cm (20インチ)", pitch: "3/8\"", gaugeMm: "1.6mm", gaugeInch: ".063\"", links: "72コマ", chain: "75DPX072E", bar: "203VXLHD025", note: "" },
-  { maker: "スチール", models: ["MS 460", "MS 460-VW", "MS 462 C-M", "MS 462 C-MVW", "MS 500i", "MS 500i W", "MS 660 W", "MS 661 C-M"], barLen: "63cm (24インチ)", pitch: "3/8\"", gaugeMm: "1.6mm", gaugeInch: ".063\"", links: "84コマ", chain: "75DPX084E", bar: "243RNDD025", note: "" },
-  { maker: "スチール", models: ["MS 661 C-M"], barLen: "71cm (28インチ)", pitch: "3/8\"", gaugeMm: "1.6mm", gaugeInch: ".063\"", links: "91コマ", chain: "75DPX091E", bar: "283RNDD025", note: "" },
-
-  { maker: "スチール", models: ["MS 880", "MS 881"], barLen: "63cm (25インチ)", pitch: ".404\"", gaugeMm: "1.6mm", gaugeInch: ".063\"", links: "80コマ", chain: "59ACL080E", bar: "-", note: "" },
-  { maker: "スチール", models: ["MS 880", "MS 881"], barLen: "75cm (30インチ)", pitch: ".404\"", gaugeMm: "1.6mm", gaugeInch: ".063\"", links: "91コマ", chain: "59ACL091E", bar: "-", note: "" },
-  { maker: "スチール", models: ["MS 880", "MS 881"], barLen: "90cm (36インチ)", pitch: ".404\"", gaugeMm: "1.6mm", gaugeInch: ".063\"", links: "104コマ", chain: "59ACL104E", bar: "-", note: "" },
-  { maker: "スチール", models: ["MS 880"], barLen: "105cm (41インチ)", pitch: ".404\"", gaugeMm: "1.6mm", gaugeInch: ".063\"", links: "123コマ", chain: "59ACL123E", bar: "-", note: "" },
-  { maker: "スチール", models: ["MS 880"], barLen: "120cm (47インチ)", pitch: ".404\"", gaugeMm: "1.6mm", gaugeInch: ".063\"", links: "138コマ", chain: "59ACL138E", bar: "-", note: "" },
-
-  { maker: "スチール", models: ["MSA 60 C-B", "MSA 70 C-B", "MSA 120 C-B", "MSA 140 C-B"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "64コマ", chain: "純正1.1mm仕様 (64E)", bar: "-", note: "1/4\" .043\" スチール純正規格" },
-  { maker: "スチール", models: ["MSA 160 C-B", "MSA 200 C-B"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "72コマ", chain: "純正1.1mm仕様 (72E)", bar: "-", note: "1/4\" .043\" スチール純正規格" },
-  { maker: "スチール", models: ["MSA 161 T"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "57コマ", chain: "純正1.1mm仕様 (57E)", bar: "-", note: "ナノ適用可（キット: 637260 / 80TXL046E）" },
-  { maker: "スチール", models: ["MSA 161 T"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "65コマ", chain: "純正1.1mm仕様 (65E)", bar: "-", note: "ナノ適用可（キット: 637261 / 80TXL051E）" },
-  { maker: "スチール", models: ["MSA 220 C-B", "MSA 220 TC-O"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "50コマ", chain: "91PX050E", bar: "140SDEA074", note: "電動チェンソー" },
-  { maker: "スチール", models: ["MSA 220 C-B", "MSA 220 TC-O"], barLen: "40cm (16インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "55コマ", chain: "91PX055E", bar: "160SDEA074", note: "電動チェンソー" },
-  { maker: "スチール", models: ["MSE 141", "MSE 170 C-B"], barLen: "30cm (12インチ)", pitch: "3/8\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "44コマ", chain: "90PX044E", bar: "124MLEA074", note: "1.3mmバー仕様は91PX044E (120SDEA074)" },
-  { maker: "スチール", models: ["MSE 141", "MSE 170 C-B"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "50コマ", chain: "90PX050E", bar: "144MLEA074", note: "1.3mmバー仕様は91PX050E (140SDEA074)" },
-  { maker: "スチール", models: ["GTA26"], barLen: "10cm (4インチ)", pitch: "1/4\"", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "28コマ", chain: "純正1.1mm仕様 (28E)", bar: "-", note: "1/4\" .043\" 純正規格" },
-
-  // ==================== 丸山製作所 / BIG M (P.16-17) ====================
-  { maker: "丸山製作所", models: ["MCV3100", "MCV3100T", "MCV3101"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "25AP060E", bar: "-", note: "" },
-  { maker: "丸山製作所", models: ["MCV3100", "MCV3100T", "MCV3101"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "25AP068E", bar: "-", note: "" },
-  { maker: "丸山製作所", models: ["MCV3100", "MCV3100T", "MCV3101"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "25AP076E", bar: "140SDAA041", note: "" },
-  { maker: "丸山製作所", models: ["MCV3100PW"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "PS52", bar: "140SDEA041", note: "パワーシャープ専用仕様（キット: 541652）" },
-  { maker: "丸山製作所", models: ["MLC3100R", "MLC3101T"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "25AP068E", bar: "-", note: "" },
-  { maker: "丸山製作所", models: ["MCZ255T", "MCZ256"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "25AP060E", bar: "-", note: "" },
-  { maker: "丸山製作所", models: ["MCZ255T", "MCZ256"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "25AP068E", bar: "-", note: "" },
-  { maker: "丸山製作所", models: ["MCV3501", "MCZ355AP", "MLC3501R"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "25AP076E", bar: "140SDAA041", note: "" },
-  { maker: "丸山製作所", models: ["MCV3501", "MCZ355AP", "MLC3501R"], barLen: "40cm (16インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "84コマ", chain: "25AP084E", bar: "-", note: "" },
-  { maker: "丸山製作所", models: ["MCZ355"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "91PX/VXL052E", bar: "140SDEA041", note: "" },
-  { maker: "丸山製作所", models: ["MCZ355"], barLen: "40cm (16インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "57コマ", chain: "91PX/VXL057E", bar: "160SDEA041", note: "" },
-  { maker: "丸山製作所", models: ["MCZ375", "MCZ375-1", "MCV392D"], barLen: "40cm (16インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "84コマ", chain: "25AP084E", bar: "-", note: "" },
-  { maker: "丸山製作所", models: ["MLC3900R"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "66コマ", chain: "95TXL066E", bar: "160TXLBK041", note: "" },
-  { maker: "丸山製作所", models: ["MLC4300R"], barLen: "45cm (18インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "72コマ", chain: "95TXL072E", bar: "180MLBK041", note: "" },
-
-  { maker: "BIG M", models: ["CST311S-CW"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "25F060E", bar: "-", note: "フルカッター仕様" },
-  { maker: "BIG M", models: ["CST310S", "CST310M", "CSR310S", "CSR310M", "CST311S", "CST311M", "CSR311S", "CSR311M", "RMC33T", "RMC33TS", "RMC33RS", "CSR3515"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "91PX/VXL052E", bar: "140SDET041", note: "インテンズバー仕様" },
-  { maker: "BIG M", models: ["CST310S-PW", "CSR310S-PW", "CST310M-PW", "CSR310M-PW", "CST311S-PW", "CST311M-PW"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "PS52", bar: "140SDET041", note: "パワーシャープ専用・インテンズバー仕様" },
-
-  // ==================== 京セラインダストリアルツールズ (P.17, P.19) ====================
-  { maker: "京セラインダストリアルツールズ", models: ["ES-3025V", "ESK-3625V"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "25F060E", bar: "-", note: "フルカッター仕様" },
-  { maker: "京セラインダストリアルツールズ", models: ["ES-3035", "ES-3135"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "91PX/VXL052E", bar: "140SDET041", note: "インテンズバー仕様" },
-  { maker: "京セラインダストリアルツールズ", models: ["ESK-3630"], barLen: "30cm (12インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "45コマ", chain: "91PX/VXL045E", bar: "120SDEA041", note: "" },
-  { maker: "京セラインダストリアルツールズ", models: ["ESK-3435", "ESK-3635", "ESK-3835"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "91PX/VXL052E", bar: "140SDEA041", note: "" },
-  { maker: "京セラインダストリアルツールズ", models: ["ESK-3740"], barLen: "40cm (16インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "58コマ", chain: "91PX/VXL058E", bar: "-", note: "" },
-  { maker: "京セラインダストリアルツールズ", models: ["ESK-3840"], barLen: "40cm (16インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "56コマ", chain: "91PX/VXL056E", bar: "160SDEA041", note: "" },
-  { maker: "京セラインダストリアルツールズ", models: ["ESK-4140"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "66コマ", chain: "95TXL066E", bar: "160TXLBK041", note: "" },
-  { maker: "京セラインダストリアルツールズ", models: ["ESK-2730"], barLen: "30cm (12インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "47コマ", chain: "91PX047E", bar: "-", note: "" },
-
-  { maker: "京セラインダストリアルツールズ", models: ["CS-2501", "CS-2502", "BCS-1800L1"], barLen: "25cm (10インチ)", pitch: "3/8\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "40コマ", chain: "90PX040E", bar: "-", note: "電動チェンソー" },
-  { maker: "京セラインダストリアルツールズ", models: ["CS-3001", "CS-3002", "CS-3005", "BCS-1830", "BCS-1830L5"], barLen: "30cm (12インチ)", pitch: "3/8\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "45コマ", chain: "90PX045E", bar: "124MLEA041", note: "電動チェンソー" },
-  { maker: "京セラインダストリアルツールズ", models: ["CS-3601", "CS-3602", "CS-3605", "BCS-1836", "BCS-1836L5", "DCS3640L2"], barLen: "36cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "52コマ", chain: "90PX052E", bar: "144MLEA041", note: "電動チェンソー" },
-  { maker: "京セラインダストリアルツールズ", models: ["CS-3010S", "CS-3010SC"], barLen: "30cm (12インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "45コマ", chain: "91PX/VXL045E", bar: "120SDEA041", note: "電動チェンソー" },
-  { maker: "京セラインダストリアルツールズ", models: ["CS-3610S", "CS-3610SC"], barLen: "36cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "91PX/VXL052E", bar: "140SDEA041", note: "電動チェンソー" },
-  { maker: "京セラインダストリアルツールズ", models: ["CS-361A", "CS-362FS", "GCS-1500"], barLen: "36cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "91F052E", bar: "140SDEA041", note: "フルカッター仕様" },
-  { maker: "京セラインダストリアルツールズ", models: ["CS-402FS"], barLen: "40cm (16インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "56コマ", chain: "91F056E", bar: "160SDEA041", note: "フルカッター仕様" },
-  { maker: "京セラインダストリアルツールズ", models: ["BPCS-1800L1"], barLen: "15cm (6インチ)", pitch: "3/8\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "28コマ", chain: "90PX028E", bar: "-", note: "電動チェンソー" },
-  { maker: "京セラインダストリアルツールズ", models: ["BCS-1810L1", "BHCS-1810L1"], barLen: "10cm (4インチ)", pitch: "1/4\"", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "28コマ", chain: "純正1.1mm仕様 (28E)", bar: "-", note: "1/4\" .043\" 純正規格" },
-
-  // ==================== マキタ (P.17, P.20-21) ====================
-  { maker: "マキタ", models: ["ME230T", "ME230TR"], barLen: "20cm (8インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "25AP052E", bar: "-", note: "エンジンチェンソー" },
-  { maker: "マキタ", models: ["ME230T", "ME230TR"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "25AP060E", bar: "-", note: "エンジンチェンソー" },
-  { maker: "マキタ", models: ["ME332", "ME332T", "ME333", "ME333T", "MDE336", "MDE340", "MDE350", "MEA3110TM", "MEA3201M", "MEA3500M", "MEA3500MR", "MEA3600M", "MEA3600MR"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "91PX/VXL052E", bar: "140SDEA041", note: "エンジンチェンソー" },
-  { maker: "マキタ", models: ["MEA3600MFR"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "25AP076E", bar: "140SDAA041", note: "エンジンチェンソー" },
-  { maker: "マキタ", models: ["MDE354", "MDE400", "MDE430", "MDE3440", "MEA3500L", "MEA3500LR", "MEA3502L", "MEA3600L", "MEA3600LR", "MEA4300L", "MEA4300LR"], barLen: "40cm (16インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "56コマ", chain: "91PX/VXL056E", bar: "160SDEA041", note: "エンジンチェンソー" },
-  { maker: "マキタ", models: ["MEA3600LFR"], barLen: "40cm (16インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "84コマ", chain: "25AP084E", bar: "-", note: "エンジンチェンソー" },
-  { maker: "マキタ", models: ["MDE435", "MEA4300G", "MEA4300GR"], barLen: "45cm (18インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "72コマ", chain: "95TXL072E", bar: "180MLBK041", note: "エンジンチェンソー" },
-  { maker: "マキタ", models: ["MEA5000G", "MEA5000GR", "MEA5600GR"], barLen: "45cm (18インチ)", pitch: "3/8\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "64コマ", chain: "73LPX064E", bar: "188VXLHK095", note: "エンジンチェンソー" },
-  { maker: "マキタ", models: ["MEA6100UR"], barLen: "50cm (20インチ)", pitch: "3/8\"", gaugeMm: "1.5mm", gaugeInch: ".058\"", links: "72コマ", chain: "73LPX072E", bar: "-", note: "エンジンチェンソー" },
-
-  { maker: "マキタ", models: ["UC120D", "UC121D", "UC122D"], barLen: "11.5cm (4.5インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "42コマ", chain: "25AP042E", bar: "-", note: "電動チェンソー" },
-  { maker: "マキタ", models: ["MUC204D"], barLen: "20cm (8インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "25AP052E", bar: "-", note: "電動チェンソー" },
-  { maker: "マキタ", models: ["MUC204D"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "25AP060E", bar: "-", note: "電動チェンソー" },
-  { maker: "マキタ", models: ["MUC254D", "MUC256DF", "MUC002G"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "25AP060E", bar: "-", note: "25AP仕様" },
-  { maker: "マキタ", models: ["MUC254D", "5011NB"], barLen: "27cm (11インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "64コマ", chain: "25AP064E", bar: "-", note: "電動チェンソー" },
-  { maker: "マキタ", models: ["MUC008G"], barLen: "20cm (8インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "25AP052E", bar: "-", note: "電動チェンソー" },
-  { maker: "マキタ", models: ["MUC008G"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "25AP060E", bar: "-", note: "電動チェンソー" },
-  { maker: "マキタ", models: ["MUC008G"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "25AP068E", bar: "-", note: "電動チェンソー" },
-  { maker: "マキタ", models: ["MUC009G", "MUC019GZ"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "25AP068E", bar: "-", note: "電動チェンソー" },
-  { maker: "マキタ", models: ["MUC009G", "MUC019GZ"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "25AP076E", bar: "140SDAA041", note: "電動チェンソー" },
-  { maker: "マキタ", models: ["MUC009G", "MUC019GZ"], barLen: "40cm (16インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "84コマ", chain: "25AP084E", bar: "-", note: "電動チェンソー" },
-  { maker: "マキタ", models: ["MUC250D", "MUC252D"], barLen: "25cm (10インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "40コマ", chain: "91PX040E", bar: "100SDEA041", note: "電動チェンソー" },
-  { maker: "マキタ", models: ["5012B", "M5012G", "MUC301", "MUC303D", "MUC3041", "M501"], barLen: "30cm (12インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "45〜46コマ", chain: "91PX045E / 91PX046E", bar: "120SDEA041", note: "5012B等は45E、MUC301/3041等は46E" },
-  { maker: "マキタ", models: ["UC3500", "MUC350", "MUC351", "MUC352D", "MUC353D", "MUC3541", "D5014", "5014B"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "91PX052E", bar: "140SDEA041", note: "" },
-  { maker: "マキタ", models: ["UC4000", "UC400", "MUC401", "MUC4041", "5016B", "D5016", "M502"], barLen: "40cm (16インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "56〜59コマ", chain: "91PX056E / 91PX059E", bar: "160SDEA041", note: "標準56E（D5016は59E）" },
-  { maker: "マキタ", models: ["M503", "MUC307D"], barLen: "30cm (12インチ)", pitch: "3/8\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "46コマ", chain: "90PX046E", bar: "-", note: "電動チェンソー" },
-  { maker: "マキタ", models: ["M504", "MUC357D"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "52コマ", chain: "90PX052E", bar: "144MLEA041", note: "電動チェンソー" },
-  { maker: "マキタ", models: ["MUC100D", "MUC101D"], barLen: "10cm", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "26コマ", chain: "80TXL026E", bar: "-", note: "ハンディソー" },
-  { maker: "マキタ", models: ["MUC150D"], barLen: "15cm", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "32コマ", chain: "80TXL032E", bar: "-", note: "ハンディソー" },
-  { maker: "マキタ", models: ["MUC018GZR"], barLen: "20cm (8インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "38コマ", chain: "80TXL038E", bar: "-", note: "薄刃80TXL仕様" },
-  { maker: "マキタ", models: ["MUC018GZR"], barLen: "25cm (10インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "46コマ", chain: "80TXL046E", bar: "104TXLNA041", note: "薄刃80TXL仕様" },
-  { maker: "マキタ", models: ["MUC018GZR"], barLen: "30cm (12インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "51コマ", chain: "80TXL051E", bar: "124TXLNA041", note: "薄刃80TXL仕様" },
-  { maker: "マキタ", models: ["MUC306D", "MUC353D", "MUC355D", "MUC356D", "MUC400D", "MUC405D"], barLen: "30cm (12インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "51コマ", chain: "80TXL051E", bar: "124TXLNA041", note: "薄刃80TXL仕様" },
-  { maker: "マキタ", models: ["MUC306D", "MUC353D", "MUC355D", "MUC356D", "MUC400D", "MUC405D"], barLen: "35cm (14インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "59コマ", chain: "80TXL059E", bar: "144TXLNA041", note: "薄刃80TXL仕様" },
-  { maker: "マキタ", models: ["MUC306D", "MUC353D", "MUC355D", "MUC356D", "MUC400D", "MUC405D"], barLen: "40cm (16インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "64コマ", chain: "80TXL064E", bar: "164TXLNA041", note: "薄刃80TXL仕様" },
-  { maker: "マキタ", models: ["MUC009G", "MUC019GZ"], barLen: "45cm (18インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "70コマ", chain: "80TXL070E", bar: "-", note: "薄刃80TXL仕様" },
-  { maker: "マキタ", models: ["MUC027G", "MUC022GRU"], barLen: "30cm (12インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "51コマ", chain: "80TXL051E", bar: "124TXLNA041", note: "薄刃80TXL仕様" },
-  { maker: "マキタ", models: ["MUC027G", "MUC022GRU"], barLen: "35cm (14インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "59コマ", chain: "80TXL059E", bar: "144TXLNA041", note: "薄刃80TXL仕様" },
-  { maker: "マキタ", models: ["MUC027G"], barLen: "40cm (16インチ)", pitch: ".325\" LP", gaugeMm: "1.1mm", gaugeInch: ".043\"", links: "64コマ", chain: "80TXL064E", bar: "164TXLNA041", note: "薄刃80TXL仕様" },
-
-  // ==================== HIKOKI (P.18) ====================
-  { maker: "HIKOKI", models: ["CS33EB"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "91PX/VXL052E", bar: "140SDEA041", note: "" },
-  { maker: "HIKOKI", models: ["CS33EB"], barLen: "40cm (16インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "57コマ", chain: "91PX/VXL057E", bar: "160SDEA041", note: "" },
-  { maker: "HIKOKI", models: ["CS33EDP"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "91PX/VXL052E", bar: "140SDEA041", note: "" },
-  { maker: "HIKOKI", models: ["CS33EDTP"], barLen: "30cm (12インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "45コマ", chain: "91PX/VXL045E", bar: "120SDEA041", note: "" },
-  { maker: "HIKOKI", models: ["CS33EDTP"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "91PX/VXL052E", bar: "140SDEA041", note: "" },
-  { maker: "HIKOKI", models: ["CS40EF"], barLen: "40cm (16インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "84コマ", chain: "25AP084E", bar: "-", note: "" },
-  { maker: "HIKOKI", models: ["CS40EA"], barLen: "45cm (18インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "72コマ", chain: "95TXL072E", bar: "180MLBK041", note: "" },
-  { maker: "HIKOKI", models: ["CS51EAP"], barLen: "50cm (20インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "78コマ", chain: "20BPX078E", bar: "-", note: "" },
-
-  // ==================== タナカ (P.18) ====================
-  { maker: "タナカ", models: ["TCS2800S", "TCS2850S"], barLen: "25cm (10インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "60コマ", chain: "25AP060E", bar: "-", note: "" },
-  { maker: "タナカ", models: ["TCS2800S", "TCS2850S"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "25AP068E", bar: "-", note: "" },
-  { maker: "タナカ", models: ["TCS33EB", "TCS33EDP"], barLen: "30cm (12インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "45コマ", chain: "91PX/VXL045E", bar: "120SDEA041", note: "" },
-  { maker: "タナカ", models: ["TCS33EB", "TCS33EDP"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "91PX/VXL052E", bar: "140SDEA041", note: "" },
-  { maker: "タナカ", models: ["TCS33EB", "TCS33EDP"], barLen: "40cm (16インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "57コマ", chain: "91PX/VXL057E", bar: "160SDEA041", note: "" },
-  { maker: "タナカ", models: ["TCS33EDTP"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "91PX/VXL052E", bar: "140SDET041", note: "インテンズバー仕様" },
-  { maker: "タナカ", models: ["TCS40EA"], barLen: "45cm (18インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "72コマ", chain: "95TXL072E", bar: "180MLBK041", note: "" },
-  { maker: "タナカ", models: ["TCS3301PFS", "TCS3351PFS"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "25AP068E", bar: "-", note: "" },
-  { maker: "タナカ", models: ["TCS3301PFS", "TCS3351PFS"], barLen: "30cm (12インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "45コマ", chain: "91PX/VXL045E", bar: "120SDEA041", note: "" },
-  { maker: "タナカ", models: ["TCS3301PFS", "TCS3351PFS"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "91PX/VXL052E", bar: "140SDEA041", note: "" },
-  { maker: "タナカ", models: ["ECS3302", "ECS3309", "ECS3352", "ECS3359", "ECS3359S", "ECS3500"], barLen: "30cm (12インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "68コマ", chain: "25AP068E", bar: "-", note: "" },
-  { maker: "タナカ", models: ["ECS3302", "ECS3309", "ECS3352", "ECS3359", "ECS3359S", "ECS3500"], barLen: "30cm (12インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "45コマ", chain: "91PX/VXL045E", bar: "-", note: "インテンズバー仕様" },
-  { maker: "タナカ", models: ["ECS3302", "ECS3309", "ECS3352", "ECS3359", "ECS3359S", "ECS3500"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "25AP076E", bar: "140SDAA041", note: "" },
-  { maker: "タナカ", models: ["ECS3302", "ECS3309", "ECS3352", "ECS3359", "ECS3359S", "ECS3500"], barLen: "35cm (14インチ)", pitch: "3/8\" LP", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "52コマ", chain: "91PX/VXL052E", bar: "140SDET041", note: "インテンズバー仕様" },
-  { maker: "タナカ", models: ["ECV3800"], barLen: "35cm (14インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "76コマ", chain: "25AP076E", bar: "140SDAA041", note: "" },
-  { maker: "タナカ", models: ["ECV3800"], barLen: "40cm (16インチ)", pitch: "1/4\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "84コマ", chain: "25AP084E", bar: "-", note: "" },
-  { maker: "タナカ", models: ["ECV3800"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "66コマ", chain: "95TXL066E", bar: "160TXLBK041", note: "" },
-  { maker: "タナカ", models: ["ECV3800"], barLen: "45cm (18インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "72コマ", chain: "95TXL072E", bar: "180MLBK041", note: "" },
-  { maker: "タナカ", models: ["ECS4000"], barLen: "40cm (16インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "66コマ", chain: "20BPX066E", bar: "-", note: "" },
-  { maker: "タナカ", models: ["ECS4000"], barLen: "45cm (18インチ)", pitch: ".325\"", gaugeMm: "1.3mm", gaugeInch: ".050\"", links: "72コマ", chain: "20BPX072E", bar: "-", note: "" }
+// 圧縮配列形式：[メーカー, [型式配列], バー長, ピッチ, ゲージmm, ゲージinch, コマ数, チェーン品番, バー品番, 備考]
+var D = [
+  // 共立
+  ["共立",["CS250T","CS251T"],"20cm (8インチ)","1/4\"","1.3mm",".050\"","52コマ","25AP052E","-",""],
+  ["共立",["CS250T","CS251T"],"25cm (10インチ)","1/4\"","1.3mm",".050\"","60コマ","25AP060E","-",""],
+  ["共立",["CS252T"],"20cm (8インチ)","1/4\"","1.3mm",".050\"","52コマ","25AP052E","-",""],
+  ["共立",["CS252T"],"20cm (8インチ)","1/4\"","1.1mm",".043\"","52コマ","純正1.1mm仕様 (52E)","-","1.1mm(.043\")仕様"],
+  ["共立",["CS252T"],"25cm (10インチ)","1/4\"","1.3mm",".050\"","60コマ","25AP060E","-",""],
+  ["共立",["CS252T"],"25cm (10インチ)","1/4\"","1.1mm",".043\"","60コマ","純正1.1mm仕様 (60E)","-","1.1mm(.043\")仕様"],
+  ["共立",["CS252T"],"20cm (8インチ)",".325\" LP","1.1mm",".043\"","38コマ","80TXL038E","084TXLNA041","スピードカットナノ適用（スプロケット: 629318）"],
+  ["共立",["CS252T"],"25cm (10インチ)",".325\" LP","1.1mm",".043\"","46コマ","80TXL046E","104TXLNA041","スピードカットナノ適用（キット: 637235 / スプロケット: 629318）"],
+  ["共立",["CS252T"],"30cm (12インチ)",".325\" LP","1.1mm",".043\"","51コマ","80TXL051E","124TXLNA041","スピードカットナノ適用（キット: 637236 / スプロケット: 629318）"],
+  ["共立",["CS252T"],"35cm (14インチ)",".325\" LP","1.1mm",".043\"","59コマ","80TXL059E","144TXLNA041","スピードカットナノ適用（キット: 637237 / スプロケット: 629318）"],
+  ["共立",["CS252W"],"25cm (10インチ)","1/4\"","1.3mm",".050\"","60コマ","25AP060E","-",""],
+  ["共立",["CS252W"],"30cm (12インチ)","1/4\"","1.3mm",".050\"","68コマ","25AP068E","-",""],
+  ["共立",["CS260T","CS270T"],"20cm (8インチ)","1/4\"","1.3mm",".050\"","52コマ","25AP052E","-",""],
+  ["共立",["CS260T","CS270T"],"25cm (10インチ)","1/4\"","1.3mm",".050\"","60コマ","25AP060E","-",""],
+  ["共立",["CS260T","CS270T"],"30cm (12インチ)","1/4\"","1.3mm",".050\"","68コマ","25AP068E","-",""],
+  ["共立",["CS271W"],"20cm (8インチ)","1/4\"","1.3mm",".050\"","52コマ","25AP052E","-",""],
+  ["共立",["CS271W"],"25cm (10インチ)","1/4\"","1.3mm",".050\"","60コマ","25AP060E","-",""],
+  ["共立",["CS271W"],"30cm (12インチ)","1/4\"","1.3mm",".050\"","68コマ","25AP068E","-",""],
+  ["共立",["CSE2701T","CSE2701W"],"25cm (10インチ)","1/4\"","1.3mm",".050\"","60コマ","25AP060E","-",""],
+  ["共立",["CSE2701T","CSE2701W"],"25cm (10インチ)","3/8\" LP","1.1mm",".043\"","40コマ","90PX040E","-",""],
+  ["共立",["CSE2701T","CSE2701W"],"30cm (12インチ)","1/4\"","1.3mm",".050\"","68コマ","25AP068E","-",""],
+  ["共立",["CSE3201","CSVE3203G"],"30cm (12インチ)","1/4\"","1.3mm",".050\"","68コマ","25AP068E","-",""],
+  ["共立",["CSE3201","CSVE3203G"],"35cm (14インチ)","1/4\"","1.3mm",".050\"","76コマ","25AP076E","140SDAA041",""],
+  ["共立",["CSE3201","CSVE3203G"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","53コマ","91PX/VXL053E","140SDAA041","パワーシャープ 52E用（キット: 541652 / 替刃: PS52）"],
+  ["共立",["CSE3501","CSVE3501G","CSVE3502G"],"35cm (14インチ)","1/4\"","1.3mm",".050\"","76コマ","25AP076E","140SDAA041",""],
+  ["共立",["CSE3501","CSVE3501G","CSVE3502G"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","53コマ","91PX/VXL053E","-",""],
+  ["共立",["CSE3501","CSVE3501G","CSVE3502G"],"35cm (14インチ)",".325\"","1.3mm",".050\"","60コマ","95TXL060E","-",""],
+  ["共立",["CSE3501","CSVE3501G","CSVE3502G"],"40cm (16インチ)","1/4\"","1.3mm",".050\"","84コマ","25AP084E","-",""],
+  ["共立",["CSE3501","CSVE3501G","CSVE3502G"],"40cm (16インチ)","3/8\" LP","1.3mm",".050\"","58コマ","91PX/VXL058E","-",""],
+  ["共立",["CSE3501","CSVE3501G","CSVE3502G"],"40cm (16インチ)",".325\"","1.3mm",".050\"","68コマ","95TXL068E","-",""],
+  ["共立",["CSE3501","CSVE3501G","CSVE3502G"],"40cm (16インチ)",".325\"","1.5mm",".058\"","68コマ","21BPX068E","-",""],
+  ["共立",["CS3411G"],"30cm (12インチ)","1/4\"","1.3mm",".050\"","68コマ","25AP068E","-",""],
+  ["共立",["CS3411G"],"35cm (14インチ)","1/4\"","1.3mm",".050\"","76コマ","25AP076E","140SDAA041",""],
+  ["共立",["CS3411G"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","52コマ","PS52","140SDEA041","パワーシャープ（キット: 541652 / 替刃: PS52 / 52E用）"],
+  ["共立",["CS3611G","CSVE366"],"35cm (14インチ)","1/4\"","1.3mm",".050\"","76コマ","25AP076E","140SDAA041",""],
+  ["共立",["CS3611G","CSVE366"],"35cm (14インチ)",".325\"","1.3mm",".050\"","60コマ","95TXL060E","-",""],
+  ["共立",["CS3611G","CSVE366"],"40cm (16インチ)","1/4\"","1.3mm",".050\"","84コマ","25AP084E","-",""],
+  ["共立",["CS3611G","CSVE366"],"40cm (16インチ)",".325\"","1.3mm",".050\"","66コマ","95TXL066E","160TXLBK041",""],
+  ["共立",["CS3611G","CSVE366"],"40cm (16インチ)",".325\"","1.3mm",".050\"","68コマ","95TXL068E","-",""],
+  ["共立",["CS3611G","CSVE366"],"40cm (16インチ)",".325\"","1.5mm",".058\"","68コマ","21BPX068E","-",""],
+  ["共立",["CS3620G","CSVE397","CSVE397H"],"40cm (16インチ)",".325\"","1.3mm",".050\"","68コマ","95TXL068E","-",""],
+  ["共立",["CS3620G","CSVE397","CSVE397H"],"40cm (16インチ)","1/4\"","1.3mm",".050\"","84コマ","25AP084E","-",""],
+  ["共立",["CS3620G","CSVE397","CSVE397H"],"40cm (16インチ)","3/8\" LP","1.3mm",".050\"","58コマ","91PX/VXL058E","160SDEA041","パワーシャープ 56E用（キット: 541656 / 替刃: PS56）"],
+  ["共立",["CSA340","CSA341"],"30cm (12インチ)","1/4\"","1.3mm",".050\"","68コマ","25AP068E","-",""],
+  ["共立",["CSA340","CSA341"],"30cm (12インチ)","3/8\" LP","1.3mm",".050\"","47コマ","91F047E","-","フルカッター仕様"],
+  ["共立",["CSA340","CSA341"],"35cm (14インチ)","1/4\"","1.3mm",".050\"","76コマ","25AP076E","140SDAA041",""],
+  ["共立",["CSA340","CSA341"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","53コマ","91PX/VXL053E","140SDEA041","パワーシャープ 52E用"],
+  ["共立",["CS350","CS356","CS357"],"30cm (12インチ)","1/4\"","1.3mm",".050\"","68コマ","25AP068E","-",""],
+  ["共立",["CS350","CS356","CS357"],"35cm (14インチ)","1/4\"","1.3mm",".050\"","76コマ","25AP076E","140SDAA041",""],
+  ["共立",["CS350","CS356","CS357"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","53コマ","91PX/VXL053E","140SDEA041","パワーシャープ 52E用"],
+  ["共立",["CS37RS"],"35cm (14インチ)","1/4\"","1.3mm",".050\"","76コマ","25AP076E","140SDAA041",""],
+  ["共立",["CS37RS"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","53コマ","91PX/VXL053E","140SDEA041","パワーシャープ 52E用"],
+  ["共立",["CS37RS"],"35cm (14インチ)",".325\"","1.3mm",".050\"","60コマ","95TXL060E","-",""],
+  ["共立",["CS37RS"],"40cm (16インチ)","1/4\"","1.3mm",".050\"","84コマ","25AP084E","-",""],
+  ["共立",["CS37RS"],"40cm (16インチ)",".325\"","1.3mm",".050\"","66コマ","95TXL066E","160TXLBK041",""],
+  ["共立",["CS37RS"],"40cm (16インチ)",".325\"","1.3mm",".050\"","68コマ","95TXL068E","-",""],
+  ["共立",["CS37RS"],"40cm (16インチ)",".325\"","1.5mm",".058\"","68コマ","21BPX068E","-",""],
+  ["共立",["CS42RS","CS42RSH","CS43RS","CS43RSH"],"40cm (16インチ)",".325\"","1.3mm",".050\"","68コマ","95TXL068E","-",""],
+  ["共立",["CS42RS","CS42RSH","CS43RS","CS43RSH"],"40cm (16インチ)",".325\"","1.5mm",".058\"","68コマ","21BPX068E","-",""],
+  ["共立",["CS42RS","CS42RSH","CS43RS","CS43RSH"],"45cm (18インチ)",".325\"","1.3mm",".050\"","72コマ","95TXL072E","180MLBK041",""],
+  ["共立",["CS42RS","CS42RSH","CS43RS","CS43RSH"],"45cm (18インチ)",".325\"","1.5mm",".058\"","72コマ","21BPX072E","188VXLGK041",""],
+  ["共立",["CS450","CSVE4501","CSVE4502","CSVE4503"],"45cm (18インチ)",".325\"","1.3mm",".050\"","72コマ","95TXL072E","180MLBK041",""],
+  ["共立",["CS450","CSVE4501","CSVE4502","CSVE4503"],"45cm (18インチ)",".325\"","1.5mm",".058\"","72コマ","21BPX072E","188VXLGK041",""],
+  ["共立",["CS480","CSV5001","CSV5001H","CS500","CS500H","CS500DE","CS500DEH"],"45cm (18インチ)",".325\"","1.5mm",".058\"","72コマ","21BPX072E","188VXLGK041",""],
+  ["共立",["CS480","CSV5001","CSV5001H","CS500","CS500H","CS500DE","CS500DEH"],"50cm (20インチ)",".325\"","1.5mm",".058\"","80コマ","21BPX080E","-",""],
+  ["共立",["CSV6000","CS610"],"50cm (20インチ)","3/8\"","1.5mm",".058\"","72コマ","73DPX072E","-",""],
+  ["共立",["CSV672","CS73RS","CS73RSH","CS7330P","CS7330PH"],"60cm (24インチ)","3/8\"","1.5mm",".058\"","84コマ","73DPX084E","-",""],
+
+  // 新ダイワ
+  ["新ダイワ",["E2025TS"],"20cm (8インチ)","1/4\"","1.3mm",".050\"","52コマ","25AP052E","-",""],
+  ["新ダイワ",["E2025TS"],"25cm (10インチ)","1/4\"","1.3mm",".050\"","60コマ","25AP060E","-",""],
+  ["新ダイワ",["E2025TS"],"30cm (12インチ)","1/4\"","1.3mm",".050\"","68コマ","25AP068E","-",""],
+  ["新ダイワ",["E2125TS","E2125S"],"20cm (8インチ)","1/4\"","1.3mm",".050\"","52コマ","25AP052E","-",""],
+  ["新ダイワ",["E2125TS","E2125S"],"25cm (10インチ)","1/4\"","1.3mm",".050\"","60コマ","25AP060E","-",""],
+  ["新ダイワ",["E2125TS","E2125S"],"30cm (12インチ)","1/4\"","1.3mm",".050\"","68コマ","25AP068E","-",""],
+  ["新ダイワ",["E2125TS"],"20cm (8インチ)",".325\" LP","1.1mm",".043\"","38コマ","80TXL038E","084TXLNA041","スピードカットナノ適用（スプロケット: 629318）"],
+  ["新ダイワ",["E2125TS"],"25cm (10インチ)",".325\" LP","1.1mm",".043\"","46コマ","80TXL046E","104TXLNA041","スピードカットナノ適用（キット: 637235）"],
+  ["新ダイワ",["E2125TS"],"30cm (12インチ)",".325\" LP","1.1mm",".043\"","51コマ","80TXL051E","124TXLNA041","スピードカットナノ適用（キット: 637236）"],
+  ["新ダイワ",["E2125TS"],"35cm (14インチ)",".325\" LP","1.1mm",".043\"","59コマ","80TXL059E","144TXLNA041","スピードカットナノ適用（キット: 637237）"],
+  ["新ダイワ",["E1126T","E1126S","E1327TS","E1327S","E1427S"],"25cm (10インチ)","1/4\"","1.3mm",".050\"","60コマ","25AP060E","-",""],
+  ["新ダイワ",["E1126T","E1126S","E1327TS","E1327S","E1427S"],"30cm (12インチ)","1/4\"","1.3mm",".050\"","68コマ","25AP068E","-",""],
+  ["新ダイワ",["E3034S-AC","E2034S-AC","EA2030S","EA2031S"],"30cm (12インチ)","1/4\"","1.3mm",".050\"","68コマ","25AP068E","-",""],
+  ["新ダイワ",["E3034S-AC","E2034S-AC","EA2030S","EA2031S","E2035S","E2135S"],"35cm (14インチ)","1/4\"","1.3mm",".050\"","76コマ","25AP076E","140SDAA041",""],
+  ["新ダイワ",["E3034S-AC","E2034S-AC","EA2030S","EA2031S","E2035S","E2135S"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","53コマ","91PX/VXL053E","140SDEA041","パワーシャープ 52E用"],
+  ["新ダイワ",["E2235S"],"35cm (14インチ)","1/4\"","1.3mm",".050\"","76コマ","25AP076E","140SDAA041",""],
+  ["新ダイワ",["E2235S"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","52コマ","91PX/VXL052E","140SDEA041","パワーシャープ 52E用"],
+  ["新ダイワ",["E2235S"],"40cm (16インチ)","1/4\"","1.3mm",".050\"","84コマ","25AP084E","-",""],
+  ["新ダイワ",["E2235S-S"],"40cm (16インチ)","3/8\" LP","1.3mm",".050\"","58コマ","91PX/VXL058E","160SDEA041","パワーシャープ 56E用"],
+  ["新ダイワ",["E350AV"],"35cm (14インチ)","1/4\"","1.3mm",".050\"","76コマ","25AP076E","140SDAA041",""],
+  ["新ダイワ",["E350AV"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","53コマ","91PX/VXL053E","140SDEA041","パワーシャープ 52E用"],
+  ["新ダイワ",["E350AV"],"40cm (16インチ)","1/4\"","1.3mm",".050\"","86コマ","25AP086E","-",""],
+  ["新ダイワ",["E1038S","E1038GS","E2038S","E2038GS","E1039S","E1039GS","EA2037S","E2038SR","E2038GSR"],"35cm (14インチ)","1/4\"","1.3mm",".050\"","76コマ","25AP076E","140SDAA041",""],
+  ["新ダイワ",["E1038S","E1038GS","E2038S","E2038GS","E1039S","E1039GS","EA2037S"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","53コマ","91PX/VXL053E","140SDEA041","パワーシャープ 52E用"],
+  ["新ダイワ",["E1038S","E1038GS","E2038S","E2038GS","E1039S","E1039GS","EA2037S","E2038SR","E2038GSR"],"35cm (14インチ)",".325\"","1.3mm",".050\"","60コマ","95TXL060E","-",""],
+  ["新ダイワ",["E1038S","E1038GS","E2038S","E2038GS","E1039S","E1039GS","EA2037S","E2038SR","E2038GSR"],"40cm (16インチ)","1/4\"","1.3mm",".050\"","84コマ","25AP084E","-",""],
+  ["新ダイワ",["E1038S","E1038GS","E2038S","E2038GS","E1039S","E1039GS","EA2037S","E2038SR","E2038GSR"],"40cm (16インチ)","3/8\" LP","1.3mm",".050\"","58コマ","91PX/VXL058E","160SDEA041","パワーシャープ 56E用"],
+  ["新ダイワ",["E1038S","E1038GS","E2038S","E2038GS","E1039S","E1039GS","EA2037S"],"40cm (16インチ)",".325\"","1.3mm",".050\"","66コマ","95TXL066E","160TXLBK041",""],
+  ["新ダイワ",["E1038S","E1038GS","E2038S","E2038GS","E1039S","E1039GS","EA2037S","E2038SR","E2038GSR"],"40cm (16インチ)",".325\"","1.3mm",".050\"","68コマ","95TXL068E","-",""],
+  ["新ダイワ",["SSE3000S","SSE3001S"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","53コマ","91PX/VXL053E","140SDET041","パワーシャープ 52E用"],
+  ["新ダイワ",["SSE3400S"],"40cm (16インチ)","3/8\" LP","1.3mm",".050\"","58コマ","91PX/VXL058E","160SDET041","パワーシャープ 56E用"],
+  ["新ダイワ",["E3041-EC","E1040D","E1042","E1042GS","E3043SP","E3043GSP","E3045S"],"40cm (16インチ)",".325\"","1.3mm",".050\"","68コマ","95TXL068E","-",""],
+  ["新ダイワ",["E3041-EC","E1040D","E1042","E1042GS","E3043SP","E3043GSP","E3045S"],"40cm (16インチ)",".325\"","1.5mm",".058\"","68コマ","21BPX068E","-",""],
+  ["新ダイワ",["E3043SP","E3043GSP","E3045S"],"45cm (18インチ)",".325\"","1.3mm",".050\"","72コマ","95TXL072E","180MLBK041",""],
+  ["新ダイワ",["E3041-EC","E1040D","E1042","E1042GS","E3043SP","E3043GSP","E3045S","E1048S","E1048GS","E2048S","E2050D","E2050GD","E2050DS","E2050GDS","E1145S","E1145GS","E1145SP","E1145GSP"],"45cm (18インチ)",".325\"","1.5mm",".058\"","72コマ","21BPX072E","188VXLGK041",""],
+  ["新ダイワ",["E1048S","E1048GS","E2048S","E2050D","E2050GD","E2050DS","E2050GDS","E1145S","E1145GS","E1145SP","E1145GSP"],"48cm (19インチ)",".325\"","1.5mm",".058\"","76コマ","21BPX076E","-",""],
+  ["新ダイワ",["E1048S","E1048GS","E2048S","E2050D","E2050GD","E2050DS","E2050GDS","E1145S","E1145GS","E1145SP","E1145GSP"],"50cm (20インチ)",".325\"","1.5mm",".058\"","80コマ","21BPX080E","-",""],
+  ["新ダイワ",["E1060D"],"50cm (20インチ)","3/8\"","1.5mm",".058\"","72コマ","73DPX072E","-",""],
+  ["新ダイワ",["E3073DP","E3073GDP","E757E"],"60cm (24インチ)","3/8\"","1.5mm",".058\"","84コマ","73DPX084E","-",""],
+
+  // ECHO
+  ["ECHO",["ECS2735TN","ECS2735WN"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","52コマ","91PX/VXL052E","140SDET041","インテンズバー仕様"],
+  ["ECHO",["ECS300T","ECS300T/S","ECS300TPS","ECS300W","ECS300T/N"],"25cm (10インチ)","3/8\" LP","1.3mm",".050\"","40コマ","91PX040EC","100SDEA041",""],
+  ["ECHO",["ECS300T","ECS300T/S","ECS300TPS","ECS300W","ECS300T/N"],"25cm (10インチ)","1/4\"","1.3mm",".050\"","60コマ","25AP060E","-",""],
+  ["ECHO",["ECS300T","ECS300T/S","ECS300TPS","ECS300W","ECS300T/N"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","52コマ","91PX052EC","140SDET041","インテンズバー仕様"],
+  ["ECHO",["ECS300T","ECS300T/S","ECS300TPS","ECS300W","ECS300T/N"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","52コマ","PS52","140SDET041","パワーシャープ専用仕様"],
+  ["ECHO",["ECS352A","GC301","GC302","GC302PS","GC305","GC306","GC306PS","GC330T","GC331T","GC35A","GC351","GC35AL","GC351L","GC351J"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","52コマ","91PX052EC / PS52","140SDET041","インテンズバー仕様（PSはPS52）"],
+  ["ECHO",["GC370","GC371"],"40cm (16インチ)","3/8\" LP","1.3mm",".050\"","57コマ","91PX057EC","160SDET041","インテンズバー仕様"],
+  ["ECHO",["GC420","GC421"],"35cm (14インチ)","1/4\"","1.3mm",".050\"","76コマ","25AP076EC","140SDAA041",""],
+  ["ECHO",["GC420","GC421"],"40cm (16インチ)","3/8\" LP","1.3mm",".050\"","58コマ","91PX058EC","-",""],
+  ["ECHO",["GC420","GC421"],"45cm (18インチ)",".325\"","1.5mm",".058\"","72コマ","21BPX072EC","188VXLGK041",""],
+  ["ECHO",["CS7330P","CS7330PH"],"60cm (24インチ)","3/8\"","1.5mm",".058\"","84コマ","73DPX084E","-",""],
+  ["ECHO",["BCS310","BCS310T"],"30cm (12インチ)","3/8\" LP","1.1mm",".043\"","45コマ","90PX045E","120SDEA041","電動チェンソー"],
+  ["ECHO",["BCS510T"],"20cm (8インチ)","1/4\"","1.3mm",".050\"","52コマ","25AP052E","-","電動チェンソー"],
+  ["ECHO",["BCS510T"],"25cm (10インチ)","1/4\"","1.3mm",".050\"","60コマ","25AP060E","-","電動チェンソー"],
+  ["ECHO",["BC510W"],"30cm (12インチ)","1/4\"","1.3mm",".050\"","68コマ","25AP068E","-","電動チェンソー"],
+  ["ECHO",["BC530"],"35cm (14インチ)","1/4\"","1.3mm",".050\"","76コマ","25AP076E","140SDAA041","電動チェンソー"],
+
+  // シングウ
+  ["シングウ",["XV250TD"],"20cm (8インチ)","1/4\"","1.3mm",".050\"","52コマ","25AP052E","-",""],
+  ["シングウ",["XV250TD"],"25cm (10インチ)","1/4\"","1.3mm",".050\"","60コマ","25AP060E","-",""],
+  ["シングウ",["XV250TD"],"20cm (8インチ)",".325\" LP","1.1mm",".043\"","38コマ","80TXL038E","084TXLNA041","スピードカットナノ適用（スプロケット: 629318）"],
+  ["シングウ",["XV250TD"],"25cm (10インチ)",".325\" LP","1.1mm",".043\"","46コマ","80TXL046E","104TXLNA041","スピードカットナノ適用（キット: 637235）"],
+  ["シングウ",["XV250TD"],"30cm (12インチ)",".325\" LP","1.1mm",".043\"","51コマ","80TXL051E","124TXLNA041","スピードカットナノ適用（キット: 637236）"],
+  ["シングウ",["XV250TD"],"35cm (14インチ)",".325\" LP","1.1mm",".043\"","59コマ","80TXL059E","144TXLNA041","スピードカットナノ適用（キット: 637237）"],
+  ["シングウ",["SP271T","SP272T","SP273T","SP274T","SPE275T","SPE275TD"],"25cm (10インチ)","1/4\"","1.3mm",".050\"","60コマ","25AP060E","-",""],
+  ["シングウ",["SP271","SP272","SP273","SPE275","XV276","XV250D"],"30cm (12インチ)","1/4\"","1.3mm",".050\"","68コマ","25AP068E","-",""],
+  ["シングウ",["SP331","SP332","SPK323","SVK340D","SVK345D","SVK346D","XV3470"],"35cm (14インチ)","1/4\"","1.3mm",".050\"","76コマ","25AP076E","140SDAA041",""],
+  ["シングウ",["XV380D","SVK3920D","SV39"],"35cm (14インチ)","1/4\"","1.3mm",".050\"","76コマ","25AP076E","140SDAA041",""],
+  ["シングウ",["XV380D","SVK3920D","SV39"],"35cm (14インチ)",".325\"","1.3mm",".050\"","60コマ","95TXL060E","-",""],
+  ["シングウ",["XV380D","SVK3920D","SV39"],"40cm (16インチ)","1/4\"","1.3mm",".050\"","84コマ","25AP084E","-",""],
+  ["シングウ",["XV380D","SVK3920D","SV39"],"40cm (16インチ)",".325\"","1.3mm",".050\"","66コマ","95TXL066E","160TXLBK041",""],
+  ["シングウ",["SV3510","SV3510D","SVK3520D","SV36","SV3810","SV3810D"],"35cm (14インチ)","1/4\"","1.3mm",".050\"","76コマ","25AP076E","140SDAA041",""],
+  ["シングウ",["SV3510","SV3510D","SVK3520D","SV36","SV3810","SV3810D"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","53コマ","91PX/VXL053E","140SDEA041","パワーシャープ 52E用"],
+  ["シングウ",["SV3510","SV3510D","SVK3520D","SV36","SV3810","SV3810D"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","52コマ","PS52","140SDEA041","パワーシャープ専用仕様"],
+  ["シングウ",["SV3510","SV3510D","SVK3520D","SV36","SV3810","SV3810D"],"40cm (16インチ)","1/4\"","1.3mm",".050\"","84コマ","25AP084E","-",""],
+  ["シングウ",["SV3510","SV3510D","SVK3520D","SV36","SV3810","SV3810D"],"40cm (16インチ)","3/8\" LP","1.3mm",".050\"","58コマ","91PX/VXL058E","160SDEA041","パワーシャープ 56E用"],
+  ["シングウ",["SV3510","SV3510D","SVK3520D","SV36","SV3810","SV3810D"],"40cm (16インチ)","3/8\" LP","1.3mm",".050\"","56コマ","PS56","160SDEA041","パワーシャープ専用仕様"],
+  ["シングウ",["XV420D","XV420DH","XV430D","SV4010D","SV4010DH","SVK4020D","SVK4020H","SVK4030D","SVK4030H","SV4310D","SVK4320D"],"40cm (16インチ)",".325\"","1.3mm",".050\"","68コマ","95TXL068E","-",""],
+  ["シングウ",["XV420D","XV420DH","XV430D","SV4010D","SV4010DH","SVK4020D","SVK4020H","SVK4030D","SVK4030H","SV4310D","SVK4320D","GS45","GS451"],"45cm (18インチ)",".325\"","1.3mm",".050\"","72コマ","95TXL072E","180MLBK041",""],
+  ["シングウ",["efco137","Oleo-mac 936","Oleo-mac 937","GS37","GS371"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","52コマ","91PX/VXL052E","140SDEA041",""],
+  ["シングウ",["efco137PS"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","52コマ","PS52","140SDEA041","パワーシャープ専用仕様"],
+  ["シングウ",["efco137PS"],"40cm (16インチ)","3/8\" LP","1.3mm",".050\"","56コマ","PS56","160SDEA041","パワーシャープ専用仕様"],
+  ["シングウ",["efco141SP","Oleo-mac 940C","Oleo-mac 941CX","GS41","GS411"],"40cm (16インチ)",".325\"","1.3mm",".050\"","66コマ","95TXL066E","160TXLBK041",""],
+
+  // ゼノア
+  ["ゼノア",["G2000T","G2050T","G2100T","G2200T","G2501T","G2551T","G2501TEZ-F","G2551TEZ-F","GZ2700T","GZ2800T"],"20cm (8インチ)","1/4\"","1.3mm",".050\"","52コマ","25AP052E","-",""],
+  ["ゼノア",["G2000T","G2050T","G2100T","G2200T","G2501T","G2551T","G2501TEZ-F","G2551TEZ-F","GZ2700T","GZ2800T"],"25cm (10インチ)","1/4\"","1.3mm",".050\"","60コマ","25AP060E","-",""],
+  ["ゼノア",["G2100T","G2200T","G2501T","G2551T","G2501TEZ-F","G2551TEZ-F","GZ2700T","GZ2800T","GZ330EZ","GZ3500T-EZ"],"30cm (12インチ)","1/4\"","1.3mm",".050\"","68コマ","25AP068E","-",""],
+  ["ゼノア",["GZ2700T","GZ2800T"],"20cm (8インチ)",".325\" LP","1.1mm",".043\"","38コマ","80TXL038E","084TXLNA041","スピードカットナノ適用（スプロケット: 627943）"],
+  ["ゼノア",["GZ2700T","GZ2800T"],"25cm (10インチ)",".325\" LP","1.1mm",".043\"","46コマ","80TXL046E","104TXLNA041","スピードカットナノ適用（スプロケット: 627943）"],
+  ["ゼノア",["GZ2700T","GZ2800T"],"30cm (12インチ)",".325\" LP","1.1mm",".043\"","51コマ","80TXL051E","124TXLNA041","スピードカットナノ適用（スプロケット: 627943）"],
+  ["ゼノア",["GZ2700T","GZ2800T"],"35cm (14インチ)",".325\" LP","1.1mm",".043\"","59コマ","80TXL059E","144TXLNA041","スピードカットナノ適用（スプロケット: 627943）"],
+  ["ゼノア",["G3401EZ"],"30cm (12インチ)","3/8\" LP","1.3mm",".050\"","45コマ","91PX/VXL045E","120SDEA041",""],
+  ["ゼノア",["G3401EZ","GZ330EZ","GZ3500T-EZ","G3650EZ","GZ360","GZ360EZ","GZ3700EZ","GZ3800EZ","GZ3850EZ","GZ381EZ"],"35cm (14インチ)","1/4\"","1.3mm",".050\"","76コマ","25AP076E","140SDAA041",""],
+  ["ゼノア",["G3401EZ","GZ330EZ","GZ3500T-EZ","G3650EZ","GZ360","GZ360EZ","GZ3700EZ","GZ3800EZ","GZ3850EZ","GZ381EZ"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","52コマ","91PX/VXL052E","140SDEA041",""],
+  ["ゼノア",["GZ330EZ","GZ3500T-EZ","G3650EZ","GZ360","GZ360EZ","GZ3700EZ","GZ3800EZ","GZ3850EZ","GZ381EZ"],"40cm (16インチ)","1/4\"","1.3mm",".050\"","84コマ","25AP084E","-",""],
+  ["ゼノア",["G3650EZ","GZ360","GZ360EZ","GZ3700EZ","GZ3800EZ","GZ3850EZ","GZ381EZ"],"40cm (16インチ)","3/8\" LP","1.3mm",".050\"","58コマ","91PX/VXL058E","160SDEA041",""],
+  ["ゼノア",["GZ3750","GZ3900EZ","GZ3900H-EZ","GZ3950EZ","GZ3950H-EZ"],"33cm (13インチ)",".325\"","1.3mm",".050\"","56コマ","95TXL056E","-",""],
+  ["ゼノア",["GZ3750","GZ3900EZ","GZ3900H-EZ","GZ3950EZ","GZ3950H-EZ"],"35cm (14インチ)",".325\"","1.3mm",".050\"","60コマ","95TXL060E","-",""],
+  ["ゼノア",["GZ3750","GZ3900EZ","GZ3900H-EZ","GZ3950EZ","GZ3950H-EZ"],"35cm (14インチ)",".325\"","1.5mm",".058\"","60コマ","21BPX060E","-",""],
+  ["ゼノア",["GZ3750","GZ3900EZ","GZ3900H-EZ","GZ3950EZ","GZ3950H-EZ"],"38cm (15インチ)",".325\"","1.3mm",".050\"","64コマ","95TXL064E","-",""],
+  ["ゼノア",["GZ3750","GZ3900EZ","GZ3900H-EZ","GZ3950EZ","GZ3950H-EZ"],"40cm (16インチ)",".325\"","1.3mm",".050\"","66コマ","95TXL066E","160TXLBK041",""],
+  ["ゼノア",["GZ3750","GZ3900EZ","GZ3900H-EZ","GZ3950EZ","GZ3950H-EZ"],"40cm (16インチ)",".325\"","1.5mm",".058\"","66コマ","21BPX066E","168VXLGK041",""],
+  ["ゼノア",["GZ3750","GZ3900EZ","GZ3900H-EZ","GZ3950EZ","GZ3950H-EZ"],"43cm (17インチ)",".325\"","1.5mm",".058\"","68コマ","21BPX068E","-",""],
+  ["ゼノア",["GZ3750","GZ3900EZ","GZ3900H-EZ","GZ3950EZ","GZ3950H-EZ"],"45cm (18インチ)",".325\"","1.3mm",".050\"","72コマ","95TXL072E","180MLBK041",""],
+  ["ゼノア",["GZ3750","GZ3900EZ","GZ3900H-EZ","GZ3950EZ","GZ3950H-EZ"],"45cm (18インチ)",".325\"","1.5mm",".058\"","72コマ","21BPX072E","188VXLGK041",""],
+  ["ゼノア",["GZ4300EZ","GZ4300H-EZ","GZ4350EZ","G4350H-EZ"],"40cm (16インチ)",".325\"","1.3mm",".050\"","66コマ","95TXL066E","160TXLBK095",""],
+  ["ゼノア",["GZ4300EZ","GZ4300H-EZ","GZ4350EZ","G4350H-EZ","G4501P","G4501HP","G5001P","G5001HP","G5201P","G5201HP"],"40cm (16インチ)",".325\"","1.5mm",".058\"","66コマ","21BPX066E","168VXLGK095",""],
+  ["ゼノア",["GZ4300EZ","GZ4300H-EZ","GZ4350EZ","G4350H-EZ"],"45cm (18インチ)",".325\"","1.3mm",".050\"","72コマ","95TXL072E","180TXLBK095",""],
+  ["ゼノア",["GZ4300EZ","GZ4300H-EZ","GZ4350EZ","G4350H-EZ","G4501P","G4501HP","G5001P","G5001HP","G5201P","G5201HP"],"45cm (18インチ)",".325\"","1.5mm",".058\"","72コマ","21BPX072E","188VXLGK095",""],
+  ["ゼノア",["G4501P","G4501HP","G5001P","G5001HP","G5201P","G5201HP"],"50cm (20インチ)",".325\"","1.5mm",".058\"","80コマ","21BPX080E","-",""],
+
+  // ハスクバーナ
+  ["ハスクバーナ",["T425","T525"],"20cm (8インチ)","1/4\"","1.3mm",".050\"","52コマ","25AP052E","-",""],
+  ["ハスクバーナ",["T425","T525"],"25cm (10インチ)","1/4\"","1.3mm",".050\"","60コマ","25AP060E","-",""],
+  ["ハスクバーナ",["T425","T525"],"30cm (12インチ)","1/4\"","1.3mm",".050\"","68コマ","25AP068E","-",""],
+  ["ハスクバーナ",["T525"],"25cm (10インチ)",".325\" LP","1.1mm",".043\"","46コマ","80TXL046E","104TXLNA095","スピードカットナノ適用（キット: 637264）"],
+  ["ハスクバーナ",["T525"],"30cm (12インチ)",".325\" LP","1.1mm",".043\"","51コマ","80TXL051E","124TXLNA095","スピードカットナノ適用（キット: 637265）"],
+  ["ハスクバーナ",["T525"],"35cm (14インチ)",".325\" LP","1.1mm",".043\"","59コマ","80TXL059E","144TXLNA095","スピードカットナノ適用（キット: 637266）"],
+  ["ハスクバーナ",["540","T540 XP","T540 XP II","T435","535i XP","T535i XP","536Li XP","T536Li XP","540i XP","540i XPG","T540i XP","T540i XPG"],"25cm (10インチ)",".325\" LP","1.1mm",".043\"","46コマ","80TXL046E","104TXLNA095","スピードカットナノ適用"],
+  ["ハスクバーナ",["540","T540 XP","T540 XP II","T435","T540XP Mark III","540XP Mark III","535i XP","T535i XP","536Li XP","T536Li XP","540i XP","540i XPG","T540i XP","T540i XPG"],"30cm (12インチ)",".325\" LP","1.1mm",".043\"","51コマ","80TXL051E","124TXLNA095","スピードカットナノ / SP21G相当"],
+  ["ハスクバーナ",["540","T540 XP","T540 XP II","T435","T540XP Mark III","540XP Mark III","535i XP","T535i XP","536Li XP","T536Li XP","540i XP","540i XPG","T540i XP","T540i XPG"],"35cm (14インチ)",".325\" LP","1.1mm",".043\"","59コマ","80TXL059E","144TXLNA095","スピードカットナノ / SP21G相当"],
+  ["ハスクバーナ",["540","T540 XP","T540 XP II","T435","T540XP Mark III","540XP Mark III","535i XP","T535i XP","536Li XP","T536Li XP","540i XP","540i XPG","T540i XP","T540i XPG"],"40cm (16インチ)",".325\" LP","1.1mm",".043\"","64コマ","80TXL064E","164TXLNA095","スピードカットナノ / SP21G相当"],
+  ["ハスクバーナ",["120e Mark II","135 Mark II","135e","236e"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","52コマ","91PX/VXL052E","140SDEA041",""],
+  ["ハスクバーナ",["120e Mark II","135 Mark II","135e","236e"],"40cm (16インチ)","3/8\" LP","1.3mm",".050\"","56コマ","91PX/VXL056E","160SDEA041",""],
+  ["ハスクバーナ",["439","T435"],"30cm (12インチ)","3/8\" LP","1.3mm",".050\"","45コマ","91PX/VXL045E","120SDEA095",""],
+  ["ハスクバーナ",["439","T435"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","52コマ","91PX/VXL052E","140SDEA095",""],
+  ["ハスクバーナ",["440e","440e II","445e","445e II","346XP","346XPG","346XP New edition","346XPG New edition","353","543XP","543XPG","545","545 Mark II","550XP","550XPG","550XP Mark II","550XPG Mark II","555","560XP","560XPG"],"38cm (15インチ)",".325\"","1.3mm",".050\"","64コマ","95TXL064E","150TXLBK095",""],
+  ["ハスクバーナ",["440e","440e II","445e","445e II","346XP","346XPG","346XP New edition","346XPG New edition","353","543XP","543XPG","545","545 Mark II","550XP","550XPG","550XP Mark II","550XPG Mark II","555","560XP","560XPG"],"38cm (15インチ)",".325\"","1.5mm",".058\"","64コマ","21BPX064E","158VXLGK095",""],
+  ["ハスクバーナ",["440e","440e II","445e","445e II","346XP","346XPG","346XP New edition","346XPG New edition","353","543XP","543XPG","545","545 Mark II","550XP","550XPG","550XP Mark II","550XPG Mark II","555","560XP","560XPG"],"45cm (18インチ)",".325\"","1.3mm",".050\"","72コマ","95TXL072E","180TXLBK095",""],
+  ["ハスクバーナ",["440e","440e II","445e","445e II","346XP","346XPG","346XP New edition","346XPG New edition","353","543XP","543XPG","545","545 Mark II","550XP","550XPG","550XP Mark II","550XPG Mark II","555","560XP","560XPG"],"45cm (18インチ)",".325\"","1.5mm",".058\"","72コマ","21BPX072E","188VXLGK095",""],
+  ["ハスクバーナ",["346XP New edition","346XPG New edition","550XP Mark II","550XPG Mark II"],"48〜49cm (19インチ)",".325\"","1.3mm",".050\"","76コマ","95TXL076E","-",""],
+  ["ハスクバーナ",["346XP New edition","346XPG New edition","550XP Mark II","550XPG Mark II"],"48〜49cm (19インチ)",".325\"","1.5mm",".058\"","76コマ","21BPX076E","-",""],
+  ["ハスクバーナ",["445e","445e II","346XP","346XPG","550XP","550XP Mark II","560XP","560XPG"],"50cm (20インチ)",".325\"","1.3mm",".050\"","80コマ","95TXL080E","200TXLBK095",""],
+  ["ハスクバーナ",["445e","445e II","346XP","346XPG","550XP","550XP Mark II","560XP","560XPG"],"50cm (20インチ)",".325\"","1.5mm",".058\"","80コマ","21BPX080E","208VXLGK095",""],
+  ["ハスクバーナ",["365 Special","562XP","562XPG","565","572XP","572XPG","576XP","576XPG"],"46cm (18インチ)","3/8\"","1.5mm",".058\"","68コマ","73LPX068E","188VXLHD009",""],
+  ["ハスクバーナ",["365 Special","562XP","562XPG","565","572XP","572XPG","576XP","576XPG","390XP","395XPG","592XP","592XPG"],"50cm (20インチ)","3/8\"","1.5mm",".058\"","72コマ","73LPX072E / 73EXL072E","208RNDD009",""],
+  ["ハスクバーナ",["390XP","395XPG","592XP","592XPG"],"60cm (24インチ)","3/8\"","1.5mm",".058\"","82 / 84コマ","73LPX082E / 73EXL084E","248RNDD009",""],
+  ["ハスクバーナ",["390XP","395XPG","592XP","592XPG"],"70cm (28インチ)","3/8\"","1.5mm",".058\"","92コマ","73LPX092E / 73EXL092E","288RNDD009",""],
+  ["ハスクバーナ",["395XPG"],"85cm (34インチ)",".404\"","1.6mm",".063\"","102コマ","59ACL102E","-",""],
+  ["ハスクバーナ",["3120XP"],"90cm (36インチ)","3/8\"","1.5mm",".058\"","115コマ","73EXL115E","368RNDD009",""],
+  ["ハスクバーナ",["3120XP"],"100cm (40インチ)",".404\"","1.6mm",".063\"","116コマ","59ACL116E","-",""],
+  ["ハスクバーナ",["3120XP"],"150cm (60インチ)",".404\"","1.6mm",".063\"","168コマ","59ACL168E","-",""],
+  ["ハスクバーナ",["120i","136Li"],"30cm (12インチ)","3/8\" LP","1.1mm",".043\"","45コマ","90PX045E","-","電動チェンソー"],
+  ["ハスクバーナ",["T535i XP"],"25cm (10インチ)","1/4\"","1.1mm",".043\"","60コマ","純正1.1mm仕様 (60E)","-","1/4\" .043\" 純正規格"],
+
+  // スチール
+  ["スチール",["MS 150 C-E","MS 151 C-E","MS 150 TC-E","MS 151 TC-E"],"25cm (10インチ)","1/4\"","1.1mm",".043\"","56コマ","純正1.1mm仕様 (56E)","-","1/4\" .043\" 純正規格"],
+  ["スチール",["MS 150 C-E","MS 151 C-E","MS 150 TC-E","MS 151 TC-E"],"30cm (12インチ)","1/4\"","1.1mm",".043\"","64コマ","純正1.1mm仕様 (64E)","-","1/4\" .043\" 純正規格"],
+  ["スチール",["MS 150","MS 150T","MS 151","MS 151T","MS 150 C-E","MS 151 C-E","MS 150 TC-E","MS 151 TC-E","MS 192","MS 192 T","MS 193","MS 193 T","MS 194","MS 194 T","MS 200","MS 200T","MS 201","MS 201 T"],"25cm (10インチ)",".325\" LP","1.1mm",".043\"","46コマ","80TXL046E","104TXLNA074","スピードカットナノ適用"],
+  ["スチール",["MS 150","MS 150T","MS 151","MS 151T","MS 150 C-E","MS 151 C-E","MS 150 TC-E","MS 151 TC-E","MS 170","MS 171","MS 180","MS 181","MS 192","MS 192 T","MS 193","MS 193 T","MS 194","MS 194 T","MS 200","MS 200T","MS 201","MS 201 T"],"30cm (12インチ)",".325\" LP","1.1mm",".043\"","51コマ","80TXL051E","124TXLNA074","スピードカットナノ適用"],
+  ["スチール",["MS 150","MS 150T","MS 151","MS 151T","MS 150 C-E","MS 151 C-E","MS 150 TC-E","MS 151 TC-E","MS 170","MS 171","MS 180","MS 181","MS 192","MS 192 T","MS 193","MS 193 T","MS 194","MS 194 T","MS 200","MS 200T","MS 201","MS 201 T"],"35cm (14インチ)",".325\" LP","1.1mm",".043\"","59コマ","80TXL059E","144TXLNA074","スピードカットナノ適用"],
+  ["スチール",["MS 170","MS 171","MS 180","MS 181","MS 192","MS 192 T","MS 193","MS 193 T","MS 194","MS 194 T","MS 200","MS 200T","MS 201","MS 201 T"],"40cm (16インチ)",".325\" LP","1.1mm",".043\"","64コマ","80TXL064E","164TXLNA074","スピードカットナノ適用"],
+  ["スチール",["MS 162","MS 162 C-BE","MS 172","MS 172 C-BE","MS 182","MS 182 C-BE","MS 212","MS 212 C-BE","MS 170","MS 170 C-E","MS 180","MS 180 C-BE","MS 181 C-BE","MS 192 C","MS 192 T","MS 194 C-E","MS 194 TC-E","MSE 141","MSE 170 C-B"],"30cm (12インチ)","3/8\" LP","1.1mm",".043\"","44コマ","90PX044E","124MLEA074",""],
+  ["スチール",["MS 162","MS 162 C-BE","MS 172","MS 172 C-BE","MS 182","MS 182 C-BE","MS 212","MS 212 C-BE","MS 170","MS 170 C-E","MS 180","MS 180 C-BE","MS 181 C-BE","MS 192 C","MS 192 T","MS 194 C-E","MS 194 TC-E","MSE 141","MSE 170 C-B"],"35cm (14インチ)","3/8\" LP","1.1mm",".043\"","50コマ","90PX050E","144MLEA074",""],
+  ["スチール",["MS 162","MS 162 C-BE","MS 172","MS 172 C-BE","MS 182","MS 182 C-BE","MS 212","MS 212 C-BE","MS 170","MS 170 C-E","MS 180","MS 180 C-BE","MS 181 C-BE"],"40cm (16インチ)","3/8\" LP","1.1mm",".043\"","55コマ","90PX055E","-",""],
+  ["スチール",["MS 192 C","MS 192 T","MS 194 C-E","MS 194 TC-E"],"25cm (10インチ)","1/4\"","1.3mm",".050\"","56コマ","25AP056E","-",""],
+  ["スチール",["MS 192 C","MS 192 T","MS 194 C-E","MS 194 TC-E"],"30cm (12インチ)","1/4\"","1.3mm",".050\"","64コマ","25AP064E","-",""],
+  ["スチール",["MS 200","MS 200T","MS 201 C-M","MS 201 EM","MS 201 TC-M","MS 210","MS 211 C","MS 211 C-BE","MS 230","MS 230 C-BE","MS 231 C-BE","MS 241 C-M","MS 241 C-MVW","MS 250","MS 250 C","MS 250 C-BE","MS 251 C-BE"],"30cm (12インチ)","3/8\" LP","1.3mm",".050\"","44コマ","91PX/VXL044E","120SDEA074",""],
+  ["スチール",["MS 182","MS 182 C-BE","MS 212","MS 212 C-BE","MS 170","MS 170 C-E","MS 180","MS 180 C-BE","MS 181 C-BE","MS 200","MS 200T","MS 201 C-M","MS 201 EM","MS 201 TC-M","MS 210","MS 211 C","MS 211 C-BE","MS 230","MS 230 C-BE","MS 231 C-BE","MS 241 C-M","MS 241 C-MVW","MS 250","MS 250 C","MS 250 C-BE","MS 251 C-BE"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","50コマ","91PX/VXL050E","140SDEA074",""],
+  ["スチール",["MS 182","MS 182 C-BE","MS 212","MS 212 C-BE","MS 170","MS 170 C-E","MS 180","MS 180 C-BE","MS 181 C-BE","MS 200","MS 200T","MS 201 C-M","MS 201 EM","MS 201 TC-M","MS 210","MS 211 C","MS 211 C-BE","MS 230","MS 230 C-BE","MS 231 C-BE","MS 241 C-M","MS 241 C-MVW","MS 250","MS 250 C","MS 250 C-BE","MS 251 C-BE"],"40cm (16インチ)","3/8\" LP","1.3mm",".050\"","55コマ","91PX/VXL055E","160SDEA074",""],
+  ["スチール",["MS 212","MS 212 C-BE"],"45cm (18インチ)","3/8\" LP","1.3mm",".050\"","61コマ","91PX/VXL061E","-",""],
+  ["スチール",["MS 250","MS 250 C","MS 250 C-BE"],"45cm (18インチ)","3/8\" LP","1.3mm",".050\"","61〜62コマ","91PX/VXL062E","-",""],
+  ["スチール",["MS 240","MS 260","MS 260 C","MS 261","MS 261-VW","MS 261 C-M","MS 261 C-MVW","MS 271 C-BE","MS 280 C"],"40cm (16インチ)",".325\"","1.6mm",".063\"","67コマ","22BPX067E","163VXLGD025",""],
+  ["スチール",["MS 240","MS 260","MS 260 C","MS 261","MS 261-VW","MS 261 C-M","MS 261 C-MVW","MS 271 C-BE","MS 280 C"],"45cm (18インチ)",".325\"","1.6mm",".063\"","74コマ","22BPX074E","183VXLGD025",""],
+  ["スチール",["MS 261 C-M","MS 261 C-MVW","MS 280 C"],"50cm (20インチ)",".325\"","1.6mm",".063\"","81コマ","22BPX081E","203VXLGD025",""],
+  ["スチール",["MS 290","MS 291 C-BE","MS 361","MS 361 C","MS 361 VW","MS 362 C-M","MS 362 W","MS 390","MS 440","MS 440-VW","MS 441","MS 441-VW","MS 460","MS 460-VW","MS 462 C-M","MS 462 C-MVW","MS 500i","MS 500i W"],"40cm (16インチ)","3/8\"","1.6mm",".063\"","60コマ","75DPX060E","163VXLHD025",""],
+  ["スチール",["MS 290","MS 291 C-BE","MS 361","MS 361 C","MS 361 VW","MS 362 C-M","MS 362 W","MS 390","MS 440","MS 440-VW","MS 441","MS 441-VW","MS 460","MS 460-VW","MS 462 C-M","MS 462 C-MVW","MS 500i","MS 500i W"],"45cm (18インチ)","3/8\"","1.6mm",".063\"","66コマ","75DPX066E","183VXLHD025",""],
+  ["スチール",["MS 290","MS 291 C-BE","MS 361","MS 361 C","MS 361 VW","MS 362 C-M","MS 362 W","MS 390","MS 440","MS 440-VW","MS 441","MS 441-VW","MS 460","MS 460-VW","MS 462 C-M","MS 462 C-MVW","MS 500i","MS 500i W"],"50cm (20インチ)","3/8\"","1.6mm",".063\"","72コマ","75DPX072E","203VXLHD025",""],
+  ["スチール",["MS 460","MS 460-VW","MS 462 C-M","MS 462 C-MVW","MS 500i","MS 500i W","MS 660 W","MS 661 C-M"],"63cm (24インチ)","3/8\"","1.6mm",".063\"","84コマ","75DPX084E","243RNDD025",""],
+  ["スチール",["MS 661 C-M"],"71cm (28インチ)","3/8\"","1.6mm",".063\"","91コマ","75DPX091E","283RNDD025",""],
+  ["スチール",["MS 880","MS 881"],"63cm (25インチ)",".404\"","1.6mm",".063\"","80コマ","59ACL080E","-",""],
+  ["スチール",["MS 880","MS 881"],"75cm (30インチ)",".404\"","1.6mm",".063\"","91コマ","59ACL091E","-",""],
+  ["スチール",["MS 880","MS 881"],"90cm (36インチ)",".404\"","1.6mm",".063\"","104コマ","59ACL104E","-",""],
+  ["スチール",["MS 880"],"105cm (41インチ)",".404\"","1.6mm",".063\"","123コマ","59ACL123E","-",""],
+  ["スチール",["MS 880"],"120cm (47インチ)",".404\"","1.6mm",".063\"","138コマ","59ACL138E","-",""],
+  ["スチール",["MSA 60 C-B","MSA 70 C-B","MSA 120 C-B","MSA 140 C-B"],"30cm (12インチ)","1/4\"","1.1mm",".043\"","64コマ","純正1.1mm仕様 (64E)","-","1/4\" .043\" 純正規格"],
+  ["スチール",["MSA 160 C-B","MSA 200 C-B"],"35cm (14インチ)","1/4\"","1.1mm",".043\"","72コマ","純正1.1mm仕様 (72E)","-","1/4\" .043\" 純正規格"],
+  ["スチール",["MSA 161 T"],"25cm (10インチ)","1/4\"","1.1mm",".043\"","57コマ","純正1.1mm仕様 (57E)","-","ナノ適用可（キット: 637260）"],
+  ["スチール",["MSA 161 T"],"30cm (12インチ)","1/4\"","1.1mm",".043\"","65コマ","純正1.1mm仕様 (65E)","-","ナノ適用可（キット: 637261）"],
+  ["スチール",["MSA 220 C-B","MSA 220 TC-O"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","50コマ","91PX050E","140SDEA074","電動チェンソー"],
+  ["スチール",["MSA 220 C-B","MSA 220 TC-O"],"40cm (16インチ)","3/8\" LP","1.3mm",".050\"","55コマ","91PX055E","160SDEA074","電動チェンソー"],
+  ["スチール",["GTA26"],"10cm (4インチ)","1/4\"","1.1mm",".043\"","28コマ","純正1.1mm仕様 (28E)","-","1/4\" .043\" 純正規格"],
+
+  // 丸山製作所・BIG M
+  ["丸山製作所",["MCV3100","MCV3100T","MCV3101","MCZ255T","MCZ256"],"25cm (10インチ)","1/4\"","1.3mm",".050\"","60コマ","25AP060E","-",""],
+  ["丸山製作所",["MCV3100","MCV3100T","MCV3101","MLC3100R","MLC3101T","MCZ255T","MCZ256"],"30cm (12インチ)","1/4\"","1.3mm",".050\"","68コマ","25AP068E","-",""],
+  ["丸山製作所",["MCV3100","MCV3100T","MCV3101","MCV3501","MCZ355AP","MLC3501R"],"35cm (14インチ)","1/4\"","1.3mm",".050\"","76コマ","25AP076E","140SDAA041",""],
+  ["丸山製作所",["MCV3100PW"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","52コマ","PS52","140SDEA041","パワーシャープ専用仕様"],
+  ["丸山製作所",["MCV3501","MCZ355AP","MLC3501R","MCZ375","MCZ375-1","MCV392D"],"40cm (16インチ)","1/4\"","1.3mm",".050\"","84コマ","25AP084E","-",""],
+  ["丸山製作所",["MCZ355"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","52コマ","91PX/VXL052E","140SDEA041",""],
+  ["丸山製作所",["MCZ355"],"40cm (16インチ)","3/8\" LP","1.3mm",".050\"","57コマ","91PX/VXL057E","160SDEA041",""],
+  ["丸山製作所",["MLC3900R"],"40cm (16インチ)",".325\"","1.3mm",".050\"","66コマ","95TXL066E","160TXLBK041",""],
+  ["丸山製作所",["MLC4300R"],"45cm (18インチ)",".325\"","1.3mm",".050\"","72コマ","95TXL072E","180MLBK041",""],
+  ["BIG M",["CST311S-CW"],"25cm (10インチ)","1/4\"","1.3mm",".050\"","60コマ","25F060E","-","フルカッター仕様"],
+  ["BIG M",["CST310S","CST310M","CSR310S","CSR310M","CST311S","CST311M","CSR311S","CSR311M","RMC33T","RMC33TS","RMC33RS","CSR3515"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","52コマ","91PX/VXL052E","140SDET041","インテンズバー仕様"],
+  ["BIG M",["CST310S-PW","CSR310S-PW","CST310M-PW","CSR310M-PW","CST311S-PW","CST311M-PW"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","52コマ","PS52","140SDET041","パワーシャープ専用"],
+
+  // 京セラインダストリアルツールズ
+  ["京セラインダストリアルツールズ",["ES-3025V","ESK-3625V"],"25cm (10インチ)","1/4\"","1.3mm",".050\"","60コマ","25F060E","-","フルカッター仕様"],
+  ["京セラインダストリアルツールズ",["ES-3035","ES-3135"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","52コマ","91PX/VXL052E","140SDET041","インテンズバー仕様"],
+  ["京セラインダストリアルツールズ",["ESK-3630","CS-3010S","CS-3010SC"],"30cm (12インチ)","3/8\" LP","1.3mm",".050\"","45コマ","91PX/VXL045E","120SDEA041",""],
+  ["京セラインダストリアルツールズ",["ESK-3435","ESK-3635","ESK-3835"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","52コマ","91PX/VXL052E","140SDEA041",""],
+  ["京セラインダストリアルツールズ",["ESK-3740"],"40cm (16インチ)","3/8\" LP","1.3mm",".050\"","58コマ","91PX/VXL058E","-",""],
+  ["京セラインダストリアルツールズ",["ESK-3840"],"40cm (16インチ)","3/8\" LP","1.3mm",".050\"","56コマ","91PX/VXL056E","160SDEA041",""],
+  ["京セラインダストリアルツールズ",["ESK-4140"],"40cm (16インチ)",".325\"","1.3mm",".050\"","66コマ","95TXL066E","160TXLBK041",""],
+  ["京セラインダストリアルツールズ",["ESK-2730"],"30cm (12インチ)","3/8\" LP","1.3mm",".050\"","47コマ","91PX047E","-",""],
+  ["京セラインダストリアルツールズ",["CS-2501","CS-2502","BCS-1800L1"],"25cm (10インチ)","3/8\" LP","1.1mm",".043\"","40コマ","90PX040E","-","電動チェンソー"],
+  ["京セラインダストリアルツールズ",["CS-3001","CS-3002","CS-3005","BCS-1830","BCS-1830L5"],"30cm (12インチ)","3/8\" LP","1.1mm",".043\"","45コマ","90PX045E","124MLEA041","電動チェンソー"],
+  ["京セラインダストリアルツールズ",["CS-3601","CS-3602","CS-3605","BCS-1836","BCS-1836L5","DCS3640L2"],"36cm (14インチ)","3/8\" LP","1.1mm",".043\"","52コマ","90PX052E","144MLEA041","電動チェンソー"],
+  ["京セラインダストリアルツールズ",["CS-3610S","CS-3610SC"],"36cm (14インチ)","3/8\" LP","1.3mm",".050\"","52コマ","91PX/VXL052E","140SDEA041","電動チェンソー"],
+  ["京セラインダストリアルツールズ",["CS-361A","CS-362FS","GCS-1500"],"36cm (14インチ)","3/8\" LP","1.3mm",".050\"","52コマ","91F052E","140SDEA041","フルカッター仕様"],
+  ["京セラインダストリアルツールズ",["CS-402FS"],"40cm (16インチ)","3/8\" LP","1.3mm",".050\"","56コマ","91F056E","160SDEA041","フルカッター仕様"],
+  ["京セラインダストリアルツールズ",["BPCS-1800L1"],"15cm (6インチ)","3/8\" LP","1.1mm",".043\"","28コマ","90PX028E","-","電動チェンソー"],
+  ["京セラインダストリアルツールズ",["BCS-1810L1","BHCS-1810L1"],"10cm (4インチ)","1/4\"","1.1mm",".043\"","28コマ","純正1.1mm仕様 (28E)","-","1/4\" .043\" 純正規格"],
+
+  // マキタ
+  ["マキタ",["ME230T","ME230TR","MUC204D","MUC008G"],"20cm (8インチ)","1/4\"","1.3mm",".050\"","52コマ","25AP052E","-",""],
+  ["マキタ",["ME230T","ME230TR","MUC204D","MUC254D","MUC256DF","MUC002G","MUC008G"],"25cm (10インチ)","1/4\"","1.3mm",".050\"","60コマ","25AP060E","-",""],
+  ["マキタ",["MUC254D","5011NB"],"27cm (11インチ)","1/4\"","1.3mm",".050\"","64コマ","25AP064E","-","電動チェンソー"],
+  ["マキタ",["MUC008G","MUC009G","MUC019GZ"],"30cm (12インチ)","1/4\"","1.3mm",".050\"","68コマ","25AP068E","-","電動チェンソー"],
+  ["マキタ",["MEA3600MFR","MUC009G","MUC019GZ"],"35cm (14インチ)","1/4\"","1.3mm",".050\"","76コマ","25AP076E","140SDAA041",""],
+  ["マキタ",["MEA3600LFR","MUC009G","MUC019GZ"],"40cm (16インチ)","1/4\"","1.3mm",".050\"","84コマ","25AP084E","-",""],
+  ["マキタ",["UC120D","UC121D","UC122D"],"11.5cm (4.5インチ)","1/4\"","1.3mm",".050\"","42コマ","25AP042E","-","電動チェンソー"],
+  ["マキタ",["ME332","ME332T","ME333","ME333T","MDE336","MDE340","MDE350","MEA3110TM","MEA3201M","MEA3500M","MEA3500MR","MEA3600M","MEA3600MR"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","52コマ","91PX/VXL052E","140SDEA041","エンジンチェンソー"],
+  ["マキタ",["MDE354","MDE400","MDE430","MDE3440","MEA3500L","MEA3500LR","MEA3502L","MEA3600L","MEA3600LR","MEA4300L","MEA4300LR"],"40cm (16インチ)","3/8\" LP","1.3mm",".050\"","56コマ","91PX/VXL056E","160SDEA041","エンジンチェンソー"],
+  ["マキタ",["MDE435","MEA4300G","MEA4300GR"],"45cm (18インチ)",".325\"","1.3mm",".050\"","72コマ","95TXL072E","180MLBK041","エンジンチェンソー"],
+  ["マキタ",["MEA5000G","MEA5000GR","MEA5600GR"],"45cm (18インチ)","3/8\"","1.5mm",".058\"","64コマ","73LPX064E","188VXLHK095","エンジンチェンソー"],
+  ["マキタ",["MEA6100UR"],"50cm (20インチ)","3/8\"","1.5mm",".058\"","72コマ","73LPX072E","-","エンジンチェンソー"],
+  ["マキタ",["MUC250D","MUC252D"],"25cm (10インチ)","3/8\" LP","1.3mm",".050\"","40コマ","91PX040E","100SDEA041","電動チェンソー"],
+  ["マキタ",["5012B","M5012G","MUC301","MUC303D","MUC3041","M501"],"30cm (12インチ)","3/8\" LP","1.3mm",".050\"","45〜46コマ","91PX045E / 91PX046E","120SDEA041","5012B等は45E、MUC301等は46E"],
+  ["マキタ",["UC3500","MUC350","MUC351","MUC352D","MUC353D","MUC3541","D5014","5014B"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","52コマ","91PX052E","140SDEA041","電動チェンソー"],
+  ["マキタ",["UC4000","UC400","MUC401","MUC4041","5016B","D5016","M502"],"40cm (16インチ)","3/8\" LP","1.3mm",".050\"","56〜59コマ","91PX056E / 91PX059E","160SDEA041","標準56E（D5016は59E）"],
+  ["マキタ",["M503","MUC307D"],"30cm (12インチ)","3/8\" LP","1.1mm",".043\"","46コマ","90PX046E","-","電動チェンソー"],
+  ["マキタ",["M504","MUC357D"],"35cm (14インチ)","3/8\" LP","1.1mm",".043\"","52コマ","90PX052E","144MLEA041","電動チェンソー"],
+  ["マキタ",["MUC100D","MUC101D"],"10cm",".325\" LP","1.1mm",".043\"","26コマ","80TXL026E","-","ハンディソー"],
+  ["マキタ",["MUC150D"],"15cm",".325\" LP","1.1mm",".043\"","32コマ","80TXL032E","-","ハンディソー"],
+  ["マキタ",["MUC018GZR"],"20cm (8インチ)",".325\" LP","1.1mm",".043\"","38コマ","80TXL038E","-","薄刃80TXL仕様"],
+  ["マキタ",["MUC018GZR"],"25cm (10インチ)",".325\" LP","1.1mm",".043\"","46コマ","80TXL046E","104TXLNA041","薄刃80TXL仕様"],
+  ["マキタ",["MUC018GZR","MUC306D","MUC353D","MUC355D","MUC356D","MUC400D","MUC405D","MUC027G","MUC022GRU"],"30cm (12インチ)",".325\" LP","1.1mm",".043\"","51コマ","80TXL051E","124TXLNA041","薄刃80TXL仕様"],
+  ["マキタ",["MUC306D","MUC353D","MUC355D","MUC356D","MUC400D","MUC405D","MUC027G","MUC022GRU"],"35cm (14インチ)",".325\" LP","1.1mm",".043\"","59コマ","80TXL059E","144TXLNA041","薄刃80TXL仕様"],
+  ["マキタ",["MUC306D","MUC353D","MUC355D","MUC356D","MUC400D","MUC405D","MUC027G"],"40cm (16インチ)",".325\" LP","1.1mm",".043\"","64コマ","80TXL064E","164TXLNA041","薄刃80TXL仕様"],
+  ["マキタ",["MUC009G","MUC019GZ"],"45cm (18インチ)",".325\" LP","1.1mm",".043\"","70コマ","80TXL070E","-","薄刃80TXL仕様"],
+
+  // HIKOKI
+  ["HIKOKI",["CS33EB","CS33EDP","CS33EDTP"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","52コマ","91PX/VXL052E","140SDEA041",""],
+  ["HIKOKI",["CS33EB"],"40cm (16インチ)","3/8\" LP","1.3mm",".050\"","57コマ","91PX/VXL057E","160SDEA041",""],
+  ["HIKOKI",["CS33EDTP"],"30cm (12インチ)","3/8\" LP","1.3mm",".050\"","45コマ","91PX/VXL045E","120SDEA041",""],
+  ["HIKOKI",["CS40EF"],"40cm (16インチ)","1/4\"","1.3mm",".050\"","84コマ","25AP084E","-",""],
+  ["HIKOKI",["CS40EA"],"45cm (18インチ)",".325\"","1.3mm",".050\"","72コマ","95TXL072E","180MLBK041",""],
+  ["HIKOKI",["CS51EAP"],"50cm (20インチ)",".325\"","1.3mm",".050\"","78コマ","20BPX078E","-",""],
+
+  // タナカ
+  ["タナカ",["TCS2800S","TCS2850S"],"25cm (10インチ)","1/4\"","1.3mm",".050\"","60コマ","25AP060E","-",""],
+  ["タナカ",["TCS2800S","TCS2850S","TCS3301PFS","TCS3351PFS","ECS3302","ECS3309","ECS3352","ECS3359","ECS3359S","ECS3500"],"30cm (12インチ)","1/4\"","1.3mm",".050\"","68コマ","25AP068E","-",""],
+  ["タナカ",["TCS33EB","TCS33EDP","TCS3301PFS","TCS3351PFS"],"30cm (12インチ)","3/8\" LP","1.3mm",".050\"","45コマ","91PX/VXL045E","120SDEA041",""],
+  ["タナカ",["ECS3302","ECS3309","ECS3352","ECS3359","ECS3359S","ECS3500"],"30cm (12インチ)","3/8\" LP","1.3mm",".050\"","45コマ","91PX/VXL045E","-","インテンズバー仕様"],
+  ["タナカ",["ECS3302","ECS3309","ECS3352","ECS3359","ECS3359S","ECS3500","ECV3800"],"35cm (14インチ)","1/4\"","1.3mm",".050\"","76コマ","25AP076E","140SDAA041",""],
+  ["タナカ",["TCS33EB","TCS33EDP","TCS3301PFS","TCS3351PFS"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","52コマ","91PX/VXL052E","140SDEA041",""],
+  ["タナカ",["TCS33EDTP","ECS3302","ECS3309","ECS3352","ECS3359","ECS3359S","ECS3500"],"35cm (14インチ)","3/8\" LP","1.3mm",".050\"","52コマ","91PX/VXL052E","140SDET041","インテンズバー仕様"],
+  ["タナカ",["TCS33EB","TCS33EDP"],"40cm (16インチ)","3/8\" LP","1.3mm",".050\"","57コマ","91PX/VXL057E","160SDEA041",""],
+  ["タナカ",["ECV3800"],"40cm (16インチ)","1/4\"","1.3mm",".050\"","84コマ","25AP084E","-",""],
+  ["タナカ",["ECV3800"],"40cm (16インチ)",".325\"","1.3mm",".050\"","66コマ","95TXL066E","160TXLBK041",""],
+  ["タナカ",["TCS40EA","ECV3800"],"45cm (18インチ)",".325\"","1.3mm",".050\"","72コマ","95TXL072E","180MLBK041",""],
+  ["タナカ",["ECS4000"],"40cm (16インチ)",".325\"","1.3mm",".050\"","66コマ","20BPX066E","-",""],
+  ["タナカ",["ECS4000"],"45cm (18インチ)",".325\"","1.3mm",".050\"","72コマ","20BPX072E","-",""]
 ];
 
-// 全型式を1型式ずつ独立したレコードへ展開
 var chainData = [];
-for (var r = 0; r < rawChainData.length; r++) {
-  var row = rawChainData[r];
-  for (var m = 0; m < row.models.length; m++) {
+for (var r = 0; r < D.length; r++) {
+  var row = D[r];
+  for (var m = 0; m < row[1].length; m++) {
     chainData.push({
-      maker: row.maker,
-      model: row.models[m],
-      barLen: row.barLen,
-      pitch: row.pitch,
-      gaugeMm: row.gaugeMm,
-      gaugeInch: row.gaugeInch,
-      links: row.links,
-      chain: row.chain,
-      bar: row.bar,
-      note: row.note
+      maker: row[0], model: row[1][m], barLen: row[2],
+      pitch: row[3], gaugeMm: row[4], gaugeInch: row[5],
+      links: row[6], chain: row[7], bar: row[8], note: row[9]
     });
   }
 }
@@ -1133,7 +986,6 @@ var resultArea = document.getElementById('resultArea');
 
 makerSelect.addEventListener('change', function() {
   var selectedMaker = makerSelect.value;
-
   modelSelect.options.length = 0;
   barSelectArea.innerHTML = '<div class="bar-placeholder">STEP 2で機種を選ぶと、バーの長さが表示されます</div>';
   resultArea.style.display = 'none';
@@ -1146,20 +998,11 @@ makerSelect.addEventListener('change', function() {
 
   var modelList = [];
   for (var i = 0; i < chainData.length; i++) {
-    if (chainData[i].maker === selectedMaker) {
-      if (modelList.indexOf(chainData[i].model) === -1) {
-        modelList.push(chainData[i].model);
-      }
+    if (chainData[i].maker === selectedMaker && modelList.indexOf(chainData[i].model) === -1) {
+      modelList.push(chainData[i].model);
     }
   }
-
   modelList.sort();
-
-  if (modelList.length === 0) {
-    modelSelect.disabled = true;
-    modelSelect.options[0] = new Option("該当機種がありません", "");
-    return;
-  }
 
   modelSelect.disabled = false;
   modelSelect.options[0] = new Option("▼ 機種を選択してください（全" + modelList.length + "機種）", "");
@@ -1171,7 +1014,6 @@ makerSelect.addEventListener('change', function() {
 modelSelect.addEventListener('change', function() {
   var selectedMaker = makerSelect.value;
   var selectedModel = modelSelect.value;
-
   resultArea.style.display = 'none';
 
   if (!selectedModel) {
@@ -1181,59 +1023,42 @@ modelSelect.addEventListener('change', function() {
 
   var barList = [];
   for (var i = 0; i < chainData.length; i++) {
-    if (chainData[i].maker === selectedMaker && chainData[i].model === selectedModel) {
-      if (barList.indexOf(chainData[i].barLen) === -1) {
-        barList.push(chainData[i].barLen);
-      }
+    if (chainData[i].maker === selectedMaker && chainData[i].model === selectedModel && barList.indexOf(chainData[i].barLen) === -1) {
+      barList.push(chainData[i].barLen);
     }
   }
 
   barSelectArea.innerHTML = '';
   var group = document.createElement('div');
   group.className = 'bar-btn-group';
-
   for (var j = 0; j < barList.length; j++) {
     (function(bLen) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'bar-btn';
       btn.textContent = bLen;
-      btn.addEventListener('click', function() {
-        showResult(selectedMaker, selectedModel, bLen, btn);
-      });
+      btn.addEventListener('click', function() { showResult(selectedMaker, selectedModel, bLen, btn); });
       group.appendChild(btn);
     })(barList[j]);
   }
-
   barSelectArea.appendChild(group);
-
-  if (barList.length === 1) {
-    group.firstChild.click();
-  }
+  if (barList.length === 1) group.firstChild.click();
 });
 
 function showResult(maker, model, barLen, clickedBtn) {
   var allBtns = barSelectArea.querySelectorAll('.bar-btn');
-  for (var i = 0; i < allBtns.length; i++) {
-    allBtns[i].classList.remove('active');
-  }
-  if (clickedBtn) {
-    clickedBtn.classList.add('active');
-  }
+  for (var i = 0; i < allBtns.length; i++) allBtns[i].classList.remove('active');
+  if (clickedBtn) clickedBtn.classList.add('active');
 
   var matches = [];
   for (var j = 0; j < chainData.length; j++) {
     var d = chainData[j];
-    if (d.maker === maker && d.model === model && d.barLen === barLen) {
-      matches.push(d);
-    }
+    if (d.maker === maker && d.model === model && d.barLen === barLen) matches.push(d);
   }
 
-  var resultSummary = document.getElementById('resultSummary');
+  document.getElementById('resultArea').style.display = 'block';
+  document.getElementById('resultSummary').textContent = maker + "「" + model + "」× " + barLen + " の適合結果（" + matches.length + "件）";
   var resultCards = document.getElementById('resultCards');
-
-  resultArea.style.display = 'block';
-  resultSummary.textContent = maker + "「" + model + "」× " + barLen + " の適合結果（" + matches.length + "件）";
   resultCards.innerHTML = '';
 
   for (var k = 0; k < matches.length; k++) {
@@ -1243,41 +1068,22 @@ function showResult(maker, model, barLen, clickedBtn) {
     card.className = 'result-card' + (isNano ? ' nano' : '');
     card.innerHTML =
       '<div class="card-top">' +
-        '<div class="card-top-sub">' + (isNano ? 'SpeedCut Nano（薄刃仕様）適合チェーン' : '適合OREGONソーチェーン品番') + '</div>' +
-        '<div class="chain-code">' + item.chain + '</div>' +
+        '<div class="card-top-tag">' + (isNano ? 'SpeedCut Nano（薄刃仕様）適合チェーン' : '適合OREGONソーチェーン品番') + '</div>' +
+        '<div class="chain-code-main">' + item.chain + '</div>' +
       '</div>' +
       '<div class="spec-grid">' +
-        '<div class="spec-cell">' +
-          '<div class="spec-cell-label">ピッチ</div>' +
-          '<div class="spec-cell-val">' + item.pitch + '</div>' +
-          '<div class="spec-cell-sub">刃の間隔</div>' +
-        '</div>' +
-        '<div class="spec-cell">' +
-          '<div class="spec-cell-label">ゲージ（溝幅）</div>' +
-          '<div class="spec-cell-val">' + item.gaugeMm + '</div>' +
-          '<div class="spec-cell-sub">' + item.gaugeInch + '</div>' +
-        '</div>' +
-        '<div class="spec-cell">' +
-          '<div class="spec-cell-label">コマ数</div>' +
-          '<div class="spec-cell-val">' + item.links + '</div>' +
-          '<div class="spec-cell-sub">ドライブリンク</div>' +
-        '</div>' +
+        '<div class="spec-cell"><div class="spec-cell-label">ピッチ</div><div class="spec-cell-val">' + item.pitch + '</div><div class="spec-cell-sub">刃の間隔</div></div>' +
+        '<div class="spec-cell"><div class="spec-cell-label">ゲージ（溝幅）</div><div class="spec-cell-val">' + item.gaugeMm + '</div><div class="spec-cell-sub">' + item.gaugeInch + '</div></div>' +
+        '<div class="spec-cell"><div class="spec-cell-label">コマ数</div><div class="spec-cell-val">' + item.links + '</div><div class="spec-cell-sub">ドライブリンク</div></div>' +
       '</div>' +
       '<div class="card-details">' +
-        '<div class="detail-row">' +
-          '<span class="detail-label">適合ガイドバー品番</span>' +
-          '<span class="detail-val">' + item.bar + '</span>' +
-        '</div>' +
-        '<div class="detail-row">' +
-          '<span class="detail-label">ガイドバー長さ</span>' +
-          '<span class="detail-val">' + item.barLen + '</span>' +
-        '</div>' +
+        '<div class="detail-row"><span class="detail-label">適合ガイドバー品番</span><span class="detail-val">' + item.bar + '</span></div>' +
+        '<div class="detail-row"><span class="detail-label">ガイドバー長さ</span><span class="detail-val">' + item.barLen + '</span></div>' +
       '</div>' +
       (item.note ? '<div class="note-box"><strong>確認ポイント：</strong>' + item.note + '</div>' : '');
     resultCards.appendChild(card);
   }
 }
 </script>
-
 </body>
 </html>
